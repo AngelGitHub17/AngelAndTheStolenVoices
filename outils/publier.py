@@ -5,10 +5,11 @@
   python3 outils/publier.py publie    crée la release vX.Y avec le contenu de sortie/
 
 Règles de NounoursStore : une mise à jour ne contient que ce qui change depuis le dernier jeu complet publié.
-S'il n'y a pas de jeu complet en ligne, ou si la mise à jour dépasse la moitié du jeu, on publie un jeu complet."""
+S'il n'y a pas de jeu complet en ligne, ou si la mise à jour dépasse la moitié du jeu, on publie un jeu complet.
+« maj_natives »: false dans paquet.json : toujours un jeu complet (la 0.5, en petite mise à jour, n'était pas prise en compte sur une vraie 3DS)."""
 import glob, json, os, re, shutil, subprocess, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-V = open('version.txt').read().strip(); NOM = json.load(open('paquet.json'))['nom']
+V = open('version.txt').read().strip(); PAQUET = json.load(open('paquet.json')); NOM = PAQUET['nom']
 def sh(*a): subprocess.run(a, check=True)
 def lit(*a): return subprocess.run(a, check=True, capture_output=True, text=True).stdout
 def releases(): return {r['tag_name']: {f['name']: f['size'] for f in r['assets']} for r in json.loads(lit('gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100")) if not r['draft']}
@@ -25,7 +26,7 @@ def prepare():
     if 'v' + V in R: dit(faire='non', raison=f'v{V} est déjà publiée'); return
     base = max((json.load(open(f)) for f in glob.glob('base-*.json')), key=lambda b: b['numero'], default=None)
     taille = R.get('v' + base['version'], {}).get(f"{NOM}-{base['version']}.cia") if base else None; genre = 'base'
-    if taille and base['version'] != V:
+    if taille and base['version'] != V and PAQUET.get('maj_natives', True):
         sh('bash', 'cia/faire_cia.sh', 'maj'); t = os.path.getsize(f'build/{NOM}-{V}-maj.cia'); genre = 'maj' if t * 2 <= taille else 'base'; print(f'Mise à jour : {t / 1e6:.1f} Mo pour un jeu de {taille / 1e6:.1f} Mo -> {genre}')
     if genre == 'base': sh('bash', 'cia/faire_cia.sh', 'base')
     shutil.rmtree('sortie', ignore_errors=True); os.makedirs('sortie')

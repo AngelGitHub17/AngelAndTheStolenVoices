@@ -48,7 +48,8 @@ cia/faire_cia.sh maj    # mise à jour : seulement ce qui a changé depuis le de
 1. Écrire la partie `## X.Y` dans `nouveautes.md`.
 2. Changer `version.txt` et envoyer sur `main`.
 
-GitHub compile, choisit entre petite mise à jour et jeu complet (rien de complet en ligne, ou mise à jour de plus de la moitié du jeu), puis crée la release `vX.Y`. NounoursStore la trouve tout seul.
+GitHub compile, puis crée la release `vX.Y`. NounoursStore la trouve tout seul.
+Pour l'instant, c'est toujours un jeu complet : les petites mises à jour ne sont pas prises en compte sur une vraie 3DS (`maj_natives` dans `paquet.json`).
 La toute première release se lance à la main : onglet *Actions*, *Publier la version*, *Run workflow*.
 
 Ne jamais changer `UniqueId` dans `cia/jeu.rsf`. Dans le code, ouvrir les données avec `majOuvrir` ou `majChemin` (`source/maj.h`), jamais avec `romfs:/`.

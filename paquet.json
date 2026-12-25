@@ -1,1 +1,2 @@
-{"nom":"AngelAndTheStolenVoices","elf":"build/jeu.elf","rsf":"cia/jeu.rsf","romfs":"romfs","icone":"cia/icone.icn","banniere":"cia/banniere.bnr","sortie":"build"}
+{"nom":"AngelAndTheStolenVoices","elf":"build/jeu.elf","rsf":"cia/jeu.rsf","romfs":"romfs","icone":"cia/icone.icn","banniere":"cia/banniere.bnr","sortie":"build",
+ "maj_natives": false}

@@ -2,6 +2,13 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.5.1
+
+La même chose que la 0.5, en **jeu complet**. La petite mise à jour 0.5 pouvait s'installer sans changer le jeu : la console lançait encore la 0.4.
+
+- Au menu, la version affichée doit être « Démo 0.5.1 ».
+- La fin du chapitre 1 est là : la photo, le dîner et le noir. Une partie terminée dans la 0.4 reprend au salon.
+
 ## 0.5
 
 La fin du **chapitre 1 : Cinq couverts**. Scènes 5, 6 et 7.
