@@ -515,6 +515,65 @@ def occ3(p,n):
             if a<.5: k*=.55+.45*min(1,max(0,dd)/.8)
     return k
 MOD["cave"]=cuit(S,lambda p,n:(1,1,1),[],occ3)
+# ---------------------------------------------------------------- le salon
+S=lot(); PSA=("papier",(.30,.40,.36)); VEL,VEL2=(.40,.12,.15),(.30,.08,.11)
+sol_(S,-4,.3,8,7,"parquet",(.56,.37,.25)); plaf(S,-4,.3,8,7,3.,"boiserie",(.33,.26,.23))
+mur(S,-4,.3,8,(0,1),3.,haut=PSA); mur(S,4,7.3,8,(0,-1),3.,haut=PSA); mur(S,-4,7.3,7,(1,0),3.,haut=PSA); mur(S,4,.3,7,(-1,0),3.,haut=PSA)
+for i in range(8): m=M(); m.quad((-1.9,.012,2.0+(i+1)*.5),(1.9,.012,2.0+(i+1)*.5),(1.9,.012,2.0+i*.5),(-1.9,.012,2.0+i*.5),"tapis",(.42,.12,.14)); S.append((m,1,0))
+met(S,porte_(1.1,2.1,(.36,.17,.12)),0,0,.31,0,.012)
+q=M()                                                                          # la cheminée
+for x0,x1_ in((-1.05,-.60),(.60,1.05)): boite(x0,0,6.45,x1_,1.12,7.3,"pierre",(.62,.60,.60),q,.6)
+boite(-1.05,.86,6.45,1.05,1.12,7.3,"pierre",(.62,.60,.60),q,.6); boite(-.92,1.24,6.70,.92,3.0,7.3,"brique",(.52,.34,.30),q,.8); boite(-1.22,1.12,6.28,1.22,1.24,7.3,"bois",(.46,.28,.16),q,.9); boite(-1.2,0,6.05,1.2,.06,6.45,"pierre",(.46,.45,.47),q,.6)
+q.quad((.6,.0,7.2),(-.6,.0,7.2),(-.6,.86,7.2),(.6,.86,7.2),"brique",(.10,.07,.07))
+for s_ in(-1,1): a_=[(s_*.6,0,6.45),(s_*.6,0,7.2),(s_*.6,.86,7.2),(s_*.6,.86,6.45)]; q.quad(*(a_ if s_>0 else a_[::-1]),"brique",(.24,.15,.13))
+for x,y,a in((-.16,.10,.3),(.16,.10,-.25),(.0,.20,.1)): m=M(); cone(7,.065,-.30,.30,"ecorce",(.34,.20,.13),r1=.065,m=m); q.add(m,mat(x,y,6.85,a,1,rz=math.pi/2))
+met(S,q,cont=.012); q=M(); rf=random.Random(9)
+for i in range(9): cone(5,.055+.03*rf.random(),.12,.38+.26*rf.random(),"blanc",((1,.62,.20),(1,.44,.12),(1,.82,.40))[i%3],-.24+i*.06,6.84+.05*(i%2),m=q)
+met(S,q,0,0,0,lum=0)
+q=M(); boite(-.27,1.242,6.42,.27,1.275,6.56,"bois",(.70,.52,.22),q)                 # cadre doré vide : la photo du joueur vient dedans
+for x0,x1_,y0,y1 in((-.27,-.22,1.275,1.70),(.22,.27,1.275,1.70),(-.27,.27,1.66,1.71)): boite(x0,y0,6.47,x1_,y1,6.51,"bois",(.78,.58,.24),q)
+q.quad((.22,1.275,6.50),(-.22,1.275,6.50),(-.22,1.66,6.50),(.22,1.66,6.50),"blanc",(.10,.08,.08)); met(S,q,cont=.008)
+for x,k in((-.72,0),(.70,2)): met(S,cadre_(.26,.32,"tableau%d"%k,(1,1,1),.035),x,1.27,6.52,math.pi,.008)
+q=M(); boite(.42,1.24,6.36,.56,1.34,6.46,"blanc",(.16,.15,.17),q); m=M(); cone(8,.035,0,.05,"metal",(.5,.5,.54),r1=.03,m=m); q.add(m,mat(.49,1.29,6.36,0,1,rx=-math.pi/2)); boite(.44,1.34,6.39,.48,1.36,6.43,"blanc",(.75,.2,.2),q); met(S,q,cont=.006)      # l'appareil de Blue
+def fauteuil(l):
+    m=M(); boite(-l/2,.12,-.40,l/2,.44,.42,"tissu",VEL,m,.5); boite(-l/2,.44,-.42,l/2,1.0,-.20,"tissu",VEL,m,.5)
+    for s_ in(-1,1): boite(min(s_*l/2,s_*(l/2+.16)),.08,-.42,max(s_*l/2,s_*(l/2+.16)),.66,.44,"tissu",VEL2,m,.5)
+    n=max(1,round(l/.75)); [boite(-l/2+i*l/n+.02,.44,-.18,-l/2+(i+1)*l/n-.02,.55,.40,"tissu",coul(VEL,1.2),m) for i in range(n)]; return m
+met(S,fauteuil(1.7),-3.15,0,3.6,math.pi/2,.012); met(S,fauteuil(.8),2.95,0,4.9,-math.pi/2-.35,.012)
+q=M(); boite(-.45,.40,-.30,.45,.45,.30,"bois",(.46,.28,.17),q)
+for x in(-.4,.4):
+    for z in(-.25,.25): boite(x-.025,0,z-.025,x+.025,.40,z+.025,"bois",NOY,q)
+for i in range(3): boite(-.32+i*.012,.45+i*.035,-.12,-.02-i*.01,.482+i*.035,.12,"blanc",((.42,.14,.16),(.16,.26,.36),(.44,.36,.18))[i],q)
+met(S,q,-1.95,0,3.6,math.pi/2,.010)
+rl=random.Random(17)
+def biblio():
+    m=M(); boite(-.85,0,0,.85,2.3,.05,"bois",(.26,.16,.10),m)
+    for x in(-.85,.80): boite(x,0,.05,x+.05,2.3,.34,"bois",(.36,.21,.13),m)
+    for j in range(6):
+        y=.05+j*.44; boite(-.80,y,.05,.80,y+.035,.34,"bois",(.36,.21,.13),m)
+        if j==5: break
+        x=-.77
+        while x<.72:
+            w=rl.uniform(.03,.065); h_=rl.uniform(.24,.36)
+            if rl.random()<.09: x+=.10; continue
+            boite(x,y+.035,.10,x+w-.004,y+.035+h_,.28,"tissu",rl.choice(((.42,.14,.15),(.16,.25,.36),(.22,.32,.22),(.46,.36,.20),(.32,.20,.32),(.24,.20,.18))),m); x+=w
+    return m
+met(S,biblio(),3.96,0,2.1,-math.pi/2); met(S,biblio(),-2.6,0,7.27,math.pi); met(S,biblio(),2.6,0,7.27,math.pi)
+met(S,cadre_(1.2,1.8,"vitre",(1,1,1),.12,NOY),-3.99,1.0,1.7,math.pi/2,.012); met(S,cadre_(1.2,1.8,"vitre",(1,1,1),.12,NOY),-3.99,1.0,5.6,math.pi/2,.012)
+met(S,cadre_(.95,1.15,"tableau1"),0,1.85,6.69,math.pi,.012); met(S,cadre_(.7,.9,"tableau0"),3.98,1.5,3.7,-math.pi/2,.012)
+q=M(); loft([(0,.16,.16,0,0),(.04,.16,.16,0,0),(.06,.03,.03,0,0),(1.45,.02,.02,0,0)],.4,"metal",(.62,.48,.24),m=q); met(S,q,3.4,0,6.1,0,.010); q=M(); cone(10,.24,1.42,1.72,"tissu",(1,.84,.56),r1=.13,m=q,base=False); met(S,q,3.4,0,6.1,lum=0)
+MOD["salon"]=piece(S,(-4,.3,4,7.3),[((0,.75,6.0),(1.55,.80,.30),5.2),((3.2,1.6,5.8),(.80,.58,.34),4.2),((0,2.7,3.0),(.52,.42,.30),6),((-3.6,1.8,1.8),(.10,.16,.28),2.6)],(.20,.19,.225))
+# le repas : plat, pain, bougies ; les restes dans la cinquième assiette ; la tarte
+q=M(); boite(-.20,.0,-.13,.20,.07,.13,"blanc",(.80,.40,.24),q); boite(-.18,.07,-.11,.18,.085,.11,"tissu",(.88,.66,.30),q); boite(-.24,.035,-.04,.24,.055,.04,"blanc",(.70,.34,.20),q)
+m=M(); loft([(-.17,.03,.03,0,0),(-.10,.05,.045,0,0),(.10,.05,.045,0,0),(.17,.03,.03,0,0)],.5,"tissu",(.74,.48,.24),m=m); q.add(m,mat(0,.05,-.62,.4,1,rz=math.pi/2))
+for z in(-.34,.36): cone(8,.05,0,.02,"metal",(.82,.64,.30),0,z,r1=.05,m=q); boite(-.014,.02,z-.014,.014,.20,z+.014,"blanc",(.94,.90,.80),q)
+q.contour(.006); [cone(4,.012,.20,.26,"blanc",(1,.86,.5),0,z,m=q) for z in(-.34,.36)]; MOD["repas"]=q
+q=M(); cone(12,.16,0,.045,"blanc",(.78,.52,.28),r1=.18,m=q); P=[(.165*math.sin(2*math.pi*i/12),.047,.165*math.cos(2*math.pi*i/12)) for i in range(12)]
+for i in range(1,11): q.tri(P[0],P[i],P[i+1],*[uv("blanc",.5,.5)]*3,(.66,.18,.20))
+MOD["tarte"]=q.contour(.006)
+q=M(); rr=random.Random(3)
+for i in range(9): x,z,w=rr.uniform(-.06,.06),rr.uniform(-.06,.06),rr.uniform(.008,.02); boite(x-w,.016,z-w,x+w,.022+w*.5,z+w,"blanc",rr.choice(((.70,.42,.20),(.62,.20,.18),(.40,.24,.14))),q)
+boite(-.012,.018,-.11,-.004,.024,.10,"metal",(.86,.88,.92),q); MOD["restes"]=q.contour(.004)
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -538,7 +597,8 @@ def ecrit(fichier,noms):
         f.write(buf)
     print(fichier,n//3,"triangles")
 LIEUX={"m_perron.bin":["dehors","ciel"],"m_entree.bin":["dedans","battant","balancier"],
-"m_cuisine.bin":["cuisine","assiette","pile","verre","couvert"],"m_cave.bin":["cave","chaise","lampe","bouteille"]}      # un fichier par lieu, pour de petites mises à jour
+"m_cuisine.bin":["cuisine","assiette","pile","verre","couvert"],"m_cave.bin":["cave","chaise","lampe","bouteille"],
+"m_salon.bin":["salon","repas","tarte","restes"]}      # un fichier par lieu, pour de petites mises à jour
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)
 open(R+"/source/genere.h","w").write("// Généré par outils/modeles.py — ne pas modifier\n#pragma once\nstatic const float TUV[][2]={"+",".join("{%.5ff,%.5ff}"%uv(t,0,0) for t in T)+"};\nenum{"+",".join("T_"+t.upper() for t in T)+"};\n#define TUVL %.5ff\n"%(30.8/256))

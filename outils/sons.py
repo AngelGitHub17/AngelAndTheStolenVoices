@@ -99,3 +99,17 @@ o=np.zeros(int(.9*F)); [pose(np.sin(2*np.pi*fr*T_(.25))*np.exp(-T_(.25)*38)+filt
 t=T_(.62); sfx("s_crayon",filtre(rng.randn(len(t)),.55+0*t)*np.clip(np.sin(2*np.pi*6.4*t+.6*np.sin(17*t)),0,1)**.7*np.minimum(1,(t[-1]-t)/.08),.16)
 o=np.zeros(int(1.0*F)); [pose(porcel(fr,v,.4),t0,o) for t0,fr,v in((0,1300,1),(.13,1420,.8),(.27,1360,.7),(.40,1500,.6))]; sfx("s_vaisselle",o,.4)
 o=np.zeros(int(.8*F)); [pose(porcel(fr,v,.5),t0,o) for t0,fr,v in((0,2500,.8),(.09,2850,.5))]; sfx("s_verre",o,.35)
+# --- scènes 5 à 7 : la photo, le dîner, le noir
+t=T_(2.3); a=np.where(t<.95,np.sin(np.pi*np.clip(t/.95,0,1))**1.4*.7,0)+np.where(t>1.12,np.sin(np.pi*np.clip((t-1.12)/1.15,0,1)**.7),0); fc=np.where(t<1.05,900+500*t,1250-420*(t-1.05)); n_=rng.randn(len(t))
+sfx("s_souffle",(bande(n_*a,fc,.55)+.35*bande(n_*a,fc*2.1,.4))*np.minimum(1,t/.05),.5)
+SB=[(.02,.34,480,900,1),(.36,.16,330,1100,.25),(.50,.62,560,1050,1)]             # « Bonsoir », une voix sans souffle
+t=T_(1.9); e=np.zeros_like(t); f1=np.full_like(t,460.); f2=np.full_like(t,900.)
+for t0,d,a,b,v in SB: k=(t>=t0)&(t<t0+d); e[k]+=np.sin(np.pi*(t[k]-t0)/d)**.55*v; f1[t>=t0]=a; f2[t>=t0]=b
+e=filtre(e,.01+0*t); f1,f2=filtre(f1-460,.003+0*t)+460,filtre(f2-900,.003+0*t)+900; fr=104-13*t+1.6*np.sin(2*np.pi*4.3*t); w=2*np.pi*np.cumsum(fr)/F
+g=sum(np.sin(k*w+.3*k*k)/k**.8 for k in range(1,28)); g=g+.8*sum(np.sin(k*w*1.012+k)/k**.8 for k in range(1,28))+rng.randn(len(t))*.5
+v=bande(g*e,f1,.13)+.55*bande(g*e,f2,.12)+.16*bande(g*e,0*t+2450,.16); r=np.zeros(len(v)+int(.5*F)); r[:len(v)]+=v
+for d_,k_ in((.031,.35),(.067,.28),(.121,.2),(.19,.13)): i=int(d_*F); r[i:i+len(v)]+=v*k_
+sfx("s_voix",r,.75)
+t=T_(.32); sfx("s_declic",filtre(rng.randn(len(t)),.6+0*t)*(np.exp(-t*150)+.8*np.exp(-np.maximum(0,t-.085)*120)*(t>.085))+.3*np.sin(2*np.pi*640*t)*np.exp(-t*70),.6)
+t=T_(1.3); g=np.where(np.sin(2*np.pi*7*t+4*np.sin(2*np.pi*2.3*t))>.1,1,.12); sfx("s_ampoule",(np.sign(np.sin(2*np.pi*100*t))*.5+np.sin(2*np.pi*300*t)*.4+rng.randn(len(t))*.35)*g*np.minimum(1,(t[-1]-t)/.2),.28)
+t=T_(1.6); sfx("s_coupure",np.sin(2*np.pi*np.cumsum(120*np.exp(-t*1.6)+18)/F)*np.exp(-t*2.4)+filtre(rng.randn(len(t)),.5+0*t)*np.exp(-t*70),.8)

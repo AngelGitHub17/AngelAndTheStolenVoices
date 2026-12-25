@@ -2,6 +2,16 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.5
+
+La fin du **chapitre 1 : Cinq couverts**. Scènes 5, 6 et 7.
+
+- Le salon et la photo de famille : la caméra de la console te prend avec eux. La photo reste sur ta carte SD et n'est jamais envoyée.
+- Le dîner : cinq sujets de conversation, tu en choisis trois. Les deux autres sont perdus pour cette partie.
+- Le noir : garde le silence et compte les respirations. Le micro écoute, les boutons font du bruit aussi.
+- Le carnet a plusieurs pages (L / R).
+- Une partie terminée dans la démo 0.4 reprend au salon.
+
 ## 0.4
 
 Chapitre 1, scènes 3 et 4 : **la cuisine** et **la clé de la cave**.

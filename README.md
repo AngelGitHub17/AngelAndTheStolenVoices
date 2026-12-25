@@ -5,7 +5,7 @@ de [Angel and The Life Broken](https://github.com/AngelGitHub17/AngelAndTheLifeB
 
 Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque chose dans la maison apprend à parler comme eux.
 
-> Projet en cours de développement — **démo** : chapitre 1, scènes 1 à 4 (le perron, l'entrée, la cuisine, la cave).
+> Projet en cours de développement — **démo** : le chapitre 1 en entier (« Cinq couverts »).
 
 ![Captures de la démo](conception/apercu.png)
 
@@ -26,7 +26,8 @@ Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS).
 | START | Pause |
 | SELECT | Images par seconde |
 
-Au lancement, le jeu mesure le bruit de la pièce avec le micro. Dans la cave, il écoute encore : un bruit fait vaciller la lampe. Rien n'est enregistré ni envoyé.
+Au lancement, le jeu mesure le bruit de la pièce avec le micro. Dans la cave, il écoute encore : un bruit fait vaciller la lampe. Le son n'est jamais enregistré ni envoyé.
+La caméra intérieure sert à la photo de famille, gardée sur la carte SD (`photo.bin`, à côté de la sauvegarde) et jamais envoyée.
 La partie se sauvegarde à l'horloge de l'entrée (`sdmc:/3ds/AngelStolenVoices/partie.sav`).
 
 Pas de son ? Menu Rosalina (L + Bas + SELECT), *Miscellaneous options*, *Dump DSP firmware*, puis relancer le jeu.

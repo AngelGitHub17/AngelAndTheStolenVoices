@@ -366,6 +366,253 @@ Niko|D'accord. Super. J'adore cette maison.
 ~|0.6
 [retour]
 Niko|Pas sans le vin.
+# ---------------------------------------------------------------- scène 5 : la photo
+[photo]
+@|place niko -1.35 4.6
+@|regarde niko blue
+@|regarde blue niko
+@|regarde elior blue
+@|regarde angel blue
+@|vue 2.5 1.75 2.2 0.0 1.1 6.0
+~|1
+Blue|Photo de famille. Ne discutez pas.
+@|vue 0.95 1.75 6.0 -0.5 1.0 2.2
+@|va elior 0.68 3.3
+@|va angel 0.06 3.2
+@|va blue -0.56 4.6
+@|va blue -0.56 3.35
+@|attends
+@|tourne elior 0.68 9
+@|tourne angel 0.06 9
+@|tourne blue -0.56 9
+@|cam niko
+@|note 15
+Niko|Et moi, je me mets où ?
+@|regarde blue niko
+@|face blue 2
+@|cam blue
+Blue|À côté de moi, idiot.
+@|face blue 0
+@|vue 0.22 1.5 6.2 0.25 1.12 3.2
+@|va niko -1.18 3.45
+@|attends
+@|tourne niko -1.18 9
+@|tourne blue -0.1 9
+~|1.4
+@|face blue 2
+@|vue -0.35 1.52 4.75 -0.53 1.36 3.3
+~|1.1
+Blue|Toi aussi, viens !
+@|vue 0.22 1.5 6.2 0.25 1.12 3.2
+[photo2]
+@|vue 0.35 1.62 5.55 0.0 1.44 6.6
+~|2.2
+@|vue 1.2 1.7 5.2 -0.2 1.15 3.0
+@|tourne angel 0 9
+@|tourne blue 0 9
+@|tourne elior 0 9
+@|vue 0.35 1.5 5.6 0.0 1.2 3.1
+Angel|On est combien, sur celle-là ?
+@|regarde elior angel
+@|cam elior
+~|0.7
+Elior|Assez. À table !
+# ---------------------------------------------------------------- scène 6 : le dîner
+[diner]
+@|assis niko -1.02 13.75 1
+@|assis blue -1.02 14.8 1
+@|assis elior 1.02 13.75 -1
+@|assis angel 1.02 14.8 -1
+@|assiettes 5
+@|vue 0.0 2.5 11.6 0.0 0.75 14.9
+~|1.8
+@|vue -0.75 1.75 13.1 0.1 0.72 15.6
+~|1
+@|cam niko
+Niko|On attend quelqu'un ?
+@|regarde elior angel
+@|cam angel
+@|note 21
+Angel|Personne.
+@|gresille 1.3
+@|son ampoule
+~|1.4
+@|vue -0.6 1.7 13.9 0.45 0.75 15.3
+@|leve angel 2
+~|0.5
+@|assiettes 4
+@|son vaisselle
+~|0.4
+@|leve angel 0
+@|cam elior
+Elior|Tu en mets toujours une de trop.
+@|regarde angel elior
+@|cam angel
+@|note 13
+Angel|Comme d'habitude.
+@|face angel 2
+@|note 14
+Angel|Je t'aime quand même, toi qui les comptes.
+@|face angel 0
+@|face elior 2
+@|regarde niko blue
+@|regarde blue niko
+@|cam niko
+Niko|(tout bas) Ils sont toujours comme ça ?
+@|face elior 0
+@|cam blue
+@|note 12
+Blue|Tout le temps. Tu t'y feras.
+@|regarde blue elior
+@|regarde niko elior
+@|cam niko
+~|0.9
+Niko|(pour lui-même) C'est moi qui ai mis la table.
+@|regarde angel elior
+[sujet0]
+@|regarde elior niko
+@|regarde angel niko
+@|cam elior
+Elior|Et vous deux, vous vous êtes rencontrés comment ?
+@|cam niko
+Niko|Il s'était enfermé dehors. Sous la pluie.
+@|regarde blue niko
+@|cam blue
+@|note 16
+Blue|Je n'étais pas enfermé. J'étais dehors.
+@|cam niko
+Niko|Trempé. Avec les clés à l'intérieur.
+@|face elior 2
+@|cam elior
+~|1
+@|face elior 0
+[sujet1]
+@|regarde angel niko
+@|regarde niko angel
+@|cam angel
+Angel|Tu ouvres toutes les portes ?
+@|cam niko
+Niko|Non. Avant, je demande qui est derrière.
+@|cam angel
+Angel|Même quand il n'y a personne ?
+@|cam niko
+@|note 17
+Niko|On demande toujours qui est là.
+@|cam angel
+~|1.2
+[sujet2]
+@|regarde niko elior
+@|regarde elior niko
+@|cam niko
+Niko|Elle est grande, cette maison. Il y a combien de pièces ?
+@|cam elior
+Elior|Ça dépend si tu comptes celles qui sont fermées.
+@|regarde niko angel
+@|cam niko
+Niko|Fermées pourquoi ?
+@|cam angel
+~|0.8
+@|note 18
+Angel|Il n'y a rien à voir.
+@|regarde elior angel
+Angel|Qui reprend du pain ?
+[sujet3]
+@|regarde elior niko
+@|regarde niko elior
+@|cam elior
+@|note 19
+Elior|Il avait un ami imaginaire. Il lui gardait du dessert.
+@|regarde blue elior
+@|cam blue
+Blue|Je ne m'en souviens pas du tout.
+@|vue 0.05 1.35 13.6 1.0 1.0 14.9
+@|son vaisselle
+*|Le couteau d'Angel s'arrête dans l'assiette.
+~|0.8
+@|regarde angel blue
+@|cam angel
+Angel|Tu étais petit. Tu rêvais beaucoup.
+[sujet4]
+@|regarde blue niko
+@|regarde niko blue
+@|face blue 2
+@|cam blue
+Blue|Montre-leur.
+@|cam niko
+Niko|Non.
+@|face blue 0
+@|regarde elior niko
+@|cam elior
+Elior|Montre-nous quoi ?
+@|regarde niko elior
+@|cam niko
+Niko|Je me transforme en chat. Voilà. On peut passer au fromage ?
+@|regarde angel niko
+@|cam angel
+Angel|Quel genre de chat ?
+@|regarde niko angel
+@|cam niko
+Niko|Le genre qu'on ne caresse pas.
+@|cam blue
+Blue|Moi, je n'ai jamais réussi à me transformer.
+@|regarde niko blue
+@|cam niko
+@|note 20
+Niko|Ça viendra.
+# ---------------------------------------------------------------- scène 7 : le noir
+[dessert]
+@|tarte 1
+@|vue 0.0 2.3 11.9 0.0 0.8 14.6
+~|1.6
+@|regarde elior niko
+@|regarde angel niko
+@|regarde niko elior
+@|regarde blue elior
+@|leve elior 1
+@|cam elior
+Elior|À Niko. Qui a retrouvé la clé avant qu'on boive de l'eau.
+@|leve angel 1
+@|regarde niko angel
+@|cam angel
+Angel|À Niko. Tu as ta place, ici.
+@|face blue 2
+@|vue -0.55 1.8 12.9 0.05 0.95 14.6
+~|0.8
+@|son cloche
+~|2.2
+@|noir 1
+@|son coupure
+@|leve elior 0
+@|leve angel 0
+~|2
+Angel|Ne bougez pas. Je vais voir.
+~|0.8
+Blue|Papa ? Attends. Écoute.
+[compte]
+~|1
+Niko|(un souffle) Blue. On est combien ?
+~|1.6
+@|assiettes 5
+@|restes 1
+@|face blue 0
+@|tourne niko 0 14.3
+@|tourne blue 0 14.3
+@|tourne elior 0 14.3
+@|tourne angel 0 14.3
+@|vue 0.0 1.5 14.5 0.0 0.8 12.6
+@|noir 0
+@|son ampoule
+@|gresille 0.8
+~|1.6
+@|vue 0.0 1.95 14.3 0.0 0.72 15.35
+~|1.4
+*|Quelqu'un a mangé dans la cinquième assiette.
+@|vue 0.0 1.42 14.35 0.0 1.0 12.4
+@|glisse 0.0 1.42 16.7 0.0 0.92 13.7 6.5
+~|7
+@|son voix
+Une voix|Bonsoir.
+@|noir 1
 # ---------------------------------------------------------------- le carnet : phrases entendues (le numéro est celui de « note »)
 [carnet]
 Elior|Entre, tu vas prendre froid.
@@ -380,3 +627,13 @@ Angel|En lieu sûr.
 Angel|Là, je m'en souviendrai.
 Blue|La porte est fermée depuis des semaines.
 Niko|J'adore cette maison.
+Blue|Tout le temps. Tu t'y feras.
+Angel|Comme d'habitude.
+Angel|Je t'aime quand même.
+Niko|Et moi, je me mets où ?
+Blue|Je n'étais pas enfermé. J'étais dehors.
+Niko|On demande toujours qui est là.
+Angel|Il n'y a rien à voir.
+Elior|Il avait un ami imaginaire.
+Niko|Ça viendra.
+Angel|Personne.
