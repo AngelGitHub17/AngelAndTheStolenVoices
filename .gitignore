@@ -1,9 +1,5 @@
-# Produits par la compilation et par « make donnees »
+# Produits par la compilation. romfs/ est gardé : son contenu doit rester identique d'une version à l'autre pour de petites mises à jour.
 build*/
-romfs/*.raw
-romfs/*.bin
-romfs/*.t3x
-romfs/*.bcfnt
-romfs/*.shbin
+sortie/
 __pycache__/
 .DS_Store

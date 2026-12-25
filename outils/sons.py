@@ -78,3 +78,24 @@ for n,d in MEL:
     k=np.arange(int((d*.42+.10)*F))/F; fr=f(n-12); fz=fr*(1+.006*np.sin(2*np.pi*5.2*k)*np.minimum(1,k/.3)-.03*np.exp(-k*28)); w=2*np.pi*np.cumsum(fz)/F
     s=(np.sin(w)+.34*np.sin(2*w)+.13*np.sin(3*w)+.04*np.sin(4*w)+.02*rng.randn(len(k)))*np.minimum(1,k/.05)*np.minimum(1,(k[-1]-k)/.09); i=int(p*F); o[i:i+len(s)]+=s*(.8+.2*(d>1)); p+=d*.42
 sfx("s_comptine",o,.5)
+# --- scènes 3 et 4 : la cuisine, la clé, la cave
+def pose(s,t0,o,v=1.): i=int(t0*F); e=min(len(o)-i,len(s)); o[i:i+e]+=s[:e]*v
+def porcel(fr,v,d=.7): t=T_(d); return v*sum(np.sin(2*np.pi*fr*k*t)*np.exp(-t*(9+5*k))/k for k in(1,1.52,2.61,3.9))
+o=np.zeros(int(2.0*F)); [pose(porcel(fr,v),t0,o) for t0,fr,v in((0,1900,1),(.11,2140,.6),(.19,1980,.4),(.25,2210,.25))]; [pose(tinte(0,fr,v,T_(.4)),t0,o) for t0,fr,v in((0,3900,.5),(.12,4300,.35),(.20,3700,.25))]; sfx("s_porcelaine",o,.6)
+o=np.zeros(int(1.5*F)); pose(porcel(1700,.35),.05,o); [pose(tinte(0,fr,v,T_(.4)),t0,o) for t0,fr,v in((.0,3600,.6),(.16,4200,.8),(.34,3900,.5),(.5,4500,.3))]; sfx("s_prend",o,.5)
+o=np.zeros(int(1.4*F)); [pose(tinte(0,fr,v,T_(.5)),t0,o) for t0,fr,v in((0,3300,.6),(.30,2700,1),(.42,3500,.6),(.55,3300,.35),(.70,3250,.2))]; sfx("s_accroche",o,.5)
+t=T_(3.4); g=np.clip(np.sin(2*np.pi*np.cumsum(15+7*np.sin(2*np.pi*.31*t)+3*np.sin(2*np.pi*1.1*t))/F),0,1)**2; e=np.where((t<1.3)|((t>1.75)&(t<3.1)),1,0.); e=filtre(e,.004+0*t); w=2*np.pi*np.cumsum(150+40*np.sin(2*np.pi*.45*t+1))/F
+sfx("s_chaise",(filtre(rng.randn(len(t)),.12+0*t)*1.4+np.sin(w)*.5+.4*np.sign(np.sin(1.98*w)))*g*e,.62)
+def bande(s,fc,q):                                                             # résonateur à fréquence mobile
+    o=np.zeros_like(s); a=b=0.
+    for i,x in enumerate(s): w0=2*np.sin(np.pi*fc[i]/F); a+=w0*b; h=x-a-q*b; b+=w0*h; o[i]=b
+    return o
+SY=[(.00,.34,760,1250),(.50,.13,420,1500),(.64,.20,600,950),(.90,.20,330,800),(1.10,.20,680,1300),(1.31,.16,420,1900),(1.48,.42,560,1800)]      # « Là, je m'en souviendrai »
+t=T_(2.4); e=np.zeros_like(t); f1=np.full_like(t,600.); f2=np.full_like(t,1300.)
+for t0,d,a,b in SY: k=(t>=t0)&(t<t0+d); e[k]+=np.sin(np.pi*(t[k]-t0)/d)**.6; f1[t>=t0]=a; f2[t>=t0]=b
+f1,f2=filtre(f1-600,.004+0*t)+600,filtre(f2-1300,.004+0*t)+1300; src=(rng.randn(len(t))*.7+np.sign(np.sin(2*np.pi*np.cumsum(98-9*t)/F))*.10)*e; sfx("s_murmure",bande(src,f1,.16)+.7*bande(src,f2,.14)+.25*bande(src,0*t+2700,.2),.5)
+t=T_(.55); sfx("s_goupille",(np.sin(2*np.pi*880*t)+.5*np.sin(2*np.pi*880*2.76*t)*np.exp(-t*14)+.25*np.sin(2*np.pi*880*5.4*t)*np.exp(-t*30))*np.exp(-t*8)*np.minimum(1,t/.001)+rng.randn(len(t))*np.exp(-t*260)*.4,.5)
+o=np.zeros(int(.9*F)); [pose(np.sin(2*np.pi*fr*T_(.25))*np.exp(-T_(.25)*38)+filtre(rng.randn(int(.25*F)),.4+0*T_(.25))*np.exp(-T_(.25)*60),t0,o,v) for t0,fr,v in((0,420,.6),(.16,260,1),(.21,150,1),(.48,330,.4))]; sfx("s_ouvre",o,.7)
+t=T_(.62); sfx("s_crayon",filtre(rng.randn(len(t)),.55+0*t)*np.clip(np.sin(2*np.pi*6.4*t+.6*np.sin(17*t)),0,1)**.7*np.minimum(1,(t[-1]-t)/.08),.16)
+o=np.zeros(int(1.0*F)); [pose(porcel(fr,v,.4),t0,o) for t0,fr,v in((0,1300,1),(.13,1420,.8),(.27,1360,.7),(.40,1500,.6))]; sfx("s_vaisselle",o,.4)
+o=np.zeros(int(.8*F)); [pose(porcel(fr,v,.5),t0,o) for t0,fr,v in((0,2500,.8),(.09,2850,.5))]; sfx("s_verre",o,.35)

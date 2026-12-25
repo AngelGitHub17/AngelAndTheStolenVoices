@@ -5,7 +5,7 @@ de [Angel and The Life Broken](https://github.com/AngelGitHub17/AngelAndTheLifeB
 
 Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque chose dans la maison apprend à parler comme eux.
 
-> Projet en cours de développement — **démo** : le perron et l'entrée (chapitre 1, scènes 1 et 2).
+> Projet en cours de développement — **démo** : chapitre 1, scènes 1 à 4 (le perron, l'entrée, la cuisine, la cave).
 
 ![Captures de la démo](conception/apercu.png)
 
@@ -22,33 +22,36 @@ Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS).
 | L / R (ou stick C) | Tourner la caméra |
 | A (ou écran tactile) | Agir, parler |
 | B (maintenir) | Marcher plus vite |
+| Y (ou écran tactile) | Carnet |
 | START | Pause |
 | SELECT | Images par seconde |
 
-Au lancement, le jeu mesure le bruit de la pièce avec le micro. Rien n'est enregistré ni envoyé.
+Au lancement, le jeu mesure le bruit de la pièce avec le micro. Dans la cave, il écoute encore : un bruit fait vaciller la lampe. Rien n'est enregistré ni envoyé.
 La partie se sauvegarde à l'horloge de l'entrée (`sdmc:/3ds/AngelStolenVoices/partie.sav`).
 
 Pas de son ? Menu Rosalina (L + Bas + SELECT), *Miscellaneous options*, *Dump DSP firmware*, puis relancer le jeu.
 
 ## Compiler
 
-Prérequis : [devkitARM](https://devkitpro.org/) avec `3ds-dev`, Python 3 avec `numpy` et `pillow`.
+Prérequis : [devkitARM](https://devkitpro.org/) avec `3ds-dev`. Python 3 avec `numpy` et `pillow` pour refaire les données.
 
 ```sh
-make donnees        # modèles 3D, décor, sons, icône
-make                # build/jeu.3dsx
-cia/faire_cia.sh base   # jeu complet, crée aussi base-X.Y.json (à garder dans le dépôt)
+make                    # build/jeu.3dsx
+make donnees            # refait modèles 3D, décors, sons et icône (à lancer après une modification dans outils/)
+cia/faire_cia.sh base   # jeu complet, crée aussi base-X.Y.json (makerom nécessaire)
 cia/faire_cia.sh maj    # mise à jour : seulement ce qui a changé depuis le dernier jeu complet
 ```
 
-Il faut `makerom` et `bannertool`. La version est dans `version.txt`.
+### Publier une version : automatique
 
-### Publier une version
+1. Écrire la partie `## X.Y` dans `nouveautes.md`.
+2. Changer `version.txt` et envoyer sur `main`.
 
-1. Changer `version.txt`, compiler, puis `cia/faire_cia.sh maj` (ou `base` si la mise à jour dépasse la moitié du jeu).
-2. Créer la release `vX.Y` et y joindre le `.cia` produit. NounoursStore la trouve tout seul.
+GitHub compile, choisit entre petite mise à jour et jeu complet (rien de complet en ligne, ou mise à jour de plus de la moitié du jeu), puis crée la release `vX.Y`. NounoursStore la trouve tout seul.
+La toute première release se lance à la main : onglet *Actions*, *Publier la version*, *Run workflow*.
 
 Ne jamais changer `UniqueId` dans `cia/jeu.rsf`. Dans le code, ouvrir les données avec `majOuvrir` ou `majChemin` (`source/maj.h`), jamais avec `romfs:/`.
+Garder `romfs/` et les `base-X.Y.json` dans le dépôt.
 
 - `romfs/textes.txt` : dialogues et mise en scène
 - `outils/` : générateurs (modèles, sons, interface)

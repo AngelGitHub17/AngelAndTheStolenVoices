@@ -1,0 +1,60 @@
+name: Publier la version
+
+# Part tout seul quand version.txt change sur main : compile, fabrique le jeu complet ou la petite mise à jour, puis crée la release.
+# NounoursStore trouve ensuite la release sans rien envoyer sur le site.
+# La toute première publication se lance à la main : onglet Actions, « Publier la version », « Run workflow ».
+# Pour arrêter l'automatisation : onglet Actions, « Publier la version », « ... », « Disable workflow ».
+on:
+  push:
+    branches: [main]
+    paths: [version.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IMAGE: devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+      MAKEROM_COMMIT: d52c2b0e788c2d085763d7c5dcc4b2edd9ffb7d8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Outil makerom
+        run: |
+          git init -q /tmp/ctr && cd /tmp/ctr
+          git fetch -q --depth 1 https://github.com/3DSGuy/Project_CTR "$MAKEROM_COMMIT" && git checkout -q FETCH_HEAD
+          make -C makerom deps > /tmp/makerom.log 2>&1 && make -C makerom >> /tmp/makerom.log 2>&1 || { tail -40 /tmp/makerom.log; exit 1; }
+          echo "MAKEROM=/tmp/ctr/makerom/bin/makerom" >> "$GITHUB_ENV"
+
+      - name: Compiler le jeu
+        run: |
+          touch romfs/*
+          docker run --rm -v "$PWD:/jeu" -w /jeu "$IMAGE" bash -lc make
+          sudo chown -R "$(id -u):$(id -g)" .
+          git checkout -- romfs
+
+      - name: Fabriquer le paquet
+        id: paquet
+        run: python3 outils/publier.py prepare
+
+      - uses: actions/upload-artifact@v4
+        if: steps.paquet.outputs.faire == 'oui'
+        with:
+          name: AngelAndTheStolenVoices-${{ steps.paquet.outputs.version }}
+          path: sortie/
+
+      - name: Créer la release
+        if: steps.paquet.outputs.faire == 'oui' && (github.event_name == 'workflow_dispatch' || steps.paquet.outputs.premiere == 'non')
+        run: python3 outils/publier.py publie
+
+      - name: Première publication à lancer à la main
+        if: steps.paquet.outputs.faire == 'oui' && github.event_name == 'push' && steps.paquet.outputs.premiere == 'oui'
+        run: echo "::notice::Aucune release pour l'instant. Lance la première avec « Run workflow », les suivantes partiront toutes seules."

@@ -71,6 +71,7 @@ Elior|Vous avez ouvert ? Je n'ai pas entendu.
 Niko|Je croyais que c'était vous.
 Elior|Elle fait ça, parfois. C'est une vieille maison.
 @|face elior 2
+@|note 0
 Elior|Entre, tu vas prendre froid.
 Elior|Et dis-moi « tu ».
 @|face elior 0
@@ -123,6 +124,7 @@ Niko|Quelqu'un s'en sert, de celui-là.
 @|cam auto
 @|regarde angel niko
 @|regarde niko angel
+@|note 1
 Angel|Bonsoir.
 Niko|Bonsoir. Monsieur. Angel. Monsieur Angel.
 @|regarde blue niko
@@ -130,12 +132,14 @@ Blue|(tout bas) Respire.
 @|regarde blue angel
 Angel|C'est donc toi, le serrurier.
 [choix0]
+@|note 2
 Niko|Oui. Promis, j'ai sonné.
 @|face angel 2
 @|cam angel
 *|Angel sourit presque.
 ~|0.6
 [choix1]
+@|note 3
 Niko|Oui. Et vos serrures sont magnifiques.
 @|face blue 1
 @|cam blue
@@ -150,5 +154,229 @@ Niko|Oui. Et vos serrures sont magnifiques.
 @|cam angel
 @|hoche angel
 ~|1
+@|note 4
 Angel|Tu réfléchis avant de parler. C'est rare, ici.
 ~|0.4
+# ---------------------------------------------------------------- scène 3 : la cuisine
+[cuisine]
+@|place niko 0.45 5.9
+@|la elior -3.25 8.0
+@|la blue 3.2 7.3
+@|la angel -1.7 7.0
+@|tourne elior -5 8.0
+@|tourne blue 5 7.3
+@|tourne niko 0 8
+@|regarde angel elior
+@|vue 2.7 2.35 5.75 -1.2 0.85 8.4
+~|1.4
+@|regarde elior angel
+Elior|Blue, arrête de goûter. Angel, dehors.
+@|va angel -0.45 5.7
+@|va angel -0.45 3.5
+~|1.8
+@|regarde niko elior
+@|regarde elior niko
+@|face elior 2
+@|cam elior
+Elior|Niko, tu veux bien mettre la table ?
+@|face elior 0
+@|tourne elior -5 8.0
+@|regarde angel niko
+@|attends
+[parle_elior]
+@|place niko -2.55 9.0
+@|regarde niko elior
+@|vue -2.35 1.75 6.35 -3.5 1.25 8.6
+Niko|Ta montre retarde.
+@|regarde elior niko
+Elior|Je sais. C'est Angel qui me l'a offerte.
+@|cam elior
+@|note 5
+Elior|Elle retarde depuis le premier jour, et je ne lui ai jamais dit.
+@|cam niko
+Niko|Pourquoi ?
+@|face elior 2
+@|cam elior
+Elior|Il l'a choisie tout seul. Il en était très fier.
+@|face elior 0
+@|tourne elior -5 8.0
+[parle_blue]
+@|place niko 2.35 6.5
+@|regarde niko blue
+@|vue 1.7 1.7 8.5 3.6 1.4 6.9
+*|Blue ouvre le bon placard sans regarder.
+@|regarde blue niko
+@|cam blue
+Blue|Alors ? Ils te plaisent ?
+@|cam niko
+Niko|Ton père m'a regardé comme si j'étais un cadenas.
+@|face blue 2
+@|cam blue
+@|note 6
+Blue|C'est bon signe. Il adore les cadenas.
+@|face blue 0
+[parle_angel]
+@|place niko 0.4 4.35
+@|regarde niko angel
+@|regarde angel niko
+@|vue -0.75 1.62 5.3 -0.12 1.40 3.4
+~|0.8
+Angel|Cette brûlure ?
+@|vue -0.55 1.55 2.3 0.35 1.35 4.4
+Niko|Un coffre piégé. J'ai gagné. Lui aussi, un peu.
+@|note 7
+@|regarde angel niko
+[vin]
+@|place niko -0.4 6.3
+@|la elior -2.3 9.5
+@|la angel 0.75 10.1
+@|la blue 1.75 7.2
+@|regarde niko elior
+@|regarde blue elior
+@|regarde angel elior
+@|regarde elior angel
+@|vue 0.6 2.0 5.6 -0.2 1.05 9.4
+~|1
+Elior|Il manque le vin. Angel, la clé de la cave ?
+@|cam angel
+Angel|Rangée.
+@|cam elior
+Elior|Rangée où ?
+@|cam angel
+~|1.4
+@|note 8
+Angel|… En lieu sûr.
+@|regarde blue niko
+@|cam blue
+Blue|Il l'a perdue.
+@|regarde niko blue
+@|cam niko
+~|0.8
+Niko|Ah.
+~|0.9
+Niko|Je peux ?
+@|vue 0.6 2.0 5.6 -0.2 1.05 9.4
+@|va angel 0.8 11.6
+@|va angel 2.7 12.5
+@|va elior -3.25 8.0
+@|attends
+@|tourne elior -5 8.0
+@|regarde angel niko
+[buffet]
+@|place niko 0.05 17.05
+@|place blue -1.5 16.9
+@|tourne niko 0.05 19
+@|regarde blue niko
+@|vue 1.35 1.35 15.9 -0.1 0.85 17.6
+~|0.8
+@|ecoute 1
+~|1.8
+@|son porcelaine
+*|Une clé tombe dans de la porcelaine.
+@|son prend
+*|Quelqu'un la reprend.
+@|son bois
+~|0.55
+@|son bois
+~|0.55
+@|son bois
+~|0.55
+@|son bois
+~|0.55
+*|Des pas s'éloignent, puis s'arrêtent.
+@|son tic
+~|1
+@|son tac
+~|1
+@|son tic
+*|Tout près, un tic-tac.
+@|ecoute 0
+~|1.2
+*|La soupière est vide.
+# ---------------------------------------------------------------- scène 4 : la clé de la cave
+[coffre]
+@|place niko -4.62 4.5
+@|place blue -3.6 2.9
+@|tourne niko -6 4.5
+@|regarde blue niko
+@|vue -3.3 1.35 5.65 -5.4 1.1 4.35
+~|0.8
+@|ecoute 1
+~|1.8
+@|son accroche
+*|Quelqu'un accroche une clé.
+@|son murmure
+@|note 9
+Angel|(tout bas) Là, je m'en souviendrai.
+@|ecoute 0
+~|1.2
+[cle]
+~|0.5
+@|son cles
+*|La clé de la cave était accrochée derrière le balancier.
+[porte_cave]
+@|place niko 0.45 2.6
+@|place blue -0.4 3.7
+@|tourne niko 2 2.6
+@|regarde blue niko
+@|vue -0.7 1.6 1.2 0.7 1.3 2.9
+~|0.6
+@|ecoute 1
+~|1.8
+@|son chaise
+*|Une chaise qu'on tire, lentement.
+~|1.4
+@|ecoute 0
+@|peur niko 2.5
+~|1.3
+@|regarde niko blue
+@|cam niko
+Niko|Blue ? Quelqu'un est descendu ce soir ?
+@|cam blue
+@|note 10
+Blue|La porte est fermée depuis des semaines.
+@|cam niko
+~|1
+@|note 11
+Niko|D'accord. Super. J'adore cette maison.
+[cave]
+@|vue 0.55 3.2 1.3 -0.1 0.4 7.6
+@|va niko 0 3.9
+@|attends
+@|vue -2.6 1.8 4.4 0.4 0.75 8.6
+@|va niko 0.75 6.4
+~|2.6
+*|Il n'y a personne.
+[chaise]
+@|place niko 0.75 7.7
+@|tourne niko 0 8.5
+@|vue -1.75 1.55 6.5 0.25 0.62 8.6
+*|Une chaise, au milieu de la pièce, face au mur.
+[marques]
+@|place niko 2.4 11.0
+@|tourne niko 2.4 13
+@|vue 0.95 1.55 10.75 2.7 1.15 12
+~|0.8
+*|Des traits de crayon, groupés par cinq.
+*|Il y en a trop pour les compter.
+@|peur niko 1.6
+[bouteille]
+@|son verre
+@|donne 4
+~|0.6
+[retour]
+Niko|Pas sans le vin.
+# ---------------------------------------------------------------- le carnet : phrases entendues (le numéro est celui de « note »)
+[carnet]
+Elior|Entre, tu vas prendre froid.
+Angel|Bonsoir.
+Niko|Oui. Promis, j'ai sonné.
+Niko|Oui. Et vos serrures sont magnifiques.
+Angel|C'est rare, ici.
+Elior|Je ne lui ai jamais dit.
+Blue|C'est bon signe.
+Niko|J'ai gagné. Lui aussi, un peu.
+Angel|En lieu sûr.
+Angel|Là, je m'en souviendrai.
+Blue|La porte est fermée depuis des semaines.
+Niko|J'adore cette maison.
