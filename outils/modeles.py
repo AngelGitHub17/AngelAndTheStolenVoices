@@ -84,6 +84,33 @@ im,d=T32(238,121,5)
 for y in(0,8,16,24):
     d.line((0,y,31,y),fill=(196,200,204,255)); [d.line((x,y,x,y+7),fill=(196,200,204,255)) for x in((y//8%2)*8,(y//2%8)*2+16)]
 case("faience",im)
+def v_angelf():                                                                # Angel, forme féminine : traits du jeu DS (lunettes, yeux orange), œil gauche électronique gardé
+    im=Image.new("RGBA",(32,32),PEAU); d=ImageDraw.Draw(im); d.rectangle((0,0,31,4),fill=(196,30,48,255)); IR,IR2,NO,CI=(238,122,24,255),(255,186,84,255),(84,30,8,255),(52,16,30,255)
+    for x0,s in((4,1),(20,-1)):
+        X=lambda i:x0+i if s>0 else x0+7-i                                       # i : 0 dehors, 7 vers le nez
+        R=lambda i0,y0,i1,y1,c:d.rectangle((min(X(i0),X(i1)),y0,max(X(i0),X(i1)),y1),fill=c)
+        R(0,13,7,20,(255,251,250,255)); R(2,12,6,20,IR); R(3,18,5,20,IR2); R(3,14,5,17,NO); d.rectangle((x0+(3 if s>0 else 2),13,x0+(4 if s>0 else 3),14),fill=(255,255,255,255))
+        R(0,11,7,11,CI); R(-1,12,0,12,CI); d.point((X(-2),10),fill=CI); d.point((X(-1),10),fill=CI); d.point((X(-2),12),fill=CI)
+        d.rectangle((x0-2,9,x0+9,22),outline=(70,60,80,255)); [d.point(q,fill=PEAU) for q in((x0-2,9),(x0+9,9),(x0-2,22),(x0+9,22))]
+        for i,y in enumerate((8,7,7,7,8)): d.point((X(1+i),y),fill=(150,24,44,255))
+    for q in((21,13),(21,19),(25,13),(25,19)): d.point(q,fill=(255,226,180,255))
+    d.point((23,16),fill=(240,253,255,255)); d.line((14,14,17,14),fill=(70,60,80,255)); d.point((16,22),fill=(228,170,152,255))
+    for x in(2,26): d.rectangle((x,23,x+3,24),fill=(252,190,180,255))
+    d.line((13,26,18,26),fill=(172,62,70,255)); d.point((12,25),fill=(172,62,70,255)); d.point((19,25),fill=(172,62,70,255)); d.line((14,27,17,27),fill=(226,140,134,255)); return im
+def ferme_af(im):
+    im=im.copy(); d=ImageDraw.Draw(im)
+    for x0 in(4,20): d.rectangle((x0-1,10,x0+8,20),fill=PEAU); d.line((x0,17,x0+7,17),fill=(52,16,30,255)); d.point((x0-1,16),fill=(52,16,30,255)); d.point((x0+8,16),fill=(52,16,30,255))
+    return im
+def rit_af(im):
+    im=im.copy(); d=ImageDraw.Draw(im); d.rectangle((11,24,21,28),fill=PEAU); d.line((12,25,19,25),fill=(172,62,70,255)); d.rectangle((13,26,18,26),fill=(255,250,246,255)); d.line((14,27,17,27),fill=(212,96,96,255)); d.point((11,24),fill=(172,62,70,255)); d.point((20,24),fill=(172,62,70,255)); return im
+case("v_angelf",v_angelf()); case("vf_angelf",ferme_af(v_angelf())); case("vs_angelf",rit_af(v_angelf()))
+im,d=T32(60,130,6); rl_=random.Random(77)                                       # deux rangées de livres
+for y0 in(0,16):
+    d.rectangle((0,y0,31,y0+15),fill=(30,20,16,255)); x=0
+    while x<32:
+        w=rl_.randint(2,4); h=rl_.randint(9,13); c=rl_.choice(((132,46,48),(52,74,108),(70,96,66),(140,108,60),(96,60,96),(90,72,60),(150,140,120))); d.rectangle((x,y0+14-h,min(31,x+w-1),y0+13),fill=c+(255,)); d.line((x,y0+14-h,x,y0+13),fill=tuple(int(v*.6) for v in c)+(255,)); d.line((x+1,y0+17-h,min(31,x+w-1),y0+17-h),fill=(206,176,110,255)); x+=w+(rl_.random()<.12)*2
+    d.rectangle((0,y0+14,31,y0+15),fill=(116,74,46,255))
+case("livres",im)
 print("cases d'atlas",len(T)); assert len(T)<=64
 atlas.save(R+"/gfx/atlas.png")
 # ---------------------------------------------------------------- Niko : 26 ans, serrurier, souriant et peureux (2e version, PROPOSITION)
@@ -574,6 +601,75 @@ MOD["tarte"]=q.contour(.006)
 q=M(); rr=random.Random(3)
 for i in range(9): x,z,w=rr.uniform(-.06,.06),rr.uniform(-.06,.06),rr.uniform(.008,.02); boite(x-w,.016,z-w,x+w,.022+w*.5,z+w,"blanc",rr.choice(((.70,.42,.20),(.62,.20,.18),(.40,.24,.14))),q)
 boite(-.012,.018,-.11,-.004,.024,.10,"metal",(.86,.88,.92),q); MOD["restes"]=q.contour(.004)
+# ---------------------------------------------------------------- Angel, forme féminine : 1,64 m, tenue d'intérieur (traits du jeu DS, modèle d'Echoes of Oblivion)
+R_F,R_F2,V_F,BL_F,CE_F=(.78,.12,.19),(.64,.08,.16),(.56,.25,.76),(.94,.91,.95),(.54,.25,.72)
+def tete_af(face):
+    h=loft([(0,.110,.102,0,.0),(.06,.163,.148,0,.01),(.24,.188,.173,0,0),(.40,.184,.169,0,0)],.5,"blanc",SK,face=face); r=random.Random(9)
+    loft([(-.06,.048,.048,0,-.01),(.03,.048,.048,0,-.01)],.5,"blanc",SK,m=h,bas=False,haut=False)
+    loft([(.08,.186,.10,0,-.09),(.17,.208,.135,0,-.062),(.27,.216,.165,0,-.036),(.36,.218,.20,0,-.012),(.44,.18,.17,0,-.01),(.49,.09,.09,0,-.01)],.55,"cheveux",R_F,m=h)
+    loft([(-.74,.11,.030,0,-.185),(-.55,.185,.045,0,-.185),(-.28,.215,.055,0,-.172),(-.02,.215,.06,0,-.150),(.20,.210,.09,0,-.10)],.5,"cheveux",R_F,m=h)
+    for i in range(8): x=-.17+i*.049; pointe(h,(x,-.62+.02*(i%2),-.19),(x*.15,-.19-.06*((i*3)%4)/3,-.012),.045,V_F if i>=6 else R_F2 if i%3==1 else R_F)
+    for i in range(6): x=-.15+i*.06; pointe(h,(x,.42,.155),(r.uniform(-.03,.03),-.115-(i%2)*.030,.04),.043,V_F if i==5 else R_F)
+    for s in(-1,1):
+        c=V_F if s>0 else R_F; loft([(-.42,.020,.040,s*.188,.075),(-.14,.030,.060,s*.206,.06),(.32,.036,.078,s*.196,.05)],.4,"cheveux",c,m=h); pointe(h,(s*.188,-.41,.075),(0,-.15,0),.034,c)
+    for i in range(7): a=r.uniform(-2.6,2.6)+math.pi; pointe(h,(.15*math.sin(a),.43,.14*math.cos(a)),(.03*math.sin(a),.035,.03*math.cos(a)-.03),.045,R_F)
+    return h
+t=loft([(-.08,.158,.112,0,0),(.12,.130,.096,0,0),(.31,.168,.130,0,.012),(.41,.180,.126,0,.006),(.52,.166,.10,0,0),(.58,.075,.07,0,0)],.5,"tissu",BL_F)
+loft([(.07,.142,.106,0,0),(.13,.139,.104,0,0)],.5,"blanc",CE_F,m=t); loft([(.545,.115,.088,0,0),(.585,.085,.078,0,0)],.5,"blanc",CE_F,m=t); boite(-.028,.075,.09,.028,.125,.118,"blanc",OR,t)
+_st=base.ST; base.ST=1.24; perso("f_",SK,t,BL_F,SK,(.60,.48,.76),(.36,.28,.44),CE_F,tete_af("v_angelf"),.84,.016)
+for v,f_ in(("f_tetef","vf_angelf"),("f_tetes","vs_angelf")): MOD[v]=M().add(tete_af(f_),mat(s=1.24)).contour(.016)
+base.ST=_st; c=loft([(-.16,.205,.158,0,0),(0,.160,.118,0,0)],.45,"tissu",BL_F,bas=False); loft([(-.165,.208,.161,0,0),(-.135,.202,.155,0,0)],.45,"blanc",CE_F,bas=False,m=c); MOD["f_pan"]=c.contour(.014)
+# ---------------------------------------------------------------- chapitre 2 : les ailes et leurs portes menteuses
+PORTES=((1,3.5),(-1,5.5),(1,7.5),(-1,9.5))                                       # côté, z ; mêmes valeurs dans main.c
+def aile(papier,tapis,lam):
+    S=lot(); sol_(S,-1.25,.3,2.5,12.5,"parquet",(.52,.34,.23)); plaf(S,-1.25,.3,2.5,12.5,2.8,"bois",(.25,.19,.17)); HT=("papier",papier)
+    mur(S,-1.25,12.8,12.5,(1,0),2.8,haut=HT); mur(S,1.25,.3,12.5,(-1,0),2.8,haut=HT); mur(S,-1.25,.3,2.5,(0,1),2.8,haut=HT); mur(S,1.25,12.8,2.5,(0,-1),2.8,haut=HT)
+    for i in range(23): m=M(); m.quad((-.55,.012,.8+(i+1)*.5),(.55,.012,.8+(i+1)*.5),(.55,.012,.8+i*.5),(-.55,.012,.8+i*.5),"tapis",tapis); S.append((m,1,0))
+    for sd,z in PORTES:
+        q=M(); q.quad((-.47,0,.006),(.47,0,.006),(.47,2.05,.006),(-.47,2.05,.006),"blanc",(.012,.010,.016)); met(S,q,sd*1.25,0,z,-sd*math.pi/2,lum=0)
+        q=M()
+        for x0,x1_,y0,y1 in((-.60,-.47,0,2.18),(.47,.60,0,2.18),(-.47,.47,2.05,2.18)): boite(x0,y0,0,x1_,y1,.10,"bois",NOY,q)
+        met(S,q,sd*1.25,0,z,-sd*math.pi/2,.012)
+    for i,z in enumerate((2.0,4.5,6.5,8.5,11.0)):
+        sd=1 if i%2 else -1; met(S,cadre_(.55,.72,"tableau%d"%(i%3)),sd*1.23,1.42,z,-sd*math.pi/2,.010)
+    for sd,z in((1,5.5),(-1,7.5),(1,10.2),(-1,3.2)):
+        q=M(); boite(-.03,1.80,0,.03,2.0,.10,"metal",(.62,.48,.24),q); met(S,q,sd*1.24,0,z,-sd*math.pi/2,.008); q=M(); cone(6,.05,2.0,2.15,"blanc",(1,.86,.55),r1=.07,m=q); met(S,q,sd*1.14,0,z,lum=0)
+    q=M(); boite(-.32,0,12.42,.32,.34,12.8,"bois",(.36,.21,.13),q); boite(-.25,.34,12.48,.25,1.55,12.8,"bois",(.42,.25,.15),q); boite(-.33,1.55,12.40,.33,2.20,12.8,"bois",(.36,.21,.13),q); boite(-.36,2.20,12.36,.36,2.30,12.8,"bois",(.46,.28,.17),q)
+    boite(-.13,.55,12.47,.13,1.35,12.485,"blanc",(.06,.05,.06),q); boite(-.008,.72,12.455,.008,1.32,12.47,"metal",(.82,.64,.30),q); m=M(); cone(10,.07,0,.012,"metal",(.92,.72,.34),r1=.07,m=m); q.add(m,mat(0,.74,12.465,0,1,rx=-math.pi/2)); met(S,q,cont=.012)
+    q=M(); q.quad((.24,1.63,12.39),(-.24,1.63,12.39),(-.24,2.11,12.39),(.24,2.11,12.39),"cadran",(1,1,1)); met(S,q)
+    return piece(S,(-1.25,.3,1.25,12.8),[((sd*.95,2.05,z),lam,3.6) for sd,z in((1,5.5),(-1,7.5),(1,10.2),(-1,3.2))]+[((0,2.0,11.8),(.42,.32,.2),2.2)],(.165,.160,.205))
+MOD["aile_e"]=aile((.30,.36,.50),(.20,.24,.40),(.95,.66,.38)); MOD["aile_o"]=aile((.46,.22,.25),(.42,.12,.15),(1.0,.62,.34))
+q=boite(0,.01,.012,.94,2.04,.06,"bois",(.36,.20,.13))
+for y0,y1 in((.14,.86),(.98,1.90)): boite(.13,y0,.06,.81,y1,.08,"boiserie",(.44,.26,.17),q)
+boite(.80,1.0,.06,.88,1.18,.10,"metal",(.80,.62,.30),q); boite(.825,1.03,.10,.855,1.075,.104,"blanc",(.05,.03,.03),q); boite(.76,1.11,.10,.87,1.135,.13,"metal",(.86,.68,.34),q); MOD["vantail"]=q.contour(.010)
+S=lot(); mur(S,-1.5,5.29,3,(0,1),3.,("faience",(.40,.43,.42)),("papier",(.36,.30,.24)),hb=1.5); MOD["cloison"]=cuit(S,lambda p,n:(1,1,1),[])
+# ---------------------------------------------------------------- la bibliothèque, coupée en deux par ses rayonnages
+S=lot(); BIB=("papier",(.24,.30,.28)); sol_(S,-5,0,10,7,"parquet",(.46,.30,.21)); plaf(S,-5,0,10,7,4,"boiserie",(.24,.19,.17))
+mur(S,-5,0,10,(0,1),4,haut=BIB); mur(S,5,7,10,(0,-1),4,haut=BIB); mur(S,-5,7,7,(1,0),4,haut=BIB); mur(S,5,0,7,(-1,0),4,haut=BIB)
+def rayon(w,h,dos=False):                                                        # livres dessinés, montants en relief
+    m=M(); boite(-w/2,0,0,w/2,.10,.40,"bois",(.34,.20,.12),m); boite(-w/2,h,0,w/2,h+.10,.42,"bois",(.40,.24,.15),m); n=round(w/.8); k=round((h-.1)/.8)
+    for i in range(n):
+        x0,x1_=-w/2+i*w/n,-w/2+(i+1)*w/n
+        for j in range(k):
+            y0,y1=.1+j*(h-.1)/k,.1+(j+1)*(h-.1)/k; m.quad((x0,y0,.34),(x1_,y0,.34),(x1_,y1,.34),(x0,y1,.34),"livres",(.92,.88,.84))
+            if dos: m.quad((x1_,y0,.06),(x0,y0,.06),(x0,y1,.06),(x1_,y1,.06),"livres",(.92,.88,.84))
+    for i in range(n+1): x=-w/2+i*w/n; boite(x-.03,.1,.0,x+.03,h,.41,"bois",(.36,.21,.13),m)
+    return m
+for x,z,a,w in((-4.98,1.7,math.pi/2,2.4),(-4.98,5.3,math.pi/2,2.4),(4.98,1.7,-math.pi/2,2.4),(4.98,5.3,-math.pi/2,2.4),(-3.1,6.98,math.pi,2.4),(3.1,6.98,math.pi,2.4),(-1.8,.02,0,2.4),(1.8,.02,0,2.4)): met(S,rayon(w,3.3),x,0,z,a)
+for z in(1.2,5.8): met(S,rayon(2.4,3.3,True),.20,0,z,-math.pi/2)
+q=M()                                                                          # la grille entre les deux moitiés
+for i in range(13): z=2.5+i*.166; boite(-.014,0,z-.014,.014,2.9,z+.014,"metal",(.30,.29,.33),q)
+for y in(.12,1.45,2.86): boite(-.02,y,2.4,.02,y+.05,4.6,"metal",(.34,.32,.36),q)
+met(S,q,cont=.007); q=boite(-.21,2.95,2.35,.21,3.4,4.65,"bois",(.36,.21,.13)); met(S,q,cont=.010)
+for x in(-.95,.95): met(S,cadre_(.9,2.2,"vitre",(1,1,1),.12,NOY),x,.9,6.98,math.pi,.012)
+for x in(-3.,3.):
+    q=M(); boite(-.55,.70,-.35,.55,.76,.35,"bois",(.44,.27,.17),q)
+    for a in(-.48,.48):
+        for b_ in(-.28,.28): boite(a-.03,0,b_-.03,a+.03,.70,b_+.03,"bois",NOY,q)
+    boite(-.25,.76,-.12,.05,.80,.14,"blanc",(.86,.80,.68),q); boite(.20,.76,-.05,.42,.86,.12,"blanc",(.20,.28,.40),q); met(S,q,x,0,4.2,0,.010)
+    q=M(); boite(-.02,.76,-.02,.02,1.05,.02,"metal",(.7,.54,.26),q); met(S,q,x-.38,0,4.05,0,.006); q=M(); cone(8,.13,1.03,1.18,"tissu",(.40,.86,.60),r1=.07,m=q); met(S,q,x-.38,0,4.05,lum=0)
+MOD["biblio"]=piece(S,(-5,0,5,7),[((-3.3,1.3,4.0),(1.0,.78,.46),4.6),((2.7,1.3,4.0),(1.0,.78,.46),4.6),((0,3.4,3.2),(.38,.34,.36),6),((0,1.8,6.4),(.10,.16,.30),2.6)],(.175,.172,.20))
+q=rayon(2.4,2.9,True); boite(-1.2,0,.0,1.2,2.9,.05,"bois",(.3,.18,.11),q); MOD["rayon_m"]=q.contour(.012)
 # ---------------------------------------------------------------- écriture
 def ecrit(fichier,noms):
     buf=bytearray(); tab=[]; n=0
@@ -598,7 +694,8 @@ def ecrit(fichier,noms):
     print(fichier,n//3,"triangles")
 LIEUX={"m_perron.bin":["dehors","ciel"],"m_entree.bin":["dedans","battant","balancier"],
 "m_cuisine.bin":["cuisine","assiette","pile","verre","couvert"],"m_cave.bin":["cave","chaise","lampe","bouteille"],
-"m_salon.bin":["salon","repas","tarte","restes"]}      # un fichier par lieu, pour de petites mises à jour
+"m_salon.bin":["salon","repas","tarte","restes"],
+"m_ailes.bin":["f_"+k for k in("torse","tete","tetef","tetes","bras","avant","cuisse","tibia","pan")]+["aile_e","aile_o","vantail","cloison","biblio","rayon_m"]}      # un fichier par lieu, pour de petites mises à jour
 ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
 for f_,v in LIEUX.items(): ecrit(f_,v)
 open(R+"/source/genere.h","w").write("// Généré par outils/modeles.py — ne pas modifier\n#pragma once\nstatic const float TUV[][2]={"+",".join("{%.5ff,%.5ff}"%uv(t,0,0) for t in T)+"};\nenum{"+",".join("T_"+t.upper() for t in T)+"};\n#define TUVL %.5ff\n"%(30.8/256))

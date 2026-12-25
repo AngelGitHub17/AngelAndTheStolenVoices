@@ -1,4 +1,4 @@
-# Dialogues du chapitre 1, repris mot pour mot du document « Personne » (jeu et histoire : DidiKaria).
+# Dialogues des chapitres 1 et 2, tirés du document « Personne » (jeu et histoire : DidiKaria).
 # Qui|texte   *|narration   ~|silence en secondes   @|mise en scène
 [perron1]
 Blue|Ça fait trois minutes.
@@ -613,6 +613,407 @@ Niko|(un souffle) Blue. On est combien ?
 @|son voix
 Une voix|Bonsoir.
 @|noir 1
+# ================================================================ CHAPITRE 2 : Les portes menteuses
+[coucher]
+@|la niko 1.05 3.5
+@|la blue 1.95 3.1
+@|la elior -1.55 3.6
+@|la angel -0.35 4.5
+@|regarde niko elior
+@|regarde blue niko
+@|regarde elior niko
+@|regarde angel niko
+@|vue 0.55 2.15 0.75 0.1 1.05 4.6
+~|1.4
+*|Vingt et une heures. Personne ne parle du dessert.
+@|cam elior
+Elior|Les plombs ont sauté, c'est tout. C'est une vieille maison.
+@|cam niko
+Niko|(tout bas) Les plombs ne mangent pas dans les assiettes.
+@|regarde blue angel
+@|cam blue
+Blue|On va se coucher. Notre chambre est à l'est.
+@|regarde niko blue
+@|vue 0.75 1.55 2.35 -0.4 1.12 4.7
+@|tourne angel 0.75 2.35
+~|0.8
+@|regarde niko angel
+@|forme f
+~|0.75
+@|peur niko 2.2
+~|1.5
+@|face angel 2
+~|1
+@|cam niko
+Niko|Bonsoir. Madame. Angel. Madame Angel.
+@|cam angel
+@|regarde angel niko
+Angel|Angel, ça suffit.
+@|regarde blue niko
+@|cam blue
+Blue|J'ai oublié de te prévenir.
+@|face angel 0
+@|cam angel
+@|note 24
+Angel|C'est toujours moi. Seulement plus près du sol.
+@|regarde elior angel
+@|face elior 2
+@|cam elior
+Elior|Et avec les pieds plus froids.
+@|face elior 0
+@|regarde angel elior
+@|face angel 2
+@|cam angel
+~|1
+@|face angel 0
+@|regarde angel niko
+Angel|Dors bien, Niko. Et laisse les portes tranquilles.
+@|vue 1.9 1.5 1.6 -0.1 1.9 7.4
+@|va angel -0.55 5.4
+@|va angel -0.55 9.4
+@|va elior -1.0 5.0
+@|va elior -0.9 8.6
+~|2.6
+@|va blue 0.75 5.2
+@|va blue 0.7 8.2
+@|va niko 0.95 4.6
+@|va niko 0.8 7.2
+~|3
+[aile1]
+@|regarde blue niko
+@|regarde niko blue
+@|vue 0.6 1.65 0.95 0.2 1.2 4
+~|1.2
+@|cam blue
+Blue|C'est ici. Première porte à gauche.
+Niko|D'accord. Une chambre, un lit, un matin. Facile.
+[cuisine_nuit]
+@|place niko 0.4 6.35
+@|place blue -0.5 6.15
+@|tourne niko 0.4 9
+@|tourne blue -0.5 9
+@|vue 2.7 1.85 6.0 -0.9 0.85 7.6
+~|2
+@|regarde niko blue
+@|cam niko
+Niko|C'est la cuisine.
+@|regarde blue niko
+@|cam blue
+Blue|Je vois.
+@|cam niko
+Niko|On était à l'étage.
+~|0.6
+@|tourne niko 0 3
+@|tourne blue 0 3
+@|vue 0.15 1.75 9.5 0.0 1.2 5.6
+@|peur niko 3
+~|1.8
+*|Derrière eux, le couloir a disparu.
+@|regarde niko blue
+@|regarde blue niko
+@|cam niko
+@|note 22
+Niko|Rassure-moi, c'est une maison à thème ?
+@|cam blue
+Blue|Non.
+@|cam niko
+Niko|J'aurais préféré que tu mentes.
+~|0.6
+@|son grince
+@|vue 0.15 1.75 9.5 0.0 1.2 5.6
+~|1.4
+[aile2]
+@|vue 0.0 1.9 0.95 0.0 1.0 8
+~|1.6
+*|Le couloir est revenu. Ce n'est plus le même.
+@|regarde niko blue
+@|regarde blue niko
+@|cam niko
+Niko|Chaque serrure garde le bruit de la pièce où elle mène. La vraie.
+@|cam blue
+Blue|Alors écoute. On cherche la bibliothèque, elle touche les deux ailes.
+@|cam niko
+Niko|Et si une porte ment ?
+@|cam blue
+Blue|Une porte, oui. Pas une serrure.
+[ecoute_e0]
+@|place niko 0.72 3.5
+@|place blue -0.25 4.55
+@|tourne niko 3 3.5
+@|regarde blue niko
+@|vue -0.82 1.62 2.15 0.90 1.22 3.65
+~|0.6
+@|ecoute 1
+~|1.6
+@|son tic
+~|1
+@|son tac
+~|1
+@|son tic
+*|Un tic-tac, très grave. La grande horloge.
+@|ecoute 0
+~|1
+Niko|C'est l'entrée. On vient de là.
+[ecoute_e1]
+@|place niko -0.72 5.5
+@|place blue 0.25 6.55
+@|tourne niko -3 5.5
+@|regarde blue niko
+@|vue 0.82 1.62 4.15 -0.90 1.22 5.65
+~|0.6
+@|ecoute 1
+~|1.6
+@|son vaisselle
+~|0.7
+@|son verre
+*|De la vaisselle qu'on empile. L'eau coule.
+@|ecoute 0
+~|1
+Niko|Encore la cuisine.
+[ecoute_e2]
+@|place niko 0.72 7.5
+@|place blue -0.25 8.55
+@|tourne niko 3 7.5
+@|regarde blue niko
+@|vue -0.82 1.62 6.15 0.90 1.22 7.65
+~|0.6
+@|ecoute 1
+~|1.6
+@|son pages
+*|Des pages qu'on tourne, une par une.
+@|ecoute 0
+~|1
+Niko|C'est elle. La bibliothèque.
+[ecoute_e3]
+@|place niko -0.72 9.5
+@|place blue 0.25 10.55
+@|tourne niko -3 9.5
+@|regarde blue niko
+@|vue 0.82 1.62 8.15 -0.90 1.22 9.65
+~|0.6
+@|ecoute 1
+~|1.6
+~|1.2
+@|son rassure
+~|0.4
+Une voix|Rassure-moi.
+@|peur niko 4
+@|ecoute 0
+~|1.6
+@|regarde niko blue
+@|cam niko
+Niko|C'est ma voix.
+@|cam blue
+Blue|Tu n'as rien dit.
+@|cam niko
+~|0.8
+Niko|Je sais.
+[non_voix]
+Niko|Non. Pas celle-là. N'importe laquelle, mais pas celle-là.
+[boucle_e]
+*|Ils ressortent dans le même couloir.
+[bloque_e]
+@|place niko 0.72 7.5
+@|place blue -0.25 8.55
+@|tourne niko 3 7.5
+@|regarde blue niko
+@|vue -0.82 1.62 6.15 0.90 1.22 7.65
+~|0.5
+@|son accroche
+*|Elle ne bouge pas. Quelque chose la retient, de l'autre côté.
+Niko|Ce n'est pas la serrure. C'est une autre porte.
+@|cam blue
+Blue|Papa et Elior sont à l'ouest. L'horloge, au fond, sonne dans les deux ailes.
+[ferme_e]
+@|place niko 0.72 3.5
+@|place blue -0.25 4.55
+@|tourne niko 3 3.5
+@|regarde blue niko
+@|vue -0.82 1.62 2.15 0.90 1.22 3.65
+~|0.5
+@|son claque
+~|0.9
+@|son grince
+*|Loin à l'ouest, une porte se libère.
+[arrive_e]
+*|Derrière la porte, cette fois, il y a vraiment des livres.
+[marche]
+@|la angel -0.35 5.0
+@|la elior 0.45 4.2
+@|tourne angel 0 9
+@|tourne elior 0 9
+@|vue 1.95 1.9 3.0 -0.1 1.7 7.8
+@|va angel -0.35 7.6
+@|va elior 0.45 6.7
+~|2.6
+@|note 25
+Elior|Fais attention à la marche.
+@|attends
+@|regarde angel elior
+@|cam angel
+Angel|Quelle marche ?
+@|regarde elior angel
+@|vue 1.25 3.25 9.0 0.3 2.1 6.6
+Elior|Celle qui n'était pas là hier.
+~|0.5
+@|note 23
+Elior|Avance, je te suis.
+@|vue 1.95 1.9 3.0 -0.1 2.6 8.4
+@|va angel -0.35 9.4
+@|va elior 0.45 8.7
+~|2.4
+[aile_o]
+@|vue 0.0 1.9 0.95 0.0 1.0 8
+~|1.4
+@|regarde elior angel
+@|cam elior
+Elior|Notre chambre était la première à gauche.
+@|regarde angel elior
+@|cam angel
+Angel|Était.
+@|son focus
+~|0.8
+@|tourne angel 0 9
+Angel|Il y a des traces de mains sur trois portes. Pas sur la quatrième.
+[bloque_o]
+@|place angel 0.72 3.5
+@|place elior -0.25 4.55
+@|tourne angel 3 3.5
+@|regarde elior angel
+@|vue -0.82 1.62 2.15 0.90 1.22 3.65
+~|0.5
+@|son accroche
+*|Elle résiste. Quelque chose la retient, de l'autre côté.
+@|cam elior
+Elior|Une porte ouverte à l'est, peut-être. L'horloge les préviendra.
+[lourde]
+@|place angel -0.72 5.5
+@|place elior 0.25 6.55
+@|tourne angel -3 5.5
+@|regarde elior angel
+@|vue 0.82 1.62 4.15 -0.90 1.22 5.65
+~|0.5
+*|La porte est trop lourde. Elle ne bouge pas.
+@|cam elior
+Elior|Il faudrait tes autres bras.
+[ferme_o]
+@|place angel -0.72 5.5
+@|place elior 0.25 6.55
+@|tourne angel -3 5.5
+@|regarde elior angel
+@|vue 0.82 1.62 4.15 -0.90 1.22 5.65
+~|0.5
+@|son claque
+~|0.9
+@|son grince
+*|Loin à l'est, une porte se libère.
+[recule]
+@|place angel 0.72 3.5
+@|place elior -0.25 4.55
+@|tourne angel 3 3.5
+@|regarde elior angel
+@|vue -0.82 1.62 2.15 0.90 1.22 3.65
+~|0.5
+@|son grince
+*|La poignée se dérobe. La porte recule, comme si elle le reconnaissait.
+[recule2]
+@|cam elior
+Elior|Attends. C'est toi qu'elle évite.
+@|cam angel
+~|1
+@|cam elior
+Elior|Change. Pour voir.
+[hesite]
+@|place angel 0.72 3.5
+@|place elior -0.25 4.55
+@|tourne angel 3 3.5
+@|regarde elior angel
+@|vue -0.82 1.62 2.15 0.90 1.22 3.65
+~|0.5
+@|regarde elior angel
+~|0.8
+*|La poignée ne bouge pas. La maison hésite.
+@|cam elior
+Elior|Elle n'a pas reculé, cette fois.
+@|cam angel
+Angel|Comme ça, elle ne sait pas qui je suis.
+@|regarde angel elior
+@|cam elior
+Elior|Qui ça, « elle » ?
+@|cam angel
+~|1.3
+Angel|La maison.
+[boucle_o]
+*|Le même couloir. Les mêmes tableaux.
+[arrive_o]
+*|Une odeur de papier et de poussière. La bibliothèque.
+[biblio]
+@|la niko 1.5 3.3
+@|la blue 1.35 4.2
+@|la elior -2.0 2.7
+@|la angel -1.4 3.6
+@|tourne niko -3 3.5
+@|tourne blue -3 3.9
+@|tourne elior 3 3.2
+@|tourne angel 3 3.7
+@|vue -3.9 2.3 1.3 0.6 0.95 4.0
+~|1.6
+@|cam blue
+Blue|Papa ?
+@|cam angel
+Angel|Blue. Vous n'êtes pas couchés.
+@|regarde niko angel
+@|cam niko
+Niko|On a essayé. La chambre était une cuisine.
+@|vue 3.2 1.7 2.2 -0.5 1.1 3.9
+~|0.6
+@|regarde niko blue
+Niko|Je peux ouvrir la grille.
+@|va niko 0.62 3.5
+@|attends
+@|tourne niko -3 3.5
+~|1
+@|cam niko
+Niko|Il n'y a pas de serrure. C'est de la triche.
+@|vue -3.9 2.3 1.3 0.6 0.95 4.0
+@|son cloche
+~|1.1
+@|son cloche
+~|1.1
+@|son cloche
+~|1.1
+@|son cloche
+~|1.1
+*|L'horloge sonne dix coups.
+@|regarde elior angel
+@|cam elior
+@|tourne elior 3 3.2
+Elior|Ma montre dit huit heures. Huit heures du matin.
+@|cam niko
+Niko|Elle retarde.
+@|cam elior
+Elior|Oui. Donc il est encore plus tard.
+@|vue -1.9 1.55 3.1 -0.9 2.0 7
+~|2
+*|Derrière les vitres, il fait toujours nuit.
+@|vue -3.9 2.3 1.3 0.6 0.95 4.0
+@|son chaise
+@|rayon 1
+@|peur niko 4
+~|1.3
+@|va niko 1.3 3.3
+~|1.4
+@|cam angel
+Angel|Blue !
+@|vue 3.2 1.7 2.2 -0.5 1.1 3.9
+~|1.2
+@|noir 1
+@|son coupure
+~|2.2
+@|son rassure
+~|0.5
+Une voix|Rassure-moi.
+~|1
 # ---------------------------------------------------------------- le carnet : phrases entendues (le numéro est celui de « note »)
 [carnet]
 Elior|Entre, tu vas prendre froid.
@@ -637,3 +1038,7 @@ Angel|Il n'y a rien à voir.
 Elior|Il avait un ami imaginaire.
 Niko|Ça viendra.
 Angel|Personne.
+Niko|Rassure-moi.
+Elior|Avance, je te suis.
+Angel|C'est toujours moi.
+Elior|Fais attention à la marche.

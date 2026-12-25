@@ -113,3 +113,18 @@ sfx("s_voix",r,.75)
 t=T_(.32); sfx("s_declic",filtre(rng.randn(len(t)),.6+0*t)*(np.exp(-t*150)+.8*np.exp(-np.maximum(0,t-.085)*120)*(t>.085))+.3*np.sin(2*np.pi*640*t)*np.exp(-t*70),.6)
 t=T_(1.3); g=np.where(np.sin(2*np.pi*7*t+4*np.sin(2*np.pi*2.3*t))>.1,1,.12); sfx("s_ampoule",(np.sign(np.sin(2*np.pi*100*t))*.5+np.sin(2*np.pi*300*t)*.4+rng.randn(len(t))*.35)*g*np.minimum(1,(t[-1]-t)/.2),.28)
 t=T_(1.6); sfx("s_coupure",np.sin(2*np.pi*np.cumsum(120*np.exp(-t*1.6)+18)/F)*np.exp(-t*2.4)+filtre(rng.randn(len(t)),.5+0*t)*np.exp(-t*70),.8)
+# --- chapitre 2 : les pages, le changement de forme, « Rassure-moi »
+o=np.zeros(int(1.9*F))
+for t0,d,v in((0,.34,1),(.52,.28,.8),(.98,.42,1),(1.45,.3,.6)): t=T_(d); pose(filtre(rng.randn(len(t)),.25+.5*np.sin(np.pi*t/d))*np.sin(np.pi*t/d)**1.5*(1+.8*(rng.rand(len(t))>.985)),t0,o,v)
+sfx("s_pages",o,.42)
+t=T_(1.5); s_=sum(np.sin(2*np.pi*np.cumsum(fr*(1+.35*np.clip(t/.5,0,1)))/F+k)*np.exp(-np.abs(t-.12*k-.1)*3.2) for k,fr in enumerate((523,659,784,1046,1318,1568))); sfx("s_mue",s_*np.minimum(1,t/.05)*np.minimum(1,(t[-1]-t)/.4)+filtre(rng.randn(len(t)),.7+0*t)*.18*np.exp(-t*4),.42)
+SR=[(.00,.20,720,1250,1,0),(.22,.12,0,0,0,1),(.32,.17,300,1750,1,0),(.50,.12,460,1450,.7,0),(.68,.44,640,1080,1,0)]      # « Rassure-moi », presque la voix de Niko
+t=T_(1.6); e=np.zeros_like(t); b_=np.zeros_like(t); f1=np.full_like(t,700.); f2=np.full_like(t,1250.)
+for t0,d,a,b,v,br in SR:
+    k=(t>=t0)&(t<t0+d); w_=np.sin(np.pi*(t[k]-t0)/d)**.55
+    if br: b_[k]+=w_
+    else: e[k]+=w_*v; f1[t>=t0]=a; f2[t>=t0]=b
+e=filtre(e,.012+0*t); f1,f2=filtre(f1-700,.004+0*t)+700,filtre(f2-1250,.004+0*t)+1250; w=2*np.pi*np.cumsum(148-18*t+2*np.sin(2*np.pi*5*t))/F; g=sum(np.sin(k*w+.4*k*k)/k**.85 for k in range(1,24))+rng.randn(len(t))*.6
+v=bande(g*e,f1,.13)+.6*bande(g*e,f2,.12)+.18*bande(g*e,0*t+2600,.16)+.10*(rng.randn(len(t))-filtre(rng.randn(len(t)),.4+0*t))*b_; r=np.zeros(len(v)+int(.4*F)); r[:len(v)]+=v
+for d_,k_ in((.029,.4),(.071,.3),(.133,.2)): i=int(d_*F); r[i:i+len(v)]+=v*k_
+sfx("s_rassure",r,.6)

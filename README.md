@@ -5,7 +5,7 @@ de [Angel and The Life Broken](https://github.com/AngelGitHub17/AngelAndTheLifeB
 
 Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque chose dans la maison apprend à parler comme eux.
 
-> Projet en cours de développement — **démo** : le chapitre 1 en entier (« Cinq couverts »).
+> Projet en cours de développement — **démo** : les chapitres 1 (« Cinq couverts ») et 2 (« Les portes menteuses ») en entier.
 
 ![Captures de la démo](conception/apercu.png)
 

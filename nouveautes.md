@@ -2,6 +2,16 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.6
+
+Le **chapitre 2 : Les portes menteuses**, en entier. C'est un jeu complet, pas une petite mise à jour.
+
+- Angel a deux formes. La forme féminine arrive dès le coucher. Dans l'aile ouest, X (ou l'écran tactile) passe de l'une à l'autre, et la maison ne réagit pas pareil aux deux.
+- Deux duos à jouer tour à tour : Niko et Blue à l'est, Angel et Elior à l'ouest. L'horloge au fond de chaque couloir passe de l'un à l'autre et sauvegarde.
+- Les portes mentent sur l'endroit où elles mènent, pas les serrures. Une porte ouverte d'un côté peut en bloquer une de l'autre.
+- Trois lieux nouveaux : l'aile est, l'aile ouest et la bibliothèque.
+- Une partie terminée dans la 0.4, la 0.5 ou la 0.5.1 continue : la 0.4 au salon, les deux autres au chapitre 2.
+
 ## 0.5.1
 
 La même chose que la 0.5, en **jeu complet**. La petite mise à jour 0.5 pouvait s'installer sans changer le jeu : la console lançait encore la 0.4.
