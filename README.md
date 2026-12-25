@@ -5,7 +5,7 @@ de [Angel and The Life Broken](https://github.com/AngelGitHub17/AngelAndTheLifeB
 
 Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque chose dans la maison apprend à parler comme eux.
 
-> Projet en cours de développement — **démo 0.2** : le perron et l'entrée (chapitre 1, scènes 1 et 2).
+> Projet en cours de développement — **démo** : le perron et l'entrée (chapitre 1, scènes 1 et 2).
 
 ![Captures de la démo](conception/apercu.png)
 
@@ -14,7 +14,7 @@ Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque
 Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS).
 
 - Depuis la boutique **NounoursStore**, sur la console ;
-- ou le `.cia` avec FBI, ou le `.3dsx` dans `/3ds/` sur la carte SD.
+- ou, depuis les [**Releases**](../../releases), le `.cia` avec FBI ou le `.3dsx` dans `/3ds/` sur la carte SD.
 
 | Touche | Action |
 |---|---|
@@ -37,8 +37,18 @@ Prérequis : [devkitARM](https://devkitpro.org/) avec `3ds-dev`, Python 3 avec `
 ```sh
 make donnees        # modèles 3D, décor, sons, icône
 make                # build/jeu.3dsx
-cia/faire_cia.sh    # build/AngelAndTheStolenVoices.cia (makerom et bannertool nécessaires)
+cia/faire_cia.sh base   # jeu complet, crée aussi base-X.Y.json (à garder dans le dépôt)
+cia/faire_cia.sh maj    # mise à jour : seulement ce qui a changé depuis le dernier jeu complet
 ```
+
+Il faut `makerom` et `bannertool`. La version est dans `version.txt`.
+
+### Publier une version
+
+1. Changer `version.txt`, compiler, puis `cia/faire_cia.sh maj` (ou `base` si la mise à jour dépasse la moitié du jeu).
+2. Créer la release `vX.Y` et y joindre le `.cia` produit. NounoursStore la trouve tout seul.
+
+Ne jamais changer `UniqueId` dans `cia/jeu.rsf`. Dans le code, ouvrir les données avec `majOuvrir` ou `majChemin` (`source/maj.h`), jamais avec `romfs:/`.
 
 - `romfs/textes.txt` : dialogues et mise en scène
 - `outils/` : générateurs (modèles, sons, interface)

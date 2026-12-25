@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Personnages et décors de « Personne » (jeu et univers : DidiKaria). Tout est créé de zéro.
-Produit gfx/atlas.png, romfs/modeles.bin et source/genere.h"""
+Produit gfx/atlas.png, romfs/m_*.bin et source/genere.h"""
 from base import *
 import base
 # ---------------------------------------------------------------- textures
@@ -342,24 +342,28 @@ for i in range(12):
         r0,r1=(40,40) if h1<30 else (40,2); A=(r0*math.sin(a0),h0,r0*math.cos(a0)); B=(r0*math.sin(a1),h0,r0*math.cos(a1)); C=(r1*math.sin(a1),h1,r1*math.cos(a1)); D=(r1*math.sin(a0),h1,r1*math.cos(a0)); sk+= [((A,B,C),(c0,c0,c1)),((A,C,D),(c0,c1,c1))]
 MOD["ciel"]=("ciel",sk)
 # ---------------------------------------------------------------- écriture
-buf=bytearray(); tab=[]; nv=0
-def sv(p,u,n,c):
-    global nv; nv+=1; buf.extend(struct.pack("<8f4B",*map(float,p),*map(float,u),*map(float,n),*[max(0,min(255,int(x*255))) for x in c],255))
-for nom,m in MOD.items():
-    d0=nv
-    if isinstance(m,tuple):
-        for tr,cs in m[1]:
-            for p,c in zip(tr,cs): sv(p,uv("blanc",.5,.5),(0,1,0),c)
-    else:
-        for t_ in m.t:
-            if isinstance(t_[0],str):
-                for k in range(3): sv(t_[1][k],t_[2][k],t_[3][k],t_[4][k])
-            else:
-                for p,u in t_[:3]: sv(p,u,t_[3],t_[4])
-    tab.append((nom,d0,nv-d0))
-with open(R+"/romfs/modeles.bin","wb") as f:
-    f.write(struct.pack("<II",len(tab),nv))
-    for n,a,k in tab: f.write(struct.pack("<16sII",n.encode(),a,k))
-    f.write(buf)
-print("triangles",{n:k//3 for n,_,k in tab if k>2500},"total",nv//3)
+def ecrit(fichier,noms):
+    buf=bytearray(); tab=[]; n=0
+    def sv(p,u,no,c): buf.extend(struct.pack("<8f4B",*map(float,p),*map(float,u),*map(float,no),*[max(0,min(255,int(x*255))) for x in c],255))
+    for nom in noms:
+        m=MOD[nom]; d0=n
+        if isinstance(m,tuple):
+            for tr,cs in m[1]:
+                for p,c in zip(tr,cs): sv(p,uv("blanc",.5,.5),(0,1,0),c); n+=1
+        else:
+            for t_ in m.t:
+                n+=3
+                if isinstance(t_[0],str):
+                    for k in range(3): sv(t_[1][k],t_[2][k],t_[3][k],t_[4][k])
+                else:
+                    for p,u in t_[:3]: sv(p,u,t_[3],t_[4])
+        tab.append((nom,d0,n-d0))
+    with open(R+"/romfs/"+fichier,"wb") as f:
+        f.write(struct.pack("<II",len(tab),n))
+        for nom,a,k in tab: f.write(struct.pack("<16sII",nom.encode(),a,k))
+        f.write(buf)
+    print(fichier,n//3,"triangles")
+LIEUX={"m_perron.bin":["dehors","ciel"],"m_entree.bin":["dedans","battant","balancier"]}      # un fichier par lieu, pour de petites mises à jour
+ecrit("m_personnages.bin",[k for k in MOD if not any(k in v for v in LIEUX.values())])
+for f_,v in LIEUX.items(): ecrit(f_,v)
 open(R+"/source/genere.h","w").write("// Généré par outils/modeles.py — ne pas modifier\n#pragma once\nstatic const float TUV[][2]={"+",".join("{%.5ff,%.5ff}"%uv(t,0,0) for t in T)+"};\nenum{"+",".join("T_"+t.upper() for t in T)+"};\n#define TUVL %.5ff\n"%(30.8/256))

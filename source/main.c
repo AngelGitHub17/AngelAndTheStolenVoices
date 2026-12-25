@@ -1,4 +1,4 @@
-// Angel and the Stolen Voices — démo 0.2 (Nintendo 3DS) : le perron et l'entrée
+// Angel and the Stolen Voices — démo (Nintendo 3DS) : le perron et l'entrée
 // Jeu et univers : DidiKaria. Rendu et personnages articulés repris de « Angel and the Freezing Memory ».
 #include <3ds.h>
 #include <citro3d.h>
@@ -12,6 +12,10 @@
 #include <math.h>
 #include <sys/stat.h>
 #include "genere.h"
+#include "maj.h"                                                   // lit d'abord les fichiers de la mise à jour installée
+#ifndef VERSION
+#define VERSION "?"
+#endif
 
 #define PI 3.14159265f
 #define DTF (GX_TRANSFER_FLIP_VERT(0)|GX_TRANSFER_OUT_TILED(0)|GX_TRANSFER_RAW_COPY(0)|GX_TRANSFER_IN_FORMAT(GX_TRANSFER_FMT_RGBA8)|GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGB8)|GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO))
@@ -30,7 +34,7 @@ typedef struct{float p[3],t[2],n[3];u8 c[4];}Som;
 typedef struct{char nom[16];u32 d,n;}Modele;
 static Modele*mods;static u32 nmods;static Som*vbo;static C3D_Tex atlas;static C2D_Font police,titreF;static C2D_TextBuf tbuf;
 static int M(const char*n){for(u32 i=0;i<nmods;i++)if(!strncmp(mods[i].nom,n,16))return i;J("modele absent %s",n);return 0;}
-static void*lire(const char*nom,u32*t,bool lin){char p[64];snprintf(p,64,"romfs:/%s",nom);FILE*f=fopen(p,"rb");if(!f){J("absent %s",nom);if(t)*t=0;return NULL;}
+static void*lire(const char*nom,u32*t,bool lin){FILE*f=majOuvrir(nom);if(!f){J("absent %s",nom);if(t)*t=0;return NULL;}
 	fseek(f,0,SEEK_END);u32 n=ftell(f);rewind(f);void*b=lin?linearAlloc(n):malloc(n+1);if(b){fread(b,1,n,f);if(!lin)((char*)b)[n]=0;}else J("memoire %s",nom);fclose(f);if(t)*t=b?n:0;return b;}
 
 // ------------------------------------------------------------------ le lieu : dehors z < 0, dedans z > 0
@@ -316,7 +320,7 @@ static void haut2D(void){
 #endif
 	C3D_DepthTest(false,GPU_ALWAYS,GPU_WRITE_COLOR);C3D_AlphaTest(false,GPU_ALWAYS,0);C3D_AlphaBlend(GPU_BLEND_ADD,GPU_BLEND_ADD,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA,GPU_SRC_ALPHA,GPU_ONE_MINUS_SRC_ALPHA);
 	const u32 N[4]={CO(222,170,112,255),CO(134,182,255,255),CO(120,214,160,255),CO(238,92,104,255)};
-	if(etat==MENU){C2D_DrawRectangle(0,170,.5f,400,70,CO(4,5,12,0),CO(4,5,12,0),CO(4,5,12,220),CO(4,5,12,220));if(fmodf(temps,1.6f)<1.15f)txtO(200,196,.9f,PALE,C_,svOK&&sv.scene&&!sv.fini?"A : continuer     X : nouvelle partie":"A : commencer");txtO(6,222,.6f,CO(170,176,196,255),G_,"Un jeu de DidiKaria");txtO(394,222,.6f,CO(170,176,196,255),D_,"Démo 0.2");R_(0,0,400,240,CO(2,2,6,255*clampf(1-tEtat/1.4f,0,1)));return;}
+	if(etat==MENU){C2D_DrawRectangle(0,170,.5f,400,70,CO(4,5,12,0),CO(4,5,12,0),CO(4,5,12,220),CO(4,5,12,220));if(fmodf(temps,1.6f)<1.15f)txtO(200,196,.9f,PALE,C_,svOK&&sv.scene&&!sv.fini?"A : continuer     X : nouvelle partie":"A : commencer");txtO(6,222,.6f,CO(170,176,196,255),G_,"Un jeu de DidiKaria");txtO(394,222,.6f,CO(170,176,196,255),D_,"Démo " VERSION);R_(0,0,400,240,CO(2,2,6,255*clampf(1-tEtat/1.4f,0,1)));return;}
 	if(etat==MICRO){R_(0,0,400,240,CO(2,2,6,150+40*clampf(tEtat,0,1)));txtO(200,84,1.05f,PALE,C_,"Ne fais aucun bruit.");txtO(200,114,.78f,CO(176,182,200,255),C_,"La maison écoute la pièce où tu es.");R_(0,0,400,240,CO(2,2,6,255*clampf(tEtat-3.4f,0,1)));return;}
 	if(etat==NOIR){R_(0,0,400,240,CO(0,0,0,255));return;}
 	if(etat==FIN){R_(0,0,400,240,CO(0,0,0,255));float a=clampf(tEtat/1.5f,0,1);txtF(titreF,200,34,1.35f,CO(238,92,104,255*a),C_,0,"Angel");txtF(titreF,200,74,.88f,CO(232,226,214,255*a),C_,0,"and the Stolen Voices");txt(200,124,.86f,CO(232,226,214,255*a),C_,0,"À suivre : la cuisine");txt(200,148,.72f,CO(176,182,200,255*a),C_,0,"Fin de la démo   %d min %02d",(int)tJeu/60,(int)tJeu%60);if(tEtat>2.5f)txt(200,196,.8f,PALE,C_,0,"A : retour au début");return;}
@@ -358,7 +362,7 @@ static void robot(void){static float t;t+=1/30.f;                   // joue tout
 	else if(!C[e][2])e++;else if(inter==(int)C[e][2]){E.ok=true;J("etape %d ok t %.1f",e,t);e++;}else{static float q;if((q+=1/30.f)>2){J("PAS D'ACTION etape %d inter %d",e,inter);q=0;}}}
 #endif
 int main(void){
-	osSetSpeedupEnable(true);gfxInitDefault();gfxSet3D(true);romfsInit();irrstInit();
+	osSetSpeedupEnable(true);gfxInitDefault();gfxSet3D(true);majInit();irrstInit();
 #ifdef AUTOTEST
 	jl=fopen("sdmc:/personne_test.txt","w");
 #endif
@@ -367,9 +371,11 @@ int main(void){
 	u32 t;void*sh=lire("scene.shbin",&t,false);dvlb=DVLB_ParseFile(sh,t);shaderProgramInit(&prog);shaderProgramSetVsh(&prog,&dvlb->DVLE[0]);
 #define U(v,n) v=shaderInstanceGetUniformLocation(prog.vertexShader,n)
 	U(uVp,"vp");U(uMdl,"mdl");U(uLdir,"ldir");U(uAmb,"amb");U(uDif,"dif");U(uLpos,"lpos");U(uLcol,"lcol");U(uTei,"teinte");U(uPlus,"plus");U(uFog,"fogp");
-	FILE*f=fopen("romfs:/modeles.bin","rb");u32 h[2];fread(h,4,2,f);nmods=h[0];mods=malloc(nmods*sizeof(Modele));fread(mods,sizeof(Modele),nmods,f);vbo=linearAlloc(h[1]*sizeof(Som));fread(vbo,sizeof(Som),h[1],f);fclose(f);GSPGPU_FlushDataCache(vbo,h[1]*sizeof(Som));
-	textes=lire("textes.txt",NULL,false);f=fopen("romfs:/atlas.t3x","rb");Tex3DS_Texture tx=Tex3DS_TextureImportStdio(f,&atlas,NULL,false);fclose(f);Tex3DS_TextureFree(tx);C3D_TexSetFilter(&atlas,GPU_NEAREST,GPU_NEAREST);
-	police=C2D_FontLoad("romfs:/pixel.bcfnt");titreF=C2D_FontLoad("romfs:/cinzel.bcfnt");tbuf=C2D_TextBufNew(4096);for(int i=0;i<2;i++)dyn[i]=linearAlloc(DYNMAX*sizeof(Som));
+	static const char*const FM[]={"m_personnages.bin","m_perron.bin","m_entree.bin"};enum{NFM=sizeof FM/sizeof*FM};      // un fichier par lieu : une mise à jour ne contient que ce qui change
+	u32 nv=0;FILE*f;u32 h[NFM][2];for(int i=0;i<NFM;i++){f=majOuvrir(FM[i]);fread(h[i],4,2,f);fclose(f);nmods+=h[i][0];nv+=h[i][1];}mods=malloc(nmods*sizeof(Modele));vbo=linearAlloc(nv*sizeof(Som));
+	for(u32 i=0,m=0,v=0;i<NFM;i++){f=majOuvrir(FM[i]);fseek(f,8,SEEK_SET);fread(mods+m,sizeof(Modele),h[i][0],f);for(u32 k=0;k<h[i][0];k++)mods[m+k].d+=v;fread(vbo+v,sizeof(Som),h[i][1],f);fclose(f);m+=h[i][0];v+=h[i][1];}GSPGPU_FlushDataCache(vbo,nv*sizeof(Som));
+	textes=lire("textes.txt",NULL,false);f=majOuvrir("atlas.t3x");Tex3DS_Texture tx=Tex3DS_TextureImportStdio(f,&atlas,NULL,false);fclose(f);Tex3DS_TextureFree(tx);C3D_TexSetFilter(&atlas,GPU_NEAREST,GPU_NEAREST);
+	{char p[256];police=C2D_FontLoad(majChemin("pixel.bcfnt",p,sizeof p));titreF=C2D_FontLoad(majChemin("cinzel.bcfnt",p,sizeof p));}tbuf=C2D_TextBufNew(4096);for(int i=0;i<2;i++)dyn[i]=linearAlloc(DYNMAX*sizeof(Som));
 	co[NIKO]=corps("k");co[BLUE]=corps("b");co[ELIOR]=corps("e");co[ANGEL]=corps("a");mCles=M("cles");mMontre=M("montre");mTorchon=M("torchon");mBatt=M("battant");mBal=M("balancier");mCiel=M("ciel");mDehors=M("dehors");mDedans=M("dedans");
 	sonInit();J("charge, son %d, lineaire libre %lu Ko",sonOK,(unsigned long)linearSpaceFree()/1024);litSauv();perron();
 #ifdef VUE
