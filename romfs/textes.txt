@@ -1,0 +1,154 @@
+# Dialogues du chapitre 1, repris mot pour mot du document « Personne » (jeu et histoire : DidiKaria).
+# Qui|texte   *|narration   ~|silence en secondes   @|mise en scène
+[perron1]
+Blue|Ça fait trois minutes.
+Niko|Je vérifie la serrure.
+Blue|Tu ne l'as pas touchée.
+Niko|Je la vérifie de loin. C'est un métier.
+@|frappe 0
+@|regarde niko blue
+Blue|Tu as mis ton beau manteau.
+Niko|C'est le même que d'habitude.
+@|face blue 2
+Blue|Oui, mais tu l'as boutonné.
+@|face blue 0
+[grille]
+Blue|Le portail est fermé. Et tu es serrurier, donc ça ne marchera pas comme excuse.
+[perron2]
+@|face niko 0
+@|place niko 0.35 -1.25
+@|place blue -0.75 -1.15
+@|regarde niko blue
+@|regarde blue niko
+Niko|Blue. Avant d'entrer, il faut que je te dise. Je…
+@|cam duo
+~|3
+@|cam auto
+@|tourne niko 0 -2.6
+Niko|Tu as de la boue sur la chaussure.
+@|regarde niko blue
+@|face blue 2
+@|face niko 3
+Blue|D'accord.
+@|cam duo
+~|1.2
+@|face blue 0
+@|face niko 0
+@|tourne niko 0 3
+@|tourne blue 0 3
+@|cam porte
+~|0.6
+@|frappe 1
+~|1
+@|porte 1
+~|2.4
+@|frappe 0
+@|cam seuil
+@|peur niko 7
+~|1.8
+*|La porte s'ouvre avant que Niko frappe.
+*|Il n'y a personne derrière.
+[elior]
+@|cam entree
+@|va niko 0.3 3.0
+@|va blue 1.3 2.5
+@|attends
+@|tourne niko 0 9
+@|tourne blue 0 9
+@|porte 0
+~|1.15
+@|peur niko 1.4
+~|1.2
+@|cam couloir
+@|la elior -3 14.6
+@|va elior -1.2 5.0
+@|attends
+@|cam auto
+@|regarde elior niko
+@|regarde niko elior
+@|regarde blue elior
+Elior|Vous avez ouvert ? Je n'ai pas entendu.
+Niko|Je croyais que c'était vous.
+Elior|Elle fait ça, parfois. C'est une vieille maison.
+@|face elior 2
+Elior|Entre, tu vas prendre froid.
+Elior|Et dis-moi « tu ».
+@|face elior 0
+@|cam entree
+@|tourne elior -3 14
+@|va elior -3 9.5
+@|va elior -3 15
+~|1.6
+[horloge]
+@|place niko -4.55 3.75
+@|place blue -4.5 2.1
+@|tourne niko -5.8 4.6
+@|regarde blue niko
+@|cam horloge
+Niko|Belle mécanique. Elle a trente secondes d'avance.
+Niko|Ça va m'agacer toute la soirée.
+[miroir]
+@|place niko 4.6 4.35
+@|place blue 2.4 1.6
+@|regarde blue niko
+@|tourne niko 9 4.35
+@|cam miroir
+~|0.8
+Niko|Bon. Tu es présentable. Ne parle pas de serrures.
+~|1.6
+@|peur niko 4
+Niko|Tu vas parler de serrures.
+[portemanteau]
+@|place niko 3.75 1.25
+@|place blue 2.6 1.9
+@|tourne niko 5.0 0
+@|regarde blue niko
+@|cam portemanteau
+*|Cinq crochets. L'un d'eux est vide, et sans poussière.
+Niko|Quelqu'un s'en sert, de celui-là.
+[angel]
+@|place niko 0.3 2.9
+@|place blue 1.4 2.7
+@|tourne niko 0 9
+@|tourne blue 0 9
+@|la angel 0 13.5
+@|cam escalier
+@|va angel 0 4.9
+~|3.2
+@|cam oeil
+@|attends
+@|son focus
+@|peur niko 2.5
+~|1.3
+@|cam auto
+@|regarde angel niko
+@|regarde niko angel
+Angel|Bonsoir.
+Niko|Bonsoir. Monsieur. Angel. Monsieur Angel.
+@|regarde blue niko
+Blue|(tout bas) Respire.
+@|regarde blue angel
+Angel|C'est donc toi, le serrurier.
+[choix0]
+Niko|Oui. Promis, j'ai sonné.
+@|face angel 2
+@|cam angel
+*|Angel sourit presque.
+~|0.6
+[choix1]
+Niko|Oui. Et vos serrures sont magnifiques.
+@|face blue 1
+@|cam blue
+*|Blue ferme les yeux.
+@|face angel 2
+@|cam angel
+*|Angel est ravi.
+~|0.6
+[choix2]
+@|cam niko
+~|1.6
+@|cam angel
+@|hoche angel
+~|1
+Angel|Tu réfléchis avant de parler. C'est rare, ici.
+~|0.4

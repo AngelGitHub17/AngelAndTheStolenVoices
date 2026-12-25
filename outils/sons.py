@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Ambiances et bruitages originaux de « Personne », synthétisés de zéro. PCM16, 22050 Hz."""
+import numpy as np, os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F=22050; rng=np.random.RandomState(3)
+def f(n): return 440*2**((n-69)/12)
+def boucle(L,evts,rev=2.6,mix=.28):
+    N=int(L*F); b=np.zeros((2,N))
+    for t,s,pan in evts:
+        i=(int(t*F)+np.arange(len(s)))%N; np.add.at(b[0],i,s*np.sqrt(1-pan)); np.add.at(b[1],i,s*np.sqrt(pan))
+    n=int(rev*F); out=[]
+    for c in b:
+        ir=rng.randn(n)*np.exp(-np.arange(n)/F*3.2/rev*2); ir=np.convolve(ir,np.ones(6)/6,'same'); ir/=np.sqrt((ir**2).sum())
+        w=np.fft.irfft(np.fft.rfft(c)*np.fft.rfft(ir,N),N); out.append(c*(1-mix)+w*mix)
+    return np.array(out)
+def ecrit(nom,b,niv=.85):
+    b=b/np.abs(b).max()*niv; (b.T*32767).astype('<i2').tofile(f"{R}/romfs/{nom}.raw")
+def piano(n,d,v):
+    d2=min(5,d+2.2); t=np.arange(int(d2*F))/F; fr=f(n); s=np.zeros_like(t)
+    for k in range(1,12):
+        fk=fr*k*np.sqrt(1+.0004*k*k)
+        if fk>9500: break
+        s+=np.sin(2*np.pi*fk*t+k)*(v**(.35*k))/k**1.15*np.exp(-t*(.55+.33*k)*(fr/220)**.45)
+    e=np.minimum(1,t/.004)*np.where(t>d,np.exp(-(t-d)*3.5),1); m=int(.02*F); s[:m]+=rng.randn(m)*.03*v*np.linspace(1,0,m)
+    return s*e*v
+def cordes(n,d,v,att=.9):
+    t=np.arange(int((d+1.2)*F))/F; s=np.zeros_like(t)
+    for det in(-.12,.02,.13):
+        fr=f(n+det*.5); vib=.0035*np.sin(2*np.pi*(5.1+det)*t)/5.1*fr
+        for k in range(1,9):
+            if fr*k>7000: break
+            s+=np.sin(2*np.pi*(fr*k*t+vib*k)+k*det*9)/k**1.5
+    return s*np.minimum(1,t/att)*np.where(t>d,np.maximum(0,1-(t-d)/1.2),1)*v
+# --- jeu : ambiance de la maison (32 s)
+L=32; N=L*F; t=np.arange(N)/F; X=np.fft.rfft
+def bruit_bande(f0,f1,seed):
+    r=np.random.RandomState(seed); S=X(r.randn(N)); q=np.fft.rfftfreq(N,1/F); S*=np.exp(-((np.log(q+1)-np.log((f0*f1)**.5))/(np.log(f1/f0)/2))**2); s=np.fft.irfft(S,N); return s/s.std()
+def lfo(k,p=0): return .5+.5*np.sin(2*np.pi*k*t/L+p)
+def q(fr): return round(fr*L)/L
+# maison : souffle grave, bois qui travaille
+m=np.zeros((2,N))
+for c in(0,1):
+    m[c]=bruit_bande(60,170,30+c)*(.35+.4*lfo(2,c))+bruit_bande(300,620,40+c)*lfo(3,c+1)**2*.10
+    for n,a in((33,.55),(40,.20),(45,.10)):
+        fr=q(f(n)+.2*c); m[c]+=a*sum(np.sin(2*np.pi*fr*k*t+k+c)/k**1.7 for k in range(1,6))*(.5+.5*lfo(1,n))
+def craque(v,s):
+    r=np.random.RandomState(s); u=np.arange(int(.5*F))/F; o=np.zeros_like(u)
+    for _ in range(9): i=int(r.uniform(0,.4)*F); k=np.arange(int(.05*F))/F; e=min(len(o)-i,len(k)); o[i:i+e]+=(np.sin(2*np.pi*r.uniform(180,520)*k)*np.exp(-k*90))[:e]*r.uniform(.3,1)
+    return o*v
+ecrit("maison",m*.5+boucle(L,[(5.2,craque(.7,1),.2),(14.6,craque(.5,2),.8),(26.1,craque(.8,3),.4)],2.6,.45)[:,:N],.62)
+# pluie : filtre large, gouttes sur la pierre
+m=np.array([bruit_bande(900,5200,50+c)*(.8+.2*lfo(3,c))+bruit_bande(120,420,60+c)*.35 for c in(0,1)]); r=np.random.RandomState(5)
+for _ in range(900):
+    i=r.randint(0,N-900); k=np.arange(700)/F; m[r.randint(0,2),i:i+700]+=np.sin(2*np.pi*r.uniform(900,2600)*k)*np.exp(-k*170)*r.uniform(.5,2.2)
+ecrit("pluie",m,.55)
+def T_(d): return np.arange(int(d*F))/F
+def sfx(nom,s,v=.9): s=s/np.abs(s).max()*v; (np.append(s*np.minimum(1,np.arange(len(s))[::-1]/60),0)*32767).astype('<i2').tofile(f"{R}/romfs/{nom}.raw")
+def filtre(s,a):
+    o=np.zeros_like(s); y=0.
+    for i,x in enumerate(s): y+=a[i]*(x-y); o[i]=y
+    return o
+def tinte(t0,fr,v,n): k=np.maximum(0,n-t0); return sum(np.sin(2*np.pi*fr*p*k)/j for j,p in enumerate((1,2.32,4.25,6.6),1))*np.exp(-k*17)*(n>=t0)*v
+t=T_(1.7); sfx("s_cles",sum(tinte(rng.uniform(0,1.15)**1.2,rng.uniform(2300,4600),rng.uniform(.2,1),t) for _ in range(22)),.5)
+t=T_(2.6); e=np.sin(np.pi*np.clip(t/2.5,0,1))**.7; ph=2*np.pi*np.cumsum(190+70*np.sin(2*np.pi*.55*t)+34*np.sin(2*np.pi*2.3*t))/F
+g=np.clip(np.sin(2*np.pi*np.cumsum(26+16*np.sin(2*np.pi*.6*t+1))/F),0,1)**3; sfx("s_grince",(np.sign(np.sin(ph))*.4+np.sin(2.7*ph)*.6)*g*e+filtre(rng.randn(len(t)),.08+0*t)*e*.35,.6)
+t=T_(1.1); sfx("s_claque",np.sin(2*np.pi*(62*t-14*t*t))*np.exp(-t*7)+filtre(rng.randn(len(t)),.10+.4*np.exp(-t*50))*np.exp(-t*10)*2+.3*tinte(.09,900,1,t),.95)
+t=T_(4.2); sfx("s_tonnerre",filtre(rng.randn(len(t)),.018+.10*np.exp(-t*3))*np.minimum(1,t/.06)*np.exp(-t*.9)*(1+.6*np.sin(2*np.pi*(1.7*t+.5*np.sin(5*t)))),.8)
+for n_,fr in(("s_tic",1500),("s_tac",1180)): t=T_(.09); sfx(n_,(np.sin(2*np.pi*fr*t)+.6*np.sin(2*np.pi*fr*2.7*t))*np.exp(-t*85)+np.sin(2*np.pi*210*t)*np.exp(-t*50)*.6,.5)
+t=T_(.13); sfx("s_pierre",filtre(rng.randn(len(t)),.42+0*t)*np.exp(-t*34)+np.sin(2*np.pi*95*t)*np.exp(-t*40)*.6,.36)
+t=T_(.16); sfx("s_bois",np.sin(2*np.pi*(118*t-90*t*t))*np.exp(-t*30)+filtre(rng.randn(len(t)),.16+0*t)*np.exp(-t*42)*1.4,.42)
+t=T_(.75); sfx("s_focus",np.sin(2*np.pi*np.cumsum(np.where(t<.32,1500+2600*t,2330-900*(t-.32)))/F)*.22*np.exp(-((t-.32)/.22)**2)+np.sign(np.sin(2*np.pi*74*t))*.12*(t<.6)*np.sin(np.pi*np.clip(t/.6,0,1))+sum(tinte(x,3300,.35,t) for x in(.02,.62)),.42)
+t=T_(.05); sfx("s_bip",np.sin(2*np.pi*430*t)*np.exp(-t*60),.20)
+def cloche(n,d): t=T_(d); return sum(a*np.sin(2*np.pi*f(n)*k*t)*np.exp(-t*(1.2+k*.9)/d*1.6) for k,a in((.5,.5),(1,1),(1.19,.55),(1.5,.35),(2,.6),(2.74,.3),(4.1,.15)))*np.minimum(1,t/.002)
+sfx("s_cloche",cloche(50,3.4),.7)
+# la comptine que Blue fredonne sans s'en rendre compte (mélodie originale, 3 temps, la mineur)
+MEL=[(69,1),(72,1),(71,1),(69,2),(64,1),(65,1),(69,1),(68,1),(69,3),(69,1),(72,1),(76,1),(74,2),(72,1),(71,1),(68,1),(71,1),(69,3)]
+o=np.zeros(int((sum(d for _,d in MEL)*.42+1)*F)); p=0
+for n,d in MEL:
+    k=np.arange(int((d*.42+.10)*F))/F; fr=f(n-12); fz=fr*(1+.006*np.sin(2*np.pi*5.2*k)*np.minimum(1,k/.3)-.03*np.exp(-k*28)); w=2*np.pi*np.cumsum(fz)/F
+    s=(np.sin(w)+.34*np.sin(2*w)+.13*np.sin(3*w)+.04*np.sin(4*w)+.02*rng.randn(len(k)))*np.minimum(1,k/.05)*np.minimum(1,(k[-1]-k)/.09); i=int(p*F); o[i:i+len(s)]+=s*(.8+.2*(d>1)); p+=d*.42
+sfx("s_comptine",o,.5)
