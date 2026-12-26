@@ -128,3 +128,14 @@ e=filtre(e,.012+0*t); f1,f2=filtre(f1-700,.004+0*t)+700,filtre(f2-1250,.004+0*t)
 v=bande(g*e,f1,.13)+.6*bande(g*e,f2,.12)+.18*bande(g*e,0*t+2600,.16)+.10*(rng.randn(len(t))-filtre(rng.randn(len(t)),.4+0*t))*b_; r=np.zeros(len(v)+int(.4*F)); r[:len(v)]+=v
 for d_,k_ in((.029,.4),(.071,.3),(.133,.2)): i=int(d_*F); r[i:i+len(v)]+=v*k_
 sfx("s_rassure",r,.6)
+# --- les pièces : ce qu'on entend derrière les portes, et des pas qui ne sont à personne
+def bruit_(d,a): t=T_(d); return filtre(rng.randn(len(t)),a+0*t)
+t=T_(.9); sfx("s_pas",np.sin(2*np.pi*np.cumsum(62*np.exp(-t*3)+24)/F)*np.exp(-t*9)+.5*bruit_(.9,.10)*np.exp(-t*14)+.22*np.sin(2*np.pi*np.cumsum(210+60*np.sin(9*t))/F)*np.exp(-((t-.34)/.12)**2),.8)
+sfx("s_piano",piano(76,1.6,.6)[:int(2.4*F)],.55)
+t=T_(2.6); sfx("s_eau",bande(rng.randn(len(t)),420+260*np.sin(2*np.pi*1.7*t)+160*np.sin(2*np.pi*4.3*t),.35)*np.minimum(1,t/.2)*np.minimum(1,(t[-1]-t)/.8),.45)
+o=np.zeros(int(1.1*F)); pose(bruit_(.55,.22)*np.sin(np.pi*T_(.55)/.55),.0,o,.8); pose(np.sin(2*np.pi*150*T_(.2))*np.exp(-T_(.2)*30),.52,o,1.); sfx("s_tiroir",o,.55)
+o=np.zeros(int(2.2*F)); [pose(np.sin(2*np.pi*(1300+300*(i%3))*T_(.09)*(1+3*T_(.09)))*np.exp(-T_(.09)*45),t0,o,.8) for i,t0 in enumerate((.1,.62,1.05,1.7))]; pose(bruit_(1.2,.35)*np.sin(np.pi*T_(1.2)/1.2)*.35,.5,o); sfx("s_linge",o,.42)
+o=np.zeros(int(1.7*F)); [pose(np.sin(2*np.pi*190*T_(.06))*np.exp(-T_(.06)*70)+bruit_(.06,.6)*np.exp(-T_(.06)*90),i*.085+(0 if i<14 else .5),o) for i in range(17)]; sfx("s_couture",o,.5)
+o=np.zeros(int(2.4*F)); [pose(np.sin(2*np.pi*f(n_)*T_(1.))*np.exp(-T_(1.)*5)+.4*np.sin(2*np.pi*f(n_)*3.01*T_(1.))*np.exp(-T_(1.)*11),i*.34,o) for i,n_ in enumerate((88,91,93,91))]; sfx("s_boite",o,.38)
+t=T_(2.6); sfx("s_vent",bande(rng.randn(len(t)),520+240*np.sin(2*np.pi*.6*t),.12)*np.sin(np.pi*t/t[-1]),.5)
+o=np.zeros(int(2.2*F)); [pose(bruit_(.12,.3)*np.exp(-T_(.12)*30)+np.sin(2*np.pi*240*T_(.12))*np.exp(-T_(.12)*40),i*.17,o,.6) for i in range(11)]; pose(np.sin(2*np.pi*110*T_(.3))*np.exp(-T_(.3)*18),1.9,o,1.4); sfx("s_monte",o,.5)

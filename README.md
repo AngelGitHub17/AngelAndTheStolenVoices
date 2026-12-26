@@ -5,7 +5,7 @@ de [Angel and The Life Broken](https://github.com/AngelGitHub17/AngelAndTheLifeB
 
 Blue présente Niko à Angel et Elior pendant un dîner. Cette nuit-là, quelque chose dans la maison apprend à parler comme eux.
 
-> Projet en cours de développement — **démo** : les chapitres 1 (« Cinq couverts ») et 2 (« Les portes menteuses ») en entier.
+> Projet en cours de développement — **démo** : les chapitres 1 (« Cinq couverts ») et 2 (« Les portes menteuses »).
 
 ![Captures de la démo](conception/apercu.png)
 
@@ -57,6 +57,7 @@ Garder `romfs/` et les `base-X.Y.json` dans le dépôt.
 
 - `romfs/textes.txt` : dialogues et mise en scène
 - `outils/` : générateurs (modèles, sons, interface)
+- `outils/pieces.py`, `outils/pieces2.py` : les pièces (décor, portes, objets, énigmes et textes)
 - `source/` : le jeu et son éclairage
 
 Test automatique : `make SUF=_test DEF=-DAUTOTEST=3`, un robot joue la démo du début à la fin (journal dans `sdmc:/personne_test.txt`).

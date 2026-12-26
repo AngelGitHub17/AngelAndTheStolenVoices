@@ -1,0 +1,1409 @@
+# Généré par outils/lieux.py : textes des pièces (à modifier dans outils/pieces.py)
+[srv_cadre]
+@|si srv_tourne
+*|Le cadre est revenu à l'endroit. C'est un portrait, avec un visage un peu flou.
+Niko|Blue, c'est toi qui l'as retourné ?
+Blue|Non. Et je ne l'avais jamais vu de face.
+@|marque pap1
+@|sinon
+*|Un cadre accroché face contre le mur.
+Niko|Il est puni ?
+Blue|Il a toujours été comme ça. Papa dit qu'il n'y a personne dessus.
+@|fsi
+[srv_console]
+*|Des boutons, un ticket de caisse, une ampoule grillée.
+@|si pa_a
+@|sinon
+*|Et un petit papier plié. Une écriture qui hésite, à l'envers : « bonsoir ».
+Niko|C'est un enfant qui a écrit ça ?
+Blue|Pas moi. J'écrivais déjà bien, petit.
+@|marque pa_a
+@|son crayon
+@|fsi
+[srv_salon]
+*|Fermée de l'intérieur.
+Blue|Le salon, c'est pour tout à l'heure. J'ai préparé quelque chose.
+Niko|Une surprise ?
+Blue|Une photo. Fais semblant de ne pas savoir.
+[srv_arrive]
+@|si srv_vu
+@|stop
+@|fsi
+@|marque srv_vu
+Blue|Le couloir de service. Le bureau, la musique, le cabinet de toilette, l'office.
+Niko|Vous avez un couloir juste pour les pièces en trop ?
+Blue|Papa aime bien quand il reste de la place.
+[srv_office]
+*|La serrure est grippée. Elle n'a pas servi depuis longtemps.
+Blue|Elior passe par la cuisine, d'habitude. Mais il a mis le buffet devant.
+Niko|Je peux l'ouvrir. Enfin, je peux lui demander gentiment.
+@|crochete office_ok
+[office_ok]
+@|son ouvre
+Niko|Voilà. Merci, madame.
+Blue|Tu remercies les serrures ?
+Niko|Seulement quand elles sont polies.
+@|marque of_ouv
+[bur_bureau]
+*|Un sous-main, un encrier, une liste écrite très vite.
+*|« Dire bonsoir. Sourire. Ne pas parler des cadenas. »
+Niko|Il s'est préparé. Lui aussi, il s'est préparé.
+Blue|Il a répété toute l'après-midi. On l'entendait à travers le mur.
+[bur_tiroir]
+@|si lettre
+*|La lettre d'Elior est toujours là. Niko la relit sans le dire.
+*|« Tu as ri au deuxième morceau. Il pleuvait. Tout le monde s'est retourné. »
+@|stop
+@|fsi
+*|Un tiroir à trois cadrans. Dessous, une étiquette : « Compte ceux qui te regardent. »
+*|« Le couloir, la musique, ici. Dans cet ordre. »
+Niko|Qui met une énigme sur ses chaussettes ?
+Blue|Quelqu'un qui oublie ses codes et ses chaussettes.
+@|code 3 432 bur_tir_ok bur_tir_ko
+[bur_tir_ko]
+@|son accroche
+*|Le tiroir ne bouge pas.
+Niko|Trois chiffres. Des gens qui regardent… Il y en a, des gens, sur vos murs.
+[bur_tir_ok]
+@|son tiroir
+*|Le tiroir s'ouvre. Il contient une seule lettre, dépliée mille fois.
+*|« Angel. Tu as ri au deuxième morceau. Il pleuvait, le piano était faux. »
+*|« Tout le monde s'est retourné. Moi aussi. Elior. »
+Niko|C'est une lettre d'amour. On n'aurait pas dû la lire.
+Blue|Non. Mais maintenant on sait quel soir.
+@|marque lettre
+@|marque srv_tourne
+@|son crayon
+[bur_livres]
+*|« Serrures et secrets ». « Le miroir sans tain ». « Soigner les vieilles maisons ».
+*|« Parler aux murs, tome 1 ». Il n'y a pas de tome 2.
+Niko|Il l'a rendu à la bibliothèque ?
+Blue|On a notre bibliothèque. Il est peut-être là-haut.
+[bur_meteo]
+*|Un registre. Angel y note le temps qu'il fait, tous les soirs.
+*|« 14 mars : pluie. 2 juin : pluie. 21 novembre : gel. »
+Niko|Tous les soirs ? Depuis combien de temps ?
+Blue|Depuis avant moi. Il dit que c'est pour les toits.
+@|marque meteo
+@|son crayon
+[bur_globe]
+*|Le globe tourne sans bruit. Quelqu'un a entouré la maison au crayon.
+Niko|Il a entouré sa propre maison. Sur un globe.
+Blue|Il ne sortait pas beaucoup, avant Elior.
+[bur_fenetre]
+*|La pluie, les graviers, le portail fermé.
+*|Dans la vitre, le reflet de la pièce. Il y a Niko, il y a Blue.
+@|peur niko 1.5
+*|Et la porte, derrière eux, qui se referme tout doucement.
+@|son grince
+[bur_corbeille]
+@|si pa_b
+*|Des brouillons froissés. Rien d'autre.
+@|sinon
+*|Des brouillons de bienvenue. « Cher Niko ». « Niko, donc ». « Bonsoir, serrurier ».
+*|Au milieu, un petit papier. L'écriture qui hésite : « entre tu vas prendre froid ».
+Niko|C'est ce qu'Elior m'a dit en arrivant. Mot pour mot.
+Blue|… Il devait s'entraîner, lui aussi.
+@|marque pa_b
+@|son crayon
+@|fsi
+[mus_piano]
+@|si piano_ok
+*|Le petit volet du piano est ouvert. Il n'y a plus rien dedans.
+@|stop
+@|fsi
+*|Un piano droit. Sur le côté, un petit volet de bois, sans poignée ni serrure.
+Niko|Une serrure qui se chante. J'en ai entendu parler. Je n'y croyais pas.
+@|si part_a
+@|si part_b
+*|Les deux moitiés de la partition, bout à bout : « mi, sol, la, sol, do ».
+@|fsi
+@|fsi
+@|piano 35651 mus_piano_ok
+[mus_piano_ok]
+@|son ouvre
+*|Le volet s'ouvre tout seul. Une clé minuscule attend sur un coussin de velours.
+Niko|Une clé pour un cadenas, dans une serrure qui chante, dans un piano.
+Niko|Je crois que je l'aime bien, ton père.
+Blue|C'est drôle, cet air.
+Niko|C'est celui que tu fredonnes tout le temps.
+Blue|Je ne fredonne pas.
+@|marque piano_ok
+@|marque petite
+@|son cles
+~|1.2
+@|son piano
+@|peur niko 3
+*|Une touche s'enfonce, toute seule. La note qui manquait à la fin.
+Blue|Le bois travaille.
+Niko|Le bois joue juste.
+[mus_tabouret]
+*|Sous l'assise, des partitions. L'une d'elles est déchirée en deux.
+*|Il reste le début : « mi, sol, la… ». Le titre a été gratté.
+@|si part_b
+Niko|La fin était dans le livre de recettes. « Sol, do. »
+@|sinon
+Niko|Il manque la fin. Forcément.
+Blue|Elior garde tous les papiers pour écrire ses listes de courses au dos.
+@|fsi
+@|marque part_a
+@|son crayon
+[mus_harpe]
+@|si harpe_nue
+*|Une harpe dorée. Une corde vibre encore un peu.
+Niko|On ne l'a pas touchée, là. Hein ?
+@|sinon
+Niko|Une grande forme sous un drap blanc. Dans le noir. Évidemment.
+Blue|C'est une harpe.
+Niko|C'est ce que disent toutes les harpes.
+@|marque harpe_nue
+@|son bois
+*|C'est une harpe.
+@|fsi
+[mus_canape]
+@|si pa_c
+*|Des miettes, un bouton de manchette. Rien de plus.
+@|sinon
+*|Des miettes, un bouton de manchette, et un petit papier.
+*|« ça m'agace toute la soirée ». L'écriture est à l'envers.
+@|peur niko 1.8
+Niko|J'ai dit ça tout à l'heure. Devant l'horloge. Enfin, presque ça.
+Blue|Tu l'as dit fort. Tout le monde a entendu.
+@|marque pa_c
+@|son crayon
+@|fsi
+[mus_prog]
+*|Trois programmes de concert, gardés dans une enveloppe.
+*|« 14 mars. Deux morceaux pour piano seul. »
+*|« 2 juin. Un seul morceau, le second étant annulé. »
+*|« 21 novembre. Deux morceaux. Venez couverts, il gèle. »
+Niko|Ils y sont allés trois fois ?
+Blue|Ils se sont rencontrés à l'un des trois. Ils ne sont jamais d'accord sur lequel.
+@|marque prog
+@|son crayon
+[mus_metro]
+@|son tic
+~|.5
+@|son tac
+~|.5
+@|son tic
+*|Un métronome bat la mesure. Personne ne l'a remonté.
+@|si metro
+Niko|Il est reparti. Je l'avais arrêté. Je l'avais arrêté, Blue.
+@|sinon
+*|Niko l'arrête du bout du doigt.
+@|marque metro
+@|fsi
+[toi_glace]
+Niko|Respire. Tu cherches une clé. C'est ton métier.
+@|si toi_vu
+*|Le reflet a une seconde de retard. Ou c'est la fatigue.
+@|peur niko 2
+@|sinon
+*|Dans la glace, la brûlure est au bras droit. Dans la vraie vie, au gauche.
+Niko|Un miroir, ça se trompe toujours du même côté.
+@|marque toi_vu
+@|fsi
+[toi_wc]
+@|son eau
+*|Les tuyaux grondent dans toute la maison.
+*|Très loin, à l'étage, quelque chose tape trois coups dans la tuyauterie.
+Niko|Elle répond, votre plomberie ?
+Blue|Elle est vieille.
+[toi_pharma]
+*|Des pansements, du sirop, trois brosses à dents et une paire de lunettes.
+Niko|Elles sont à qui, les lunettes ?
+Blue|Pas à moi.
+Niko|Il y a « Blue » écrit dessus.
+Blue|C'est un autre Blue.
+[toi_panier]
+@|si pa_d
+*|Des serviettes. Encore des serviettes.
+@|sinon
+*|Des serviettes propres. Au fond, un petit papier humide.
+*|« je croyais que c'était vous ». Les lettres sont à l'envers.
+Niko|C'est moi, ça. Dans l'entrée, quand la porte s'est ouverte.
+@|marque pa_d
+@|son crayon
+@|fsi
+[off_bocaux]
+*|« Prunes ». « Cornichons ». « Ne pas ouvrir ». « Prunes, encore ».
+Niko|Il y a quoi dans « Ne pas ouvrir » ?
+Blue|Des prunes. Elior en a honte.
+[off_caisses]
+@|si pa_e
+*|Des caisses vides et une toile d'araignée très bien tenue.
+@|sinon
+*|Derrière une caisse, un petit papier. « arrête de goûter ».
+Niko|Elior a crié ça tout à l'heure, dans la cuisine.
+*|Niko passe le pouce sur les lettres. L'encre n'est pas sèche.
+Niko|Très tout à l'heure.
+@|peur niko 1.6
+@|marque pa_e
+@|son crayon
+@|fsi
+[off_recettes]
+*|Le livre de recettes d'Elior. Une page sur deux est une liste de courses.
+*|Au dos de « Tarte aux prunes », la fin d'une partition : « … sol, do ».
+@|si part_a
+Niko|La fin du morceau. « Mi, sol, la, sol, do. »
+@|sinon
+Niko|Le début est resté quelque part. Une partition, ça se range près d'un piano.
+@|fsi
+@|marque part_b
+@|son crayon
+[off_sonnettes]
+*|Six sonnettes, une par pièce. « Salon ». « Musique ». « Bureau ».
+*|« Est ». « Ouest ». La dernière étiquette a été arrachée.
+@|si sonne
+@|son cloche
+@|peur niko 3
+*|La sixième sonnette tinte.
+Niko|Ça sonne d'où ?
+Blue|De nulle part. Le fil est coupé, regarde.
+@|sinon
+@|marque sonne
+@|fsi
+[off_monte]
+*|Un monte-plats. La corde monte dans le noir, vers les deux ailes.
+Niko|Petit, tu montais dedans ?
+Blue|Une fois. Elior m'a cherché deux heures.
+Blue|Il paraît que je parlais à quelqu'un, là-dedans.
+[off_cave]
+*|Le livre de cave. Une bouteille notée chaque année, le 14 mars.
+*|Toujours la même phrase, de la main d'Elior : « C'était ce soir-là. »
+Niko|Il est sûr de lui.
+Blue|Papa dit que c'était en juin.
+@|marque livre14
+@|son crayon
+[cad_porte]
+@|si cad
+@|sinon
+*|La clé tourne. La porte ne bouge pas.
+Niko|Il y a deux cadenas. En plus de la serrure.
+Blue|Ah. Oui. Elior en a mis un pour que papa arrête de ranger des livres à la cave.
+Blue|Et papa en a mis un pour qu'Elior arrête de ranger la cave.
+Niko|C'est la plus belle histoire d'amour que j'aie jamais entendue.
+Blue|Le couloir de service est au fond de l'entrée. Ils notent tout, là-bas.
+@|marque cad
+@|fsi
+>cad_el !cad_e|Le cadenas d'Elior
+>cad_an !cad_a|Le cadenas d'Angel
+>-|Plus tard
+[cad_el]
+*|Quatre chiffres. Une gravure, à l'arrière : « Le soir où tu as ri. »
+@|code 4 1403 cad_el_ok cad_el_ko
+[cad_el_ko]
+@|son accroche
+Niko|Non. C'est une date. Un jour, un mois. Il faut savoir lequel.
+[cad_el_ok]
+@|son ouvre
+*|Le cadenas d'Elior s'ouvre. Il est tiède, comme s'il avait servi hier.
+Niko|Le quatorze mars. Il pleuvait, et il y avait un deuxième morceau.
+@|marque cad_e
+@|saute cad_fin
+[cad_an]
+*|Un cadenas minuscule, très compliqué. Gravé dessus : « Demande au piano. »
+@|si petite
+@|son cles
+@|son ouvre
+*|La petite clé entre du premier coup.
+Niko|Quatorze gorges pour une cave à vin. Ton père est un artiste.
+@|marque cad_a
+@|saute cad_fin
+@|sinon
+Niko|Sans la clé, j'en ai pour la nuit. Il a mis des pièges, regarde. Il s'est amusé.
+@|fsi
+[cad_fin]
+@|si cad_e
+@|si cad_a
+Niko|Et voilà. Plus rien entre nous et le vin.
+Blue|Tu dis ça comme si c'était dangereux.
+@|marque cad_ok
+@|fsi
+@|fsi
+[disc_elior]
+@|regarde elior niko
+Elior|Alors, cette clé ?
+>de_cad cad|Votre cadenas
+>de_mars|Le concert
+>de_blue|Blue
+>de_off !of_ouv|L'office
+>-|Je continue
+[de_cad]
+Elior|Ah. Le mien ou le sien ?
+Niko|Le vôtre. Le tien.
+Elior|C'est une date. Celle du soir où il a ri. Demande-lui, il te dira juin.
+Elior|Il se trompe. En juin, il n'y a eu qu'un morceau.
+[de_mars]
+Elior|Un concert très ennuyeux. Il pleuvait, le piano était faux.
+Elior|Au milieu du deuxième morceau, quelqu'un a éclaté de rire derrière moi.
+Niko|C'était lui.
+Elior|C'était lui. J'ai gardé tous les programmes. Il a gardé la lettre.
+[de_blue]
+Elior|Il parle de toi depuis des mois. Enfin, il dit « ça va » d'une autre façon.
+Niko|C'est bien ou c'est grave ?
+Elior|Goûte la sauce, au lieu de poser des questions.
+[de_off]
+Elior|La serrure est morte et j'ai poussé le buffet devant la porte de la cuisine.
+Elior|Si tu l'ouvres par le couloir, je te nomme héritier.
+[disc_angel]
+@|regarde angel niko
+Angel|Tu cherches.
+Niko|Je cherche.
+>da_cad cad|Votre cadenas
+>da_oeil|Votre œil
+>da_portrait srv_vu|Le portrait retourné
+>da_tiroir !lettre|Le tiroir à cadran
+>-|Je vous laisse
+[da_cad]
+Angel|Il n'a qu'une clé. Elle est en lieu sûr.
+Niko|Où ?
+Angel|J'ai demandé au piano de la garder. Il ne la rend que si on chante juste.
+Niko|C'est… C'est très beau, en fait.
+Angel|Merci. Elior trouve ça ridicule.
+[da_oeil]
+Niko|Il voit quoi, votre œil ? Celui de gauche ?
+Angel|Ce qui reste, quand on est parti. Des traces.
+Niko|Et là, vous voyez quoi ?
+@|son focus
+*|Angel regarde Niko, puis un point juste derrière lui.
+Angel|Rien. Il se fait vieux.
+@|peur niko 2
+[da_portrait]
+Niko|Le cadre retourné, dans le couloir. C'est qui ?
+Angel|Personne.
+Niko|Alors pourquoi le garder ?
+@|son vaisselle
+Angel|Tu poses de bonnes questions. C'est fatigant.
+[da_tiroir]
+Angel|Le tiroir ? Il suffit de compter ceux qui te regardent.
+Niko|Les portraits ?
+Angel|Seulement ceux qui te regardent. Le couloir, la musique, le bureau.
+Angel|Celui qui boude ne compte pas.
+[aide_1]
+@|cam blue
+@|regarde blue niko
+@|si E2
+Blue|La clé était dans la soupière. Le buffet est au fond de la salle à manger.
+@|stop
+@|fsi
+@|si E3
+Blue|Un tic-tac, tu as dit ? L'horloge de l'entrée.
+@|stop
+@|fsi
+@|si E4
+Blue|Le coffre de l'horloge. Vas-y, je ne regarde pas.
+@|stop
+@|fsi
+@|si cad_ok
+Blue|La cave est ouverte. Après toi.
+@|stop
+@|fsi
+@|si !cad
+Blue|On a la clé. La porte de la cave est dans le couloir de la cuisine.
+@|stop
+@|fsi
+@|si !cad_a
+@|si petite
+Blue|Tu as la petite clé du piano. Essaie-la sur le cadenas de papa.
+@|stop
+@|fsi
+@|si !part_a
+Blue|« Demande au piano. » Il y a toujours des partitions dans le tabouret.
+@|stop
+@|fsi
+@|si !part_b
+Blue|Elior écrit ses recettes au dos de tout. Même des partitions. Va voir à l'office.
+@|stop
+@|fsi
+Blue|Tu as tout le morceau. Joue-le.
+@|stop
+@|fsi
+@|si !lettre
+Blue|Le soir où papa a ri… Elior lui avait écrit. Papa garde ses lettres au bureau.
+@|stop
+@|fsi
+@|si !prog
+Blue|Il pleuvait, et il y avait un deuxième morceau. Les programmes sont à la musique.
+@|stop
+@|fsi
+@|si !meteo
+Blue|Papa note le temps qu'il fait. Un registre, dans son bureau.
+@|stop
+@|fsi
+Blue|Il pleuvait, et il y a eu deux morceaux. Un seul des trois soirs va.
+[e_mur]
+*|Du papier peint, bien collé, un peu poussiéreux. Il est là depuis des années.
+Niko|Il y avait un escalier, ici. On l'a monté.
+Blue|Je sais.
+Niko|Dis-moi que tu sais aussi où il est passé.
+[e_bleue]
+@|si i_poi_ee
+*|La poignée bleue entre dans son logement, avec un petit bruit content.
+@|son ouvre
+Niko|Voilà. C'était sa place.
+@|efface i_poi_ee
+@|marque e2_ouv
+@|stop
+@|fsi
+*|Une porte bleue. Il y a un trou carré à la place de la poignée.
+Niko|Je peux crocheter une serrure. Je ne peux pas crocheter un trou.
+@|si !e_bl
+Blue|Quelqu'un l'a enlevée. De ce côté.
+@|marque e_bl
+@|fsi
+[e_lit]
+*|Le lit est fait pour deux. Sur l'oreiller, une forme de tête, encore tiède.
+Niko|Il y a trois creux.
+Blue|Tu comptes mal.
+Niko|Je compte très bien. C'est la seule chose que je fais très bien quand j'ai peur.
+[e_valise]
+@|si pa_f
+*|Tout est plié. Mieux que ça ne l'était.
+@|sinon
+*|La valise de Niko. Tout a été sorti, replié, puis rangé.
+Niko|Je ne plie pas mes chaussettes en triangle, moi.
+*|Entre deux chemises, un petit papier : « première porte à gauche ».
+@|marque pa_f
+@|son crayon
+@|fsi
+[e_fen]
+*|Il pleut. En face, l'autre aile. Une seule fenêtre est allumée, tout en haut.
+Niko|Il y a quelqu'un ?
+@|si !ouest_vu
+Blue|C'est l'observatoire de papa. Il n'y monte plus depuis des années.
+@|sinon
+Blue|L'observatoire. Papa et Elior y sont peut-être.
+@|fsi
+[e_tuyau]
+@|si tuy_e
+Niko|Non. On ne lui parle plus.
+@|stop
+@|fsi
+*|Un tuyau acoustique. On parle d'un côté, on écoute de l'autre.
+Blue|(dans le tuyau) Il y a quelqu'un ?
+~|1.6
+@|son voix
+@|peur niko 4
+Une voix|Entre, tu vas prendre froid.
+Niko|C'est Elior !
+Blue|Elior ? Tu es où ?
+~|1.8
+Une voix|Entre, tu vas prendre froid.
+Blue|… Il l'a dit exactement pareil.
+@|marque tuy_e
+[e_draps]
+*|Les draps sont encore mouillés.
+Niko|Qui fait une lessive à neuf heures du soir ?
+@|si rode
+*|Au milieu d'un drap, une empreinte de main. Elle est du côté où ils ne sont pas.
+@|peur niko 2
+@|fsi
+[e_linge]
+@|si cintre
+*|Des taies, des nappes. Il manque un cintre.
+@|stop
+@|fsi
+*|Des taies, des nappes, et un vieux cintre en fil de fer.
+Niko|Un cintre. Avec ça, j'ouvre une voiture, un volet ou une huître.
+@|marque i_cintre
+@|marque cintre
+@|son cles
+@|si rode
+@|stop
+@|fsi
+~|.8
+@|son pas
+~|1
+@|son pas
+@|regarde blue niko
+@|cam blue
+Blue|Chut.
+~|.9
+@|son pas
+~|.9
+Blue|(tout bas) Quelqu'un marche. Dans le couloir.
+@|peur niko 5
+@|cam niko
+Niko|(tout bas) Ton père ?
+@|cam blue
+Blue|(tout bas) Papa ne marche pas comme ça. Derrière les draps. Et plus un bruit.
+@|marque rode
+@|vient 11
+[e_monte]
+@|si !mont_ok
+*|Un monte-plats. La corde est bien tendue, mais rien ne bouge.
+Niko|Il est bloqué de l'autre côté. Il lui manque sa manivelle.
+Blue|L'autre côté, c'est l'aile ouest.
+@|marque e_mp
+@|stop
+@|fsi
+@|si b_poi_e
+@|son monte
+*|Le plateau descend. Dessus, une poignée de porte bleue, posée bien au milieu.
+Niko|Quelqu'un nous répond.
+Blue|Quelqu'un de gentil ?
+Niko|Quelqu'un de bien rangé.
+@|efface b_poi_e
+@|marque i_poi_ee
+@|fsi
+@|si b_rem
+@|son monte
+*|Une clé à remonter les horloges, encore froide.
+Niko|Une clé d'horloge. On a une horloge. Ça tombe bien.
+@|efface b_rem
+@|marque i_rem
+@|fsi
+@|si i_poi_o
+*|Niko pose la poignée blanche sur le plateau.
+@|son monte
+*|La corde file toute seule. Quelqu'un tire, de l'autre côté.
+Niko|De rien ?
+@|efface i_poi_o
+@|marque b_poi_o
+@|stop
+@|fsi
+@|si i_bal
+*|Niko pose le balancier sur le plateau. Il pèse son poids.
+@|son monte
+*|La corde file, lentement.
+@|efface i_bal
+@|marque b_bal
+@|stop
+@|fsi
+*|Le plateau est vide. La corde se balance un peu.
+[e_fer]
+*|Le fer est encore chaud.
+Niko|Blue. Le fer est chaud.
+Blue|Débranche-le.
+*|Il n'est pas branché.
+[e_panier]
+*|« À raccommoder ». Quatre chemises et un tout petit pyjama d'enfant.
+Niko|Il est à toi ?
+Blue|Sans doute. Je ne m'en souviens pas.
+Niko|Il a été repassé aujourd'hui.
+[e_bain]
+@|si bain
+*|La baignoire est vide. Au fond, des traces de doigts, comme des touches de piano.
+@|stop
+@|fsi
+@|si i_cintre
+*|Niko plonge le cintre dans l'eau noire. Il cherche la bonde à tâtons.
+@|son accroche
+@|peur niko 3
+*|Quelque chose tire de l'autre côté. Une fois. Puis lâche.
+Niko|Le cintre. Il a tiré sur le cintre.
+@|son eau
+@|marque bain
+*|L'eau descend. Au fond, il y a une poignée de porte en porcelaine blanche.
+*|Un O est peint dessus.
+Blue|O. Comme ouest.
+Niko|Ou comme zéro. Comme nos chances.
+@|efface i_cintre
+@|marque i_poi_o
+@|son porcelaine
+@|stop
+@|fsi
+*|La baignoire est pleine d'une eau noire, immobile. La chaîne de la bonde est cassée.
+Niko|Je ne mets pas la main là-dedans. J'aime mes mains. J'en vis.
+Blue|Il faudrait quelque chose de long. Avec un crochet.
+@|marque e_bn_vu
+[e_miroir]
+*|Le miroir est couvert de buée. Personne n'a fait couler d'eau chaude.
+@|si bain
+*|On a écrit dessus, du bout du doigt : « rassure-moi ».
+@|peur niko 3
+Niko|Non. Non merci.
+@|sinon
+*|Niko passe sa manche. Il se voit, il voit Blue, et la porte entrouverte.
+Blue|On l'avait fermée.
+@|fsi
+[e_pharma]
+@|si pa_g
+*|Un verre à dents, plein de petites clés qui n'ouvrent rien.
+@|sinon
+*|Un verre à dents, plein de petites clés. Et un papier roulé au milieu.
+*|« tu as ta place ici ». Le T est à l'envers.
+Niko|C'est ce que ton père m'a dit à table.
+Blue|Tu l'as gardé pour toi ?
+Niko|Je croyais être le seul à l'avoir gardé.
+@|marque pa_g
+@|son crayon
+@|fsi
+[e_deb]
+@|si i_cle_deb
+@|son cles
+@|son ouvre
+*|La clé trouvée dans la commode ouvre la porte.
+@|efface i_cle_deb
+@|marque deb_ouv
+@|stop
+@|fsi
+*|« Débarras ». C'est écrit à la craie, à hauteur d'enfant.
+Niko|Serrure à garnitures, faite main. Je peux l'ouvrir en… une nuit.
+Blue|On a une nuit.
+Niko|On en a une à l'horloge. À ma montre, je ne sais plus.
+[e_machine]
+@|son couture
+*|La machine se met en marche, coud trois points, et s'arrête.
+@|peur niko 2.5
+Niko|J'ai vu. Tu as vu. On a vu.
+*|Sur le tissu, trois points et un début de lettre. Peut-être un B.
+[e_commode]
+@|si commode
+*|Les tiroirs sont ouverts. Des rubans, des boutons, rien d'autre.
+@|stop
+@|fsi
+*|Une commode de couturière. À la place des poignées, cinq roues à symboles.
+Blue|Papa a fait ça. Il dessinait des étoiles sur tout.
+Niko|Cinq roues, six symboles. Ça fait sept mille sept cent soixante-seize. J'ai compté.
+@|marque com_vu
+@|code 5 symb 65453 e_com_ok e_com_ko
+[e_com_ko]
+@|son accroche
+Niko|Non. Il y a un ordre. Quelqu'un l'a forcément noté, avec ses étoiles.
+[e_com_ok]
+@|son tiroir
+*|Rose, œil, clé, œil, chat. Les trois tiroirs s'ouvrent en même temps.
+*|Une clé de porte. Et une photo de la maison, avec une fenêtre de trop.
+Niko|Une de trop où ?
+Blue|Ici. Là où il y a un mur.
+@|marque commode
+@|marque i_cle_deb
+@|son cles
+[e_tissus]
+@|si pa_h
+*|Du velours, du lin, du coton. Une odeur de lavande.
+@|sinon
+*|Entre deux rouleaux, un petit papier piqué d'une aiguille.
+*|« toi qui les comptes ». L'écriture est plus sûre que sur les autres.
+Niko|Elle s'applique.
+Blue|Qui, « elle » ?
+Niko|L'écriture. Je parlais de l'écriture.
+@|marque pa_h
+@|son crayon
+@|fsi
+[e_manneq]
+@|si commode
+*|Les mannequins se sont tournés vers la porte.
+@|peur niko 3
+Niko|Ils regardaient le mur. Je te jure qu'ils regardaient le mur.
+@|sinon
+*|Trois mannequins, face au mur, comme des enfants punis.
+Niko|Bonsoir. Excusez-nous. On ne fait que passer.
+@|fsi
+[e_coffre]
+@|si coffre
+*|Le coffre est vide. Il sent le cuivre.
+@|stop
+@|fsi
+*|Un coffre de marine. Quatre cadrans, et une étiquette mouillée, illisible.
+Niko|Dix mille possibilités. J'ai de la patience, mais pas ce soir.
+Blue|Le code était peut-être écrit quelque part. Sur une vitre, sur un mur.
+@|marque cof_vu
+@|code 4 7203 e_cof_ok e_cof_ko
+[e_cof_ko]
+@|son accroche
+Niko|Non plus.
+[e_cof_ok]
+@|son ouvre
+*|Le coffre s'ouvre. Dedans, un balancier d'horloge enroulé dans un châle.
+*|Une étiquette y est attachée : « Ouest ».
+Blue|Sans lui, l'horloge de l'aile ouest ne peut pas marcher.
+Niko|Alors on l'envoie. On commence à avoir l'habitude.
+@|marque coffre
+@|marque i_bal
+[e_cheval]
+@|son bois
+~|.6
+@|son bois
+*|Le cheval se balance, une fois, deux fois, puis s'arrête net.
+Blue|Il était à moi, je crois.
+Niko|Tu crois ?
+Blue|Papa dit que je l'avais perdu. On ne perd pas un cheval.
+[e_cartons]
+@|si pa_i
+*|Des guirlandes, un arrosoir, une lampe sans pied.
+@|sinon
+*|Un carton marqué « Blue, 6 ans ». Il est vide.
+@|si n19
+*|Au fond, un petit papier : « il lui gardait du dessert ».
+@|cam blue
+Blue|C'est ce qu'Elior a dit, à table. Sur mon ami imaginaire.
+@|sinon
+*|Au fond, un petit papier : « tu t'y feras ».
+@|cam blue
+Blue|Ça, c'est moi. À table. Je te l'ai dit à l'oreille.
+@|fsi
+@|marque pa_i
+@|son crayon
+@|fsi
+[o_mur]
+@|son focus
+*|Sous le papier peint, l'œil voit des marches. L'escalier est toujours là, derrière.
+Angel|Elle ne l'a pas enlevé. Elle l'a caché.
+Elior|Qui, « elle » ?
+Angel|La maison.
+Elior|Tu dis toujours « la maison » quand tu veux dire autre chose.
+[o_blanche]
+@|si i_poi_oo
+*|La poignée de porcelaine entre dans la porte. Le O se place bien droit.
+@|son ouvre
+Elior|Je l'avais choisie avec toi, celle-là.
+Angel|Tu l'avais choisie. J'avais porté le sac.
+@|efface i_poi_oo
+@|marque o2_ouv
+@|stop
+@|fsi
+*|Une porte blanche, sans poignée. Un trou carré, propre.
+Elior|C'est nouveau, ça.
+@|si !o_bl
+Angel|Quelqu'un ne veut pas qu'on sorte de ce couloir.
+@|marque o_bl
+@|fsi
+[o_journal]
+@|si journal
+*|Le journal est retourné à sa place, sous l'oreiller d'Elior.
+@|stop
+@|fsi
+@|si !femme
+*|Il y a quelque chose, coincé entre le lit et le mur. La main ne passe pas.
+Elior|Tu as des épaules, mais pas des poignets.
+Angel|(X, ou l'écran du bas : changer de forme.)
+@|stop
+@|fsi
+*|La main passe tout juste. C'est le journal d'Elior.
+Elior|Ah non. Pas celui-là.
+*|« La pendule de la chambre s'est arrêtée la première. Puis la cuisine. »
+*|« Le salon a tenu jusqu'à l'hiver. L'entrée s'est arrêtée la dernière. »
+Elior|C'est la seule que j'ai fait réparer. Les autres, tu les as gardées cassées.
+Angel|Je les aimais bien, à ces heures-là.
+@|marque journal
+@|son crayon
+[o_oreiller]
+@|si oreil
+*|L'oreiller d'Angel. Il est froid.
+@|stop
+@|fsi
+*|Sous l'oreiller d'Angel, une poignée de porte bleue.
+Elior|Tu dors avec des poignées de porte, maintenant ?
+Angel|Ce matin, elle n'y était pas.
+*|Un E est peint dessus. Comme est.
+@|marque oreil
+@|marque i_poi_e
+@|son porcelaine
+[o_boite]
+@|son piano
+~|.5
+@|son piano
+*|La boîte joue cinq notes et se bloque sur la dernière.
+Elior|C'est l'air de Blue. Je croyais qu'il l'avait inventé.
+~|1
+@|cam angel
+Angel|Moi aussi.
+@|cam elior
+*|Elior attend une suite. Elle ne vient pas.
+[o_fen]
+*|En face, l'aile est. Tous les volets sont fermés, sauf ceux de la salle de bain.
+Elior|Blue et Niko sont là-bas. Ils dorment, j'espère.
+Angel|Niko ne dort pas.
+Elior|Tu le vois ?
+Angel|Je le connais depuis trois heures. Ça suffit.
+[o_tuyau]
+@|si tuy_o
+Angel|Non. Laisse-le.
+@|stop
+@|fsi
+*|Un tuyau acoustique, relié à la chambre d'amis.
+Elior|(dans le tuyau) Blue ? Vous êtes bien installés ?
+~|1.6
+@|son voix
+Une voix|C'est une vieille maison.
+Elior|… Ce n'est pas Blue, ça.
+Angel|Non.
+Elior|C'est moi. C'est ma voix.
+@|cam angel
+~|1.2
+Angel|Les tuyaux gardent l'écho. Viens.
+@|marque tuy_o
+[o_arm]
+@|si femme
+*|L'œil voit un trou dans le mur, derrière l'armoire. Elle ne bouge pas d'un doigt.
+Elior|Il faudrait tes autres épaules.
+@|sinon
+*|Angel pousse. Le parquet grince. L'armoire glisse d'un bon mètre.
+@|son chaise
+*|Derrière, il y a un monte-plats.
+Elior|On a une armoire devant un monte-plats depuis combien de temps ?
+Angel|Depuis que Blue sait marcher.
+@|marque arm_poussee
+@|fsi
+[o_monte]
+@|si !mont_ok
+@|si i_maniv
+*|La manivelle entre dans l'axe. Un tour, deux tours. La corde se met à chanter.
+@|son monte
+Elior|Il marche encore.
+@|efface i_maniv
+@|marque mont_ok
+@|sinon
+*|Un axe carré dépasse du mur. Il manque la manivelle.
+Angel|Je l'avais rangée. Dans le cabinet.
+Elior|En lieu sûr ?
+Angel|… Sous clé.
+@|marque maniv_vu
+@|stop
+@|fsi
+@|fsi
+@|si b_poi_o
+@|son monte
+*|Le plateau remonte. Une poignée de porcelaine blanche, encore mouillée.
+Elior|Qui nous envoie ça ?
+Angel|Quelqu'un qui a trouvé la baignoire.
+@|efface b_poi_o
+@|marque i_poi_oo
+@|fsi
+@|si b_bal
+@|son monte
+*|Un balancier d'horloge, dans un vieux châle.
+Angel|Celui du second couloir. Je le croyais perdu.
+@|efface b_bal
+@|marque i_bal_o
+@|fsi
+@|si i_poi_e
+*|Elior pose la poignée bleue sur le plateau, bien au milieu.
+@|son monte
+Elior|Bon voyage.
+@|efface i_poi_e
+@|marque b_poi_e
+@|stop
+@|fsi
+@|si i_rem_o
+*|Elior pose la clé d'horloge sur le plateau.
+@|son monte
+*|La corde file, de l'autre côté.
+@|efface i_rem_o
+@|marque b_rem
+@|stop
+@|fsi
+*|Le plateau est vide, pour l'instant.
+[o_glace]
+@|si femme
+*|Une robe d'intérieur, des cheveux trop longs. Le reflet sourit un peu trop tard.
+Elior|Ça te va bien.
+Angel|Elle me regarde.
+Elior|Qui ?
+Angel|Moi. J'espère.
+@|sinon
+*|Le manteau rouge, les épaulettes. Dans la glace, il y a un manteau rouge.
+*|Et derrière, dans la penderie, un manteau qui bouge.
+Elior|C'est un courant d'air.
+Angel|Il n'y a pas de fenêtre.
+@|fsi
+[o_gants]
+@|si pa_j
+*|Des gants, par paires. Une seule paire a servi.
+@|sinon
+*|Des gants, par paires. Dans l'un d'eux, un petit papier.
+*|« là je m'en souviendrai ».
+Angel|J'ai dit ça ce soir, tout bas. Il n'y avait personne.
+Elior|Tu es sûr ?
+@|marque pa_j
+@|son crayon
+@|fsi
+[o_pen_alon]
+*|Une plaque de cuivre : « Le salon ». Elle est arrêtée à trois heures.
+[o_pen_mbre]
+*|Une plaque de cuivre : « La chambre ». Elle est arrêtée à sept heures.
+[o_pen_tree]
+*|Une plaque de cuivre : « L'entrée ». Elle est arrêtée à une heure.
+[o_pen_sine]
+*|Une plaque de cuivre : « La cuisine ». Elle est arrêtée à neuf heures.
+[o_vitrine]
+@|si vitri
+*|La vitrine est ouverte. Il ne reste que le crâne du chat d'avant.
+@|stop
+@|fsi
+*|Une vitrine blindée. Dedans, une manivelle sur du velours.
+*|Sur la plaque : « Les heures où tout s'est arrêté, dans l'ordre. »
+Elior|Tu as mis une manivelle sous alarme.
+Angel|C'est une très bonne manivelle.
+@|marque vit_vu
+@|code 4 7931 o_vit_ok o_vit_ko
+[o_vit_ko]
+@|son accroche
+Elior|Quatre pendules, quatre heures. Il faut l'ordre où elles se sont arrêtées.
+@|si !journal
+Elior|Je l'avais noté dans mon journal. Il doit être tombé derrière notre lit.
+@|fsi
+[o_vit_ok]
+@|son ouvre
+*|La chambre, la cuisine, le salon, l'entrée. La vitrine s'ouvre.
+Elior|Sept, neuf, trois, une. Je suis marié à un cadenas.
+Angel|Tu n'es pas marié.
+Elior|Je sais. J'attends que le cadenas demande.
+@|cam angel
+~|1.2
+@|marque vitri
+@|marque i_maniv
+@|son cles
+[o_papillons]
+*|Douze papillons épinglés. Le dernier bat encore d'une aile.
+Elior|Dis-moi que c'est mécanique.
+Angel|C'est mécanique.
+Elior|Tu réponds vite.
+[o_globe]
+@|si pa_k
+*|Un globe céleste. Il manque une étoile, grattée à l'ongle.
+@|sinon
+*|Un globe céleste. Dessous, un petit papier : « je t'aime quand même ».
+@|cam elior
+Elior|Tu m'as dit ça au dîner.
+Angel|À toi. Pas au globe.
+@|marque pa_k
+@|son crayon
+@|fsi
+[o_vide]
+@|si femme
+*|La porte est gonflée par l'humidité. Elle ne bouge pas.
+Elior|Il faudrait la pousser plus fort. Beaucoup plus fort.
+@|sinon
+*|Angel met l'épaule. Le bois cède avec un bruit de dent.
+@|son claque
+Elior|Je ne connais pas cette pièce.
+@|cam angel
+~|1
+Angel|Moi non plus.
+@|marque vid_ouv
+@|fsi
+[o_tele]
+*|Le télescope ne vise pas le ciel. Il vise l'aile d'en face.
+*|Une vitre embuée, celle de la salle de bain. Quelqu'un y a écrit du doigt.
+*|Vu d'ici, on lit : « 3 0 2 7 ».
+Elior|C'est écrit de l'intérieur. Pour quelqu'un qui serait dedans.
+Angel|Alors, d'ici, c'est à l'envers.
+@|marque tele
+@|son crayon
+[o_carte]
+*|Une carte du ciel, corrigée au crayon. Angel a renommé les constellations.
+*|« Première nuit : la Rose. Puis l'Œil. Puis la Clé. »
+*|« L'Œil encore, parce qu'il revient toujours. Et le Chat, à l'aube. »
+Elior|Et la Lune ?
+Angel|Barrée. Elle ne tenait pas en place.
+@|marque carte
+@|son crayon
+[o_papiers]
+@|si pa_l
+*|Des calculs d'étoiles. L'encre a bavé.
+@|sinon
+*|Des calculs d'étoiles. Et un petit papier qui n'a rien à faire là.
+*|« ne bougez pas je vais voir ».
+Elior|Tu as dit ça dans le noir. Il y a une heure.
+Angel|Oui.
+Elior|Personne n'a eu le temps de l'écrire, Angel.
+Angel|… Non.
+@|marque pa_l
+@|son crayon
+@|fsi
+[o_fauteuil]
+*|Le fauteuil est face au télescope. L'assise est creusée des deux côtés.
+Elior|On y tenait à deux, avant.
+Angel|On y tient toujours. Seulement, tu ronfles.
+[o_livres]
+*|Des atlas, des almanachs. « Parler aux murs, tome 2 ».
+Elior|C'est quoi, celui-là ?
+*|Angel le remet en place avant qu'il lise la quatrième de couverture.
+Angel|Un livre de bricolage.
+[o_chaise]
+@|si remont
+*|La chaise n'est plus face au mur. Elle est face à la porte.
+Elior|On l'a bougée ?
+Angel|Non.
+@|sinon
+*|Une chaise seule, face au mur. Le siège est usé.
+Elior|Il y a la même à la cave.
+@|cam angel
+~|1
+Angel|Il y en a une par étage.
+@|fsi
+[o_fissure]
+@|si remont
+*|La fissure est vide. Un petit courant d'air en sort, régulier. Presque un souffle.
+@|stop
+@|fsi
+@|si !femme
+*|Une fissure, dans l'angle. L'œil voit briller du métal, tout au fond.
+Elior|Tu ne passeras jamais, avec ces épaules.
+@|sinon
+*|Angel se glisse dans le noir, un bras, une épaule. Elior tient l'autre main.
+~|1
+@|son souffle
+~|1.2
+*|Au fond, une clé à remonter les horloges.
+Elior|Ça va ?
+Angel|Il y a des traits de crayon, sur le mur. Des centaines.
+Elior|Sors de là.
+@|marque remont
+@|marque i_rem_o
+@|son cles
+@|fsi
+[nuit_e]
+@|regarde niko blue
+@|regarde blue niko
+@|vue 0 2.0 0.7 0 1.0 8
+~|1.6
+*|Le couloir est revenu. Ce n'est plus le même.
+@|cam niko
+Niko|Chaque serrure garde le bruit de la pièce où elle mène. La vraie.
+@|cam blue
+Blue|Alors écoute. On cherche la bibliothèque, elle touche les deux ailes.
+@|cam niko
+Niko|Et si une porte ment ?
+@|cam blue
+Blue|Une porte, oui. Pas une serrure.
+@|marque est_vu
+[nuit_o]
+@|regarde elior angel
+@|regarde angel elior
+@|cam elior
+Elior|Notre chambre était la première à gauche.
+@|cam angel
+Angel|Était.
+@|son focus
+~|.6
+Angel|Il y a des traces, sur les portes. Quelqu'un les a toutes ouvertes.
+@|cam elior
+Elior|Blue ?
+@|cam angel
+~|.8
+Angel|Non.
+@|marque ouest_vu
+[boucle_l]
+@|si boucle1
+*|Le même couloir. Encore.
+@|sinon
+*|Derrière la porte, il y a le même couloir. Le même tapis. Les mêmes tableaux.
+@|marque boucle1
+@|fsi
+[change_l]
+*|Quelque chose a changé de place, derrière les portes. On l'entend dans le bois.
+[horl_e]
+@|si E12+
+@|stop
+@|fsi
+@|si i_rem
+*|L'horloge du second couloir est arrêtée. La clé entre dans le cadran.
+@|son tic
+@|son tac
+Niko|Un tour. Deux tours. Elle repart.
+@|efface i_rem
+@|marque h_e
+@|saute aligne
+@|fsi
+@|si h_e
+*|L'horloge marche. Elle attend quelque chose.
+Blue|L'autre aile, peut-être.
+@|stop
+@|fsi
+*|L'horloge est arrêtée. Le ressort est à plat.
+Niko|Il lui faut une clé à remonter. Carrée. Et un peu de gentillesse.
+@|marque hor_e
+[horl_o]
+@|si i_bal_o
+*|Le balancier retrouve son crochet. Elior le lance du bout du doigt.
+@|son tic
+@|son tac
+Elior|Voilà. Elle respire.
+@|efface i_bal_o
+@|marque h_o
+@|saute aligne
+@|fsi
+@|si h_o
+*|L'horloge marche. Elle attend quelque chose.
+Angel|Elles vont par deux. Il manque l'autre.
+@|stop
+@|fsi
+*|L'horloge est ouverte. Il n'y a plus de balancier.
+Angel|Elles marchent par deux. Une ici, une à l'est. Si elles s'accordent, les couloirs aussi.
+@|marque hor_o
+[aligne]
+@|si h_e
+@|si h_o
+~|.6
+@|son cloche
+~|1
+@|son cloche
+*|Les deux horloges sonnent ensemble, d'une aile à l'autre.
+@|son chaise
+*|Toute la maison craque, comme un dos qu'on redresse.
+@|marque nuit_ok
+@|stop
+@|fsi
+@|fsi
+*|Elle marche seule. De l'autre côté, rien ne répond.
+[son_e_ch]
+@|son_piece
+*|Un ressort de lit qui grince. Quelqu'un qui se retourne, sans dormir.
+[son_e_li]
+@|son_piece
+*|Du linge mouillé qui goutte sur du carrelage.
+[son_e_bn]
+@|son_piece
+*|Une baignoire. L'eau bouge un peu, comme si on y était assis.
+[son_e_c1]
+@|son_piece
+*|Des pas. Deux personnes. Ce sont les vôtres.
+[son_e_c2]
+@|son_piece
+*|Des pas. Deux personnes. Ce sont les vôtres.
+[son_e_at]
+@|son_piece
+*|Une machine à coudre. Trois points, puis plus rien.
+[son_o_ch]
+@|son focus
+*|L'œil voit un grand lit, et deux formes tièdes qui n'y sont plus.
+[son_o_ga]
+@|son focus
+*|L'œil voit des manteaux. L'un d'eux a des mains.
+[son_o_cu]
+@|son focus
+*|L'œil voit quatre horloges arrêtées et un verre épais.
+[son_o_c1]
+@|son focus
+*|L'œil voit deux silhouettes devant une porte. L'une d'elles a un œil qui brille.
+[son_o_c2]
+@|son focus
+*|L'œil voit deux silhouettes devant une porte. L'une d'elles a un œil qui brille.
+[son_o_ob]
+@|son focus
+*|L'œil voit une lunette de cuivre et beaucoup de ciel.
+[pris1]
+Une voix|Rassure-moi.
+[pris2]
+Une voix|Tu as ta place, ici.
+[pris3]
+@|si n17
+Une voix|On demande toujours qui est là.
+@|sinon
+Une voix|Bonsoir.
+@|fsi
+[pris_e]
+@|cam niko
+@|si pris_e
+Niko|Encore. Elle nous a encore remis ici.
+@|sinon
+Niko|On était là-bas. On était là-bas, et maintenant on est là.
+@|cam blue
+Blue|Elle ne nous a pas fait de mal.
+@|cam niko
+Niko|Elle m'a parlé à l'oreille, Blue. J'aurais préféré qu'elle me morde.
+@|marque pris_e
+@|fsi
+[pris_o]
+@|cam elior
+@|si pris_o
+Elior|Je déteste cette horloge.
+@|sinon
+Elior|Angel. On vient de se faire ranger.
+@|cam angel
+Angel|Oui.
+@|cam elior
+Elior|Comme des chaises.
+@|marque pris_o
+@|fsi
+[aide_e]
+@|regarde blue niko
+@|cam blue
+@|si h_e
+Blue|On a fait notre part. L'horloge du premier couloir passe à l'ouest.
+@|stop
+@|fsi
+@|si i_rem
+Blue|La clé à remonter. L'horloge du second couloir.
+@|stop
+@|fsi
+@|si i_bal
+Blue|Le balancier, c'est pour l'aile ouest. Par le monte-plats.
+@|stop
+@|fsi
+@|si i_poi_ee
+Blue|Une poignée bleue, une porte bleue. Même moi, je suis.
+@|stop
+@|fsi
+@|si i_poi_o
+@|si mont_ok
+Blue|La poignée blanche. Envoie-la par le monte-plats, à la lingerie.
+@|sinon
+Blue|Le O, c'est l'ouest. Mais le monte-plats est bloqué, là-bas. L'horloge y mène.
+@|fsi
+@|stop
+@|fsi
+@|si coffre
+Blue|On attend l'aile ouest. L'horloge du couloir bleu.
+@|stop
+@|fsi
+@|si deb_ouv
+@|si tele
+Blue|Le coffre du débarras. Quatre chiffres. Tu fais une tête à les connaître.
+@|sinon
+Blue|Un code écrit sur une vitre… D'ici, on ne voit rien. De l'ouest, peut-être.
+@|fsi
+@|stop
+@|fsi
+@|si i_cle_deb
+Blue|La clé, c'est celle du débarras. Au second couloir.
+@|stop
+@|fsi
+@|si e2_ouv
+@|si carte
+Blue|La commode, à l'atelier. Cinq symboles, dans l'ordre des nuits de papa.
+@|sinon
+Blue|Papa dessinait des étoiles à l'observatoire. C'est dans l'autre aile.
+@|fsi
+@|stop
+@|fsi
+@|si bain
+Blue|On a envoyé la poignée blanche. La nôtre doit être à l'ouest, chez papa.
+@|stop
+@|fsi
+@|si i_cintre
+Blue|Ton cintre. La baignoire. Et moi, je regarde ailleurs.
+@|stop
+@|fsi
+@|si e_bn_vu
+Blue|Quelque chose de long, avec un crochet. À la lingerie, peut-être.
+@|stop
+@|fsi
+Blue|Écoute les portes. Il y a au moins trois vraies pièces, derrière.
+[aide_o]
+@|regarde elior angel
+@|cam elior
+@|si h_o
+Elior|On a fait notre part. L'horloge du premier couloir passe à l'est.
+@|stop
+@|fsi
+@|si i_bal_o
+Elior|Le balancier. L'horloge de la galerie.
+@|stop
+@|fsi
+@|si i_rem_o
+Elior|Cette clé n'est pas pour nous. Envoie-la à l'est, par le monte-plats.
+@|stop
+@|fsi
+@|si i_maniv
+Elior|Ta très bonne manivelle. Le monte-plats, dans la garde-robe.
+@|stop
+@|fsi
+@|si i_poi_e
+@|si mont_ok
+Elior|La poignée bleue. Pose-la sur le monte-plats, on verra bien qui la prend.
+@|stop
+@|fsi
+@|fsi
+@|si i_poi_oo
+Elior|Une poignée blanche. On a une porte blanche.
+@|stop
+@|fsi
+@|si o2_ouv
+@|si remont
+Elior|On attend l'est. L'horloge du couloir rouge y mène.
+@|stop
+@|fsi
+@|si vid_ouv
+Elior|La fissure, dans la pièce vide. Il faut quelqu'un de plus mince.
+@|stop
+@|fsi
+Elior|La porte coincée, dans la galerie. Et l'observatoire, tu n'y vas jamais.
+@|stop
+@|fsi
+@|si mont_ok
+@|si !oreil
+Elior|Il y avait quelque chose sous ton oreiller. Je l'ai senti en faisant le lit.
+@|stop
+@|fsi
+Elior|On attend un envoi de l'est. L'horloge du couloir y mène.
+@|stop
+@|fsi
+@|si vit_vu
+@|si journal
+Elior|Chambre, cuisine, salon, entrée. Lis les heures sur les pendules.
+@|sinon
+Elior|L'ordre des pendules, je l'ai noté dans mon journal. Derrière notre lit.
+@|fsi
+@|stop
+@|fsi
+@|si !arm_poussee
+Elior|L'armoire de la garde-robe. Elle n'est pas droite. Elle n'a jamais été droite.
+@|stop
+@|fsi
+Elior|La manivelle, tu l'as mise sous clé. Dans ton cabinet de curiosités.
+[buts1]
+E2|Trouve la clé : écoute les serrures.
+E3|Suis le tic-tac.
+E4|Ouvre le coffre de l'horloge.
+!cad|Descends à la cave, par le couloir.
+cad_ok|Descends à la cave.
+!cad_a,!cad_e|Deux cadenas : fouille la maison.
+!cad_a|Le cadenas d'Angel : le piano.
+-|Le cadenas d'Elior : une date.
+[buts_e]
+b_poi_e|Va voir le monte-plats, à la lingerie.
+b_rem|Va voir le monte-plats, à la lingerie.
+h_e|Passe à l'ouest, par l'horloge.
+i_rem|Remonte la seconde horloge.
+i_bal|Envoie le balancier à l'ouest.
+i_poi_ee|Ouvre la porte bleue.
+i_poi_o,mont_ok|Envoie la poignée blanche.
+i_poi_o|Passe à l'ouest, par l'horloge.
+coffre|Passe à l'ouest, par l'horloge.
+deb_ouv|Ouvre le coffre du débarras.
+i_cle_deb|Ouvre le débarras.
+e2_ouv|Ouvre la commode de l'atelier.
+bain|Passe à l'ouest, par l'horloge.
+i_cintre|Vide la baignoire.
+-|Ouvre la porte bleue.
+[buts_o]
+b_poi_o|Va voir le monte-plats, garde-robe.
+b_bal|Va voir le monte-plats, garde-robe.
+h_o|Passe à l'est, par l'horloge.
+i_bal_o|Répare l'horloge de la galerie.
+i_rem_o|Envoie la clé à l'est.
+i_maniv|Répare le monte-plats.
+i_poi_e,mont_ok|Envoie la poignée bleue.
+i_poi_oo|Ouvre la porte blanche.
+o2_ouv,remont|Passe à l'est, par l'horloge.
+o2_ouv|Fouille la galerie rouge.
+mont_ok,oreil|Passe à l'est, par l'horloge.
+mont_ok|Fouille votre chambre.
+vit_vu|Ouvre la vitrine : quatre heures.
+-|Ouvre la porte blanche.
+[indices]
+cad,!cad_e|Cadenas d'Elior : « Le soir où tu as ri. »
+cad,!cad_a|Cadenas d'Angel : « Demande au piano. »
+part_a,!piano_ok|Partition : mi, sol, la…
+part_b,!piano_ok|Suite de la partition : … sol, do
+lettre,!cad_e|Lettre : il pleuvait, deuxième morceau.
+prog,!cad_e|14 mars : deux morceaux. 2 juin : un seul.
+prog,!cad_e|21 novembre : deux morceaux.
+meteo,!cad_e|14 mars et 2 juin : pluie. 21 nov. : gel.
+journal,!vitri|Pendules : chambre, cuisine, salon, entrée.
+carte,!commode|Nuits : rose, œil, clé, œil, chat.
+tele,!coffre|Vitre, vue de dehors : 3 0 2 7 (à l'envers).
+e_bl,!e2_ouv|Est : porte bleue, sans poignée.
+o_bl,!o2_ouv|Ouest : porte blanche, sans poignée.
+hor_e,!h_e|Horloge de l'est : il manque une clé.
+hor_o,!h_o|Horloge de l'ouest : plus de balancier.
+[poches]
+petite,!cad_a|Niko : une clé minuscule
+i_cintre|Niko : un cintre
+i_poi_o|Niko : une poignée blanche, avec un O
+i_poi_oo|Angel : une poignée blanche, avec un O
+i_poi_e|Angel : une poignée bleue, avec un E
+i_poi_ee|Niko : une poignée bleue, avec un E
+i_cle_deb|Niko : la clé du débarras
+i_bal|Niko : un balancier d'horloge
+i_rem|Niko : une clé d'horloge
+i_maniv|Angel : une manivelle
+i_rem_o|Angel : une clé d'horloge
+i_bal_o|Angel : un balancier d'horloge

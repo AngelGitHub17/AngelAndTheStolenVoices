@@ -2,6 +2,18 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.7
+
+Les chapitres 1 et 2 **étoffés** : 19 pièces de plus, et un vrai danger. C'est un jeu complet, pas une petite mise à jour.
+
+- Chapitre 1 : le rez-de-chaussée se visite librement. Le bureau d'Angel, la salle de musique, le cabinet de toilette et l'office. La cave a maintenant deux cadenas, et leurs réponses sont cachées dans la maison. On peut aussi discuter avec Elior et Angel.
+- Chapitre 2 : un labyrinthe dans les deux ailes, avec 14 pièces. Les deux duos s'envoient des objets par un monte-plats.
+- Personne rôde dans le chapitre 2. On entend ses pas : il faut se cacher et ne plus faire de bruit. Le micro écoute, les boutons comptent aussi.
+- Nouvelles énigmes : cadrans, piano au stylet, ordre des pendules, message vu à l'envers.
+- SELECT (ou l'écran tactile) : demander de l'aide à celui qui t'accompagne. Le carnet garde aussi les indices et les objets.
+- Douze petits papiers à trouver.
+- Les parties de la 0.6 continuent là où elles en étaient. Pour voir les nouveautés, commence une nouvelle partie.
+
 ## 0.6
 
 Le **chapitre 2 : Les portes menteuses**, en entier. C'est un jeu complet, pas une petite mise à jour.

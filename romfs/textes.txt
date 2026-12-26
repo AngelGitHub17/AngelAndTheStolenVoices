@@ -725,17 +725,17 @@ Niko|J'aurais préféré que tu mentes.
 [aile2]
 @|vue 0.0 1.9 0.95 0.0 1.0 8
 ~|1.6
-*|Le couloir est revenu. Ce n'est plus le même.
+*|Un autre couloir. Quatre portes, et une horloge qui marche enfin.
 @|regarde niko blue
 @|regarde blue niko
-@|cam niko
-Niko|Chaque serrure garde le bruit de la pièce où elle mène. La vraie.
 @|cam blue
-Blue|Alors écoute. On cherche la bibliothèque, elle touche les deux ailes.
+Blue|Ça sent le vieux papier. La bibliothèque est tout près.
 @|cam niko
-Niko|Et si une porte ment ?
+Niko|Donc on écoute. Et on n'ouvre rien au hasard.
 @|cam blue
-Blue|Une porte, oui. Pas une serrure.
+Blue|Tu apprends vite.
+@|cam niko
+Niko|J'ai peur vite. C'est presque pareil.
 [ecoute_e0]
 @|place niko 0.72 3.5
 @|place blue -0.25 4.55
@@ -867,10 +867,10 @@ Elior|Avance, je te suis.
 ~|1.4
 @|regarde elior angel
 @|cam elior
-Elior|Notre chambre était la première à gauche.
+Elior|Celui-là, je ne l'ai jamais vu.
 @|regarde angel elior
 @|cam angel
-Angel|Était.
+Angel|Moi non plus.
 @|son focus
 ~|0.8
 @|tourne angel 0 9
@@ -968,6 +968,45 @@ Niko|On a essayé. La chambre était une cuisine.
 @|vue 3.2 1.7 2.2 -0.5 1.1 3.9
 ~|0.6
 @|regarde niko blue
+@|cam elior
+Elior|Merci pour la poignée. Dans le monte-plats.
+@|cam niko
+Niko|C'était vous, la bleue ?
+@|cam elior
+@|si tuy_o
+Elior|C'était nous. Et dans le tuyau, c'était toi, Blue ?
+@|cam blue
+@|si tuy_e
+Blue|On y a parlé une fois. C'est toi qui as répondu.
+@|cam elior
+Elior|Non.
+@|sinon
+Blue|On n'a pas touché au tuyau.
+@|cam elior
+~|1
+@|fsi
+@|sinon
+Elior|C'était nous.
+@|si tuy_e
+@|cam blue
+Blue|Et dans le tuyau aussi ?
+@|cam elior
+Elior|Quel tuyau ?
+@|fsi
+@|fsi
+@|si P12
+@|cam niko
+*|Niko vide ses poches. Elior vide les siennes. Douze petits papiers.
+Niko|Que des phrases à nous. Toutes dites ici.
+@|cam angel
+*|Angel les regarde un peu trop longtemps.
+Angel|Ce sont des exercices.
+@|cam elior
+Elior|De qui ?
+@|cam angel
+~|1.4
+@|fsi
+@|vue 3.2 1.7 2.2 -0.5 1.1 3.9
 Niko|Je peux ouvrir la grille.
 @|va niko 0.62 3.5
 @|attends

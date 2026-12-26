@@ -8,7 +8,7 @@ T:=build$(SUF)
 ARCH:=-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CF:=-O2 -Wall -Wno-unused-function -mword-relocations -ffunction-sections -ffast-math $(ARCH) -D__3DS__ -I$(CTRULIB)/include -I$(T) -Isource -DVERSION='"$(VERSION)"' $(DEF)
 all: $(T)/jeu.3dsx
-donnees: ; python3 outils/modeles.py && python3 outils/sons.py && python3 outils/interface.py
+donnees: ; python3 outils/lieux.py && python3 outils/sons.py && python3 outils/interface.py
 $(T): ; mkdir -p $(T)
 $(T)/scene.shbin: source/scene.v.pica | $(T) ; picasso -o $@ $<
 romfs/atlas.t3x: gfx/atlas.png ; tex3ds -f rgba8 -z auto -o $@ $<
@@ -16,7 +16,7 @@ romfs/pixel.bcfnt: gfx/pixel.ttf ; mkbcfnt -s 13 -o $@ $<
 romfs/cinzel.bcfnt: gfx/cinzel.ttf ; mkbcfnt -s 20 -o $@ $<
 romfs/scene.shbin: $(T)/scene.shbin ; cp $< $@
 RF:=romfs/atlas.t3x romfs/pixel.bcfnt romfs/cinzel.bcfnt romfs/scene.shbin
-$(T)/main.o: source/main.c source/genere.h source/maj.h version.txt | $(T) ; arm-none-eabi-gcc $(CF) -c $< -o $@
+$(T)/main.o: source/main.c source/genere.h source/maj.h source/lieu.h version.txt | $(T) ; arm-none-eabi-gcc $(CF) -c $< -o $@
 $(T)/jeu.elf: $(T)/main.o ; arm-none-eabi-gcc -specs=3dsx.specs $(ARCH) $< -L$(CTRULIB)/lib -lcitro2d -lcitro3d -lctru -lm -o $@
 $(T)/jeu.smdh: gfx/icon.png ; smdhtool --create "$(APP_TITLE)" "$(APP_DESCRIPTION)" "$(APP_AUTHOR)" $< $@
 $(T)/jeu.3dsx: $(T)/jeu.elf $(T)/jeu.smdh $(RF) $(wildcard romfs/*) ; 3dsxtool $(T)/jeu.elf $@ --smdh=$(T)/jeu.smdh --romfs=romfs

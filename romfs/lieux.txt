@@ -1,0 +1,315 @@
+[c_srv]
+n Couloir de service
+b -1.25 0.00 1.25 10.00 2.80 1 s_bois
+x -1.49 7.76 -0.71 9.44 0.8
+p entree 0.00 0.00 0.000 0.00 1.40 @1 - - -|Retourner à l'entrée
+p bureau -1.25 2.50 1.571 -0.45 2.50 bureau:s - - -|Le bureau
+p musique 1.25 4.00 -1.571 0.45 4.00 musique:s - - -|La salle de musique
+p toilette -1.25 6.00 1.571 -0.45 6.00 toilette:s - - -|Le cabinet de toilette
+p office 1.25 7.50 -1.571 0.45 7.50 office:s - of_ouv srv_office|L'office
+h 1.11 2.08 2.30 .5 255 190 96 70
+h -1.11 2.08 4.60 .5 255 190 96 70
+h 1.11 2.08 5.90 .5 255 190 96 70
+h -1.11 2.08 7.70 .5 255 190 96 70
+o srv_cadre 0.73 9.00 0.95 1.20 1.70 9.00 0 -|Regarder le cadre
+o srv_console -0.53 8.60 0.95 -1.10 0.60 8.60 0 -|Fouiller le vide-poche
+o srv_salon 0.00 9.20 0.95 0.00 1.30 10.00 0 -|Pousser la porte du salon
+d tableau_0 1.25 0.00 9.00 -1.571 !srv_tourne
+d tableau_1 1.25 0.00 9.00 -1.571 srv_tourne
+[bureau]
+n Le bureau d'Angel
+b -3.00 0.00 3.00 5.50 3.00 0 s_tiroir
+x -1.09 3.51 1.09 4.79 0.8
+x -0.69 4.26 0.69 5.64 1.0
+x -3.24 2.21 -2.40 4.39 2.3
+x 2.40 2.51 3.24 4.69 2.3
+x 2.06 1.01 3.24 2.19 1.1
+x 1.26 4.76 2.24 5.74 0.6
+p s 0.00 0.00 0.000 0.00 1.40 c_srv:bureau - - -|Retourner au couloir
+h 0.00 2.30 2.60 .9 255 200 120 70
+h -2.86 2.08 4.60 .5 255 190 96 70
+h 0.60 0.95 4.25 .35 255 180 90 90
+o bur_bureau 0.00 3.33 0.95 0.00 0.60 4.15 0 -|Regarder le bureau
+o bur_tiroir -0.62 3.33 0.95 -0.62 0.45 4.15 0 -|Ouvrir le tiroir à cadran
+o bur_livres -2.22 3.30 0.95 -2.82 1.30 3.30 0 -|Lire les dos des livres
+o bur_meteo 2.22 3.60 0.95 2.82 1.30 3.60 0 -|Prendre le registre du temps
+o bur_globe 1.88 1.60 0.95 2.65 0.83 1.60 0 -|Faire tourner le globe
+o bur_fenetre -1.90 4.97 0.95 -1.90 1.60 5.44 0 -|Regarder dehors
+o bur_corbeille 1.75 4.58 0.95 1.75 0.41 5.25 0 -|Fouiller la corbeille
+[musique]
+n La salle de musique
+b -3.50 0.00 3.50 6.00 3.40 0 s_piano
+x -0.72 4.41 1.32 6.24 1.4
+x 2.66 1.31 3.74 2.69 1.7
+x 2.66 1.31 3.74 2.69 1.7
+x -3.74 2.21 -2.36 4.59 1.0
+x -3.74 4.31 -2.76 5.89 0.9
+x 2.96 3.16 3.74 4.84 0.8
+p s -2.00 0.00 0.000 -2.00 1.40 c_srv:musique - - -|Retourner au couloir
+h 0.00 2.70 3.00 .9 255 200 120 70
+h 3.36 2.08 4.90 .5 255 190 96 70
+o mus_piano 0.30 4.23 0.95 0.30 1.01 5.33 0 -|S'asseoir au piano
+o mus_tabouret -0.95 4.23 0.95 -0.50 0.50 5.33 0 -|Ouvrir le tabouret
+o mus_harpe 2.48 2.00 0.95 3.20 1.10 2.00 0 -|Soulever le drap
+o mus_canape -2.18 3.40 0.95 -3.05 0.75 3.40 0 -|Regarder sous les coussins
+o mus_prog -2.58 5.10 0.95 -3.25 0.71 5.10 0 -|Feuilleter les programmes
+o mus_metro 2.78 4.00 0.95 3.35 0.60 4.00 0 -|Arrêter le métronome
+d harpe0 3.50 0.00 2.00 -1.571 !harpe_nue
+d harpe1 3.50 0.00 2.00 -1.571 harpe_nue
+[toilette]
+n Cabinet de toilette
+b -1.75 0.00 1.75 4.00 2.80 0 s_eau
+x 1.01 1.41 1.99 2.59 1.0
+x -1.44 3.06 -0.36 4.24 1.0
+x 0.41 3.26 1.39 4.24 0.6
+p s 0.00 0.00 0.000 0.00 1.40 c_srv:toilette - - -|Retourner au couloir
+h -1.61 2.08 2.60 .5 255 190 96 70
+o toi_glace 0.83 2.00 0.95 1.50 0.75 2.00 0 -|Se regarder dans la glace
+o toi_wc -0.90 2.88 0.95 -0.90 0.75 3.65 0 -|Tirer la chasse
+o toi_pharma -1.16 1.50 0.95 -1.66 1.50 1.50 0 -|Ouvrir l'armoire à pharmacie
+o toi_panier 0.90 3.08 0.95 0.90 0.41 3.75 0 -|Fouiller le panier à linge
+[office]
+n L'office
+b -2.50 0.00 2.50 5.00 2.80 0 s_vaisselle
+x -2.19 4.31 -0.21 5.24 2.0
+x -2.74 2.01 -1.81 3.99 2.0
+x 1.46 2.21 2.74 4.19 0.8
+x -0.09 2.06 0.89 3.04 0.6
+p s -1.00 0.00 0.000 -1.00 1.40 c_srv:office - - -|Retourner au couloir
+h 0.00 2.10 2.40 .9 255 200 120 70
+o off_bocaux -1.20 4.13 0.95 -1.20 1.20 4.78 0 -|Lire les étiquettes des bocaux
+o off_caisses -1.63 3.00 0.95 -2.27 1.20 3.00 0 -|Regarder derrière les caisses
+o off_recettes 1.28 3.20 0.95 2.10 0.64 3.20 0 -|Ouvrir le livre de recettes
+o off_sonnettes 1.97 1.20 0.95 2.44 1.65 1.20 0 -|Regarder les sonnettes
+o off_monte 1.40 4.02 0.95 1.40 1.00 4.71 0 -|Ouvrir le monte-plats
+o off_cave 0.40 3.22 0.95 0.40 0.41 2.55 0 -|Regarder le livre de cave
+[e_c1]
+n Le couloir bleu
+b -1.25 0.00 1.25 13.00 2.80 1 s_pas
+x -0.59 12.44 0.59 13.24 2.3
+x -1.49 9.76 -0.71 11.44 2.3
+p p0 1.25 2.50 -1.571 0.45 2.50 0 e_ch,e_li,e_bn,e_c1 - -|Toucher la porte
+p p1 -1.25 4.50 1.571 -0.45 4.50 1 e_ch,e_li,e_bn,e_c1 - -|Toucher la porte
+p p2 1.25 6.50 -1.571 0.45 6.50 2 e_ch,e_li,e_bn,e_c1 - -|Toucher la porte
+p p3 -1.25 8.50 1.571 -0.45 8.50 3 e_ch,e_li,e_bn,e_c1 - -|Toucher la porte
+p bleue 1.25 10.50 -1.571 0.45 10.50 e_c2:s - e2_ouv e_bleue|La porte bleue
+k 0.00 12.26 0.00 1.60 12.84
+h -1.11 2.08 3.20 .5 255 190 96 70
+h 1.11 2.08 8.30 .5 255 190 96 70
+h -1.11 2.08 11.60 .5 255 190 96 70
+c -0.53 10.60 -1.10 10.60 1.57 -|Se cacher derrière le rideau
+o e_mur 0.00 1.00 0.95 0.00 1.40 0.00 0 -|Toucher le mur du fond
+[e_ch]
+n La chambre d'amis
+b -2.75 0.00 2.75 5.50 2.80 0 s_bois
+x -0.09 3.16 1.89 5.74 0.6
+x 1.56 4.84 2.54 5.74 0.6
+x -2.99 2.46 -2.01 3.54 0.9
+x 1.89 1.31 2.99 3.09 2.2
+p s -1.50 0.00 0.000 -1.50 1.40 < - - -|Ressortir
+h -2.61 2.08 1.40 .5 255 190 96 70
+h 2.00 0.78 5.20 .35 255 180 90 90
+o e_lit -0.25 4.20 0.95 0.90 0.50 4.50 0 -|Regarder le lit
+o e_valise -1.83 3.00 0.95 -2.50 0.68 3.00 0 -|Ouvrir la valise de Niko
+c 1.71 2.20 2.44 2.20 -1.57 -|Se cacher dans l'armoire
+o e_fen -1.70 4.97 0.95 -1.70 1.60 5.44 0 -|Regarder par la fenêtre
+o e_tuyau -2.02 4.40 0.95 -2.59 1.25 4.40 0 -|Parler dans le tuyau
+[e_li]
+n La lingerie
+b -2.75 0.00 2.75 6.00 2.80 0 s_linge
+x -2.24 3.16 0.44 4.14 2.0
+x -2.99 0.91 -2.06 2.89 2.0
+x 0.21 4.96 2.19 6.24 0.8
+x -2.39 5.26 -1.41 6.24 0.6
+p s -1.50 0.00 0.000 -1.50 1.40 < - - -|Ressortir
+h 0.20 2.10 2.20 .9 255 200 120 70
+c -0.90 4.35 -0.90 3.40 3.14 -|Se cacher derrière les draps
+o e_draps -0.90 2.95 0.95 -0.90 1.10 3.65 0 -|Toucher les draps
+o e_linge -1.88 1.90 0.95 -2.52 1.20 1.90 0 -|Fouiller l'étagère à linge
+o e_monte 1.77 3.20 0.95 2.47 1.00 3.20 0 -|Le monte-plats
+o e_fer 1.20 4.78 0.95 1.20 0.64 5.60 0 -|Regarder le fer à repasser
+o e_panier -1.90 5.08 0.95 -1.90 0.41 5.75 0 -|Lire l'étiquette du panier
+[e_bn]
+n La salle de bain
+b -2.25 0.00 2.25 5.00 2.80 0 s_eau
+x -0.29 3.96 1.89 5.24 0.7
+x -0.29 3.96 1.89 5.24 0.7
+x -2.49 1.61 -1.51 2.79 1.0
+x 1.66 2.01 2.49 3.99 1.8
+p s -1.00 0.00 0.000 -1.00 1.40 < - - -|Ressortir
+h 2.11 2.08 1.40 .5 255 190 96 70
+h -2.11 2.08 3.60 .5 255 190 96 70
+o e_bain 0.80 3.78 0.95 0.80 0.52 4.60 0 -|Regarder la baignoire
+o e_miroir -1.33 2.20 0.95 -2.00 0.75 2.20 0 -|Essuyer le miroir
+c 1.48 3.00 2.08 3.00 -1.57 -|Se cacher derrière le paravent
+o e_pharma 1.10 0.59 0.95 1.10 1.50 0.09 0 -|Ouvrir l'armoire
+d baignoire0 0.80 0.00 5.00 3.142 !bain
+d baignoire1 0.80 0.00 5.00 3.142 bain
+[e_c2]
+n Le second couloir
+b -1.25 0.00 1.25 10.00 2.80 1 s_pas
+x -0.59 9.44 0.59 10.24 2.3
+x 0.71 7.96 1.49 9.64 2.3
+p s 0.00 0.00 0.000 0.00 1.40 e_c1:bleue - - -|Revenir au couloir bleu
+p p0 1.25 2.50 -1.571 0.45 2.50 0 e_at,e_c2,e_c1 - -|Toucher la porte
+p p1 -1.25 4.00 1.571 -0.45 4.00 1 e_at,e_c2,e_c1 - -|Toucher la porte
+p p2 1.25 6.00 -1.571 0.45 6.00 2 e_at,e_c2,e_c1 - -|Toucher la porte
+p deb -1.25 7.00 1.571 -0.45 7.00 e_de:s - deb_ouv e_deb|La porte du débarras
+k 0.00 9.26 0.00 1.60 9.84
+h -1.11 2.08 2.40 .5 255 190 96 70
+h 1.11 2.08 7.80 .5 255 190 96 70
+c 0.53 8.80 1.10 8.80 -1.57 -|Se cacher derrière le rideau
+[e_at]
+n L'atelier de couture
+b -3.25 0.00 3.25 6.00 2.80 0 s_couture
+x 2.21 2.61 3.49 4.59 0.8
+x 0.61 5.26 2.19 6.24 0.9
+x -3.49 2.41 -2.56 4.39 2.0
+x -1.99 4.56 -1.01 5.54 1.7
+x -2.21 4.93 -1.05 6.10 1.7
+x -1.09 4.66 -0.11 5.64 1.7
+x -1.31 5.03 -0.15 6.20 1.7
+x -2.99 4.56 -2.01 5.54 1.7
+x -3.21 4.93 -2.05 6.10 1.7
+x 1.06 -0.24 2.74 0.54 2.3
+p s -2.00 0.00 0.000 -2.00 1.40 < - - -|Ressortir
+h 0.00 2.10 3.00 .9 255 200 120 70
+h 3.11 2.08 1.20 .5 255 190 96 70
+o e_machine 2.03 3.60 0.95 2.85 0.64 3.60 0 -|Regarder la machine à coudre
+o e_commode 1.40 5.08 0.95 1.40 0.71 5.75 0 -|La commode aux symboles
+o e_tissus -2.38 3.40 0.95 -3.02 1.20 3.40 0 -|Toucher les tissus
+o e_manneq -1.00 4.35 0.95 -1.00 1.30 5.10 0 -|Regarder les mannequins
+c 1.90 0.72 1.90 0.15 0.00 -|Se cacher dans la cabine
+d mannequin0 -1.50 0.00 5.30 3.142 !commode
+d mannequin1 -1.50 0.00 5.30 5.742 commode
+d mannequin2 -0.60 0.00 5.40 3.142 !commode
+d mannequin3 -0.60 0.00 5.40 5.742 commode
+d mannequin4 -2.50 0.00 5.30 3.142 !commode
+d mannequin5 -2.50 0.00 5.30 5.742 commode
+[e_de]
+n Le débarras
+b -2.75 0.00 2.75 5.00 2.80 0 s_bois
+x 0.51 4.21 1.89 5.24 0.6
+x -2.99 2.56 -2.11 3.84 1.1
+x 1.89 1.71 2.99 3.49 2.2
+x -2.39 4.31 -0.41 5.24 2.0
+p s 0.00 0.00 0.000 0.00 1.40 e_c2:deb - - -|Ressortir
+h -2.61 2.08 1.20 .5 255 190 96 70
+o e_coffre 1.20 4.03 0.95 1.20 0.45 4.72 0 -|Le coffre à quatre chiffres
+o e_cheval -1.93 3.20 0.95 -2.55 0.83 3.20 0 -|Pousser le cheval à bascule
+c 1.71 2.60 2.44 2.60 -1.57 -|Se cacher dans l'armoire
+o e_cartons -1.40 4.13 0.95 -1.40 1.20 4.78 0 -|Fouiller les cartons
+[o_c1]
+n Le couloir rouge
+b -1.25 0.00 1.25 13.00 2.80 1 s_pas
+x -0.59 12.44 0.59 13.24 2.3
+x -1.49 9.76 -0.71 11.44 2.3
+p p0 1.25 2.50 -1.571 0.45 2.50 0 o_ch,o_ga,o_cu,o_c1 - -|Toucher la porte
+p p1 -1.25 4.50 1.571 -0.45 4.50 1 o_ch,o_ga,o_cu,o_c1 - -|Toucher la porte
+p p2 1.25 6.50 -1.571 0.45 6.50 2 o_ch,o_ga,o_cu,o_c1 - -|Toucher la porte
+p p3 -1.25 8.50 1.571 -0.45 8.50 3 o_ch,o_ga,o_cu,o_c1 - -|Toucher la porte
+p blanche 1.25 10.50 -1.571 0.45 10.50 o_c2:s - o2_ouv o_blanche|La porte blanche
+k 0.00 12.26 0.00 1.60 12.84
+h -1.11 2.08 3.20 .5 255 190 96 70
+h 1.11 2.08 8.30 .5 255 190 96 70
+h -1.11 2.08 11.60 .5 255 190 96 70
+c -0.53 10.60 -1.10 10.60 1.57 -|Se cacher derrière le rideau
+o o_mur 0.00 1.00 0.95 0.00 1.40 0.00 1 -|Regarder le mur avec l'œil
+[o_ch]
+n La chambre rouge
+b -3.25 0.00 3.25 6.00 2.80 0 s_boite
+x -0.39 3.66 1.59 6.24 0.6
+x 1.31 5.34 2.29 6.24 0.6
+x -1.09 5.34 -0.11 6.24 0.6
+x 2.39 1.51 3.49 3.29 2.2
+x -3.49 2.56 -2.71 4.24 0.8
+p s -2.00 0.00 0.000 -2.00 1.40 < - - -|Ressortir
+h 0.00 2.10 2.60 .9 255 200 120 70
+o o_journal 1.85 4.95 0.95 1.00 0.50 5.60 0 -|Passer la main derrière le lit
+o o_oreiller -0.55 4.55 0.95 0.20 0.55 5.40 0 -|Regarder sous l'oreiller
+c 2.21 2.40 2.94 2.40 -1.57 -|Se cacher dans l'armoire
+o o_boite -2.53 3.40 0.95 -3.10 0.60 3.40 0 -|Ouvrir la boîte à musique
+o o_fen -2.20 5.47 0.95 -2.20 1.60 5.94 0 -|Regarder par la fenêtre
+o o_tuyau -2.52 1.40 0.95 -3.09 1.25 1.40 0 -|Parler dans le tuyau
+[o_ga]
+n La garde-robe
+b -2.75 0.00 2.75 5.50 2.80 0 s_linge
+x -2.99 1.66 -2.06 3.94 1.9
+x 1.89 1.91 2.99 3.69 2.2
+x -1.79 4.76 -0.21 5.74 0.9
+p s -1.50 0.00 0.000 -1.50 1.40 < - - -|Ressortir
+h 0.20 2.08 0.14 .5 255 190 96 70
+h -2.61 2.08 4.60 .5 255 190 96 70
+c -1.88 2.80 -2.52 2.80 1.57 -|Se cacher entre les manteaux
+o o_arm 1.71 2.80 0.95 2.44 1.10 2.80 1 !arm_poussee|Pousser l'armoire
+o o_monte 1.71 2.80 0.95 2.44 1.10 2.80 0 arm_poussee|Le monte-plats
+o o_glace 1.30 4.97 0.95 1.30 1.50 5.45 0 -|Se regarder dans la grande glace
+o o_gants -1.00 4.58 0.95 -1.00 0.71 5.25 0 -|Fouiller les gants
+d armoire0 2.75 0.00 2.80 -1.571 !arm_poussee
+d armoire1 2.75 0.00 1.35 -1.571 arm_poussee
+d monteplats2 2.74 0.00 2.80 -1.571 arm_poussee
+[o_cu]
+n Les curiosités
+b -3.25 0.00 3.25 6.00 2.80 0 s_tic
+x 2.69 1.01 3.49 2.19 2.3
+x 2.69 2.01 3.49 3.19 2.3
+x 2.69 3.01 3.49 4.19 2.3
+x 2.69 4.01 3.49 5.19 2.3
+x -0.89 5.21 0.89 6.24 1.5
+x -0.89 5.21 0.89 6.24 1.5
+x -3.49 1.51 -2.46 3.29 1.5
+x -3.49 3.61 -2.66 5.59 1.8
+x 0.41 -0.24 1.59 0.94 1.1
+p s -2.00 0.00 0.000 -2.00 1.40 < - - -|Ressortir
+h 0.00 2.10 2.80 .9 255 200 120 70
+h -3.11 2.08 0.90 .5 255 190 96 70
+o o_pen_alon 2.47 1.60 0.55 3.15 1.75 1.60 0 -|Lire la pendule
+o o_pen_mbre 2.47 2.60 0.55 3.15 1.75 2.60 0 -|Lire la pendule
+o o_pen_tree 2.47 3.60 0.55 3.15 1.75 3.60 0 -|Lire la pendule
+o o_pen_sine 2.47 4.60 0.55 3.15 1.75 4.60 0 -|Lire la pendule
+o o_vitrine 0.00 5.03 0.95 0.00 1.10 5.72 0 -|La vitrine fermée
+o o_papillons -2.28 2.40 0.95 -2.98 1.10 2.40 0 -|Regarder les papillons
+c -2.48 4.60 -3.08 4.60 1.57 -|Se cacher derrière le paravent
+o o_globe 1.00 1.12 0.95 1.00 0.83 0.35 0 -|Soulever le globe
+d vitrine0 0.00 0.00 6.00 3.142 !vitri
+d vitrine1 0.00 0.00 6.00 3.142 vitri
+[o_c2]
+n La galerie rouge
+b -1.25 0.00 1.25 10.00 2.80 1 s_pas
+x -0.59 9.44 0.59 10.24 2.3
+x 0.71 7.96 1.49 9.64 2.3
+p s 0.00 0.00 0.000 0.00 1.40 o_c1:blanche - - -|Revenir au couloir rouge
+p p0 1.25 2.50 -1.571 0.45 2.50 0 o_ob,o_c2,o_c1 - -|Toucher la porte
+p p1 -1.25 4.00 1.571 -0.45 4.00 1 o_ob,o_c2,o_c1 - -|Toucher la porte
+p p2 1.25 6.00 -1.571 0.45 6.00 2 o_ob,o_c2,o_c1 - -|Toucher la porte
+p vide -1.25 7.00 1.571 -0.45 7.00 o_vi:s - vid_ouv o_vide|La porte coincée
+k 0.00 9.26 0.00 1.60 9.84
+h -1.11 2.08 2.40 .5 255 190 96 70
+h 1.11 2.08 7.80 .5 255 190 96 70
+c 0.53 8.80 1.10 8.80 -1.57 -|Se cacher derrière le rideau
+[o_ob]
+n L'observatoire
+b -3.25 0.00 3.25 6.50 3.60 0 s_vent
+x 0.76 4.96 2.04 6.24 1.6
+x -3.49 2.01 -2.21 3.99 0.8
+x 0.91 -0.24 2.29 1.14 1.0
+x -3.49 4.21 -2.65 6.39 2.3
+x 2.71 4.56 3.49 6.24 2.3
+p s -2.00 0.00 0.000 -2.00 1.40 < - - -|Ressortir
+h -0.50 2.90 2.60 .9 255 200 120 70
+o o_tele 1.40 4.78 0.95 1.40 1.10 5.60 0 -|Regarder dans le télescope
+o o_carte 2.72 3.40 0.95 3.19 1.50 3.40 1 -|Lire la carte du ciel
+o o_papiers -2.03 3.00 0.95 -2.85 0.64 3.00 0 -|Fouiller les papiers
+o o_fauteuil 1.60 1.32 0.95 1.60 0.75 0.45 0 -|S'asseoir un instant
+o o_livres -2.47 5.30 0.95 -3.07 1.30 5.30 0 -|Regarder les livres
+c 2.53 5.40 3.10 5.40 -1.57 -|Se cacher derrière le rideau
+[o_vi]
+n La pièce vide
+b -2.50 0.00 2.50 5.00 2.80 0 s_souffle
+x 0.08 3.16 1.12 4.20 1.0
+p s 0.00 0.00 0.000 0.00 1.40 o_c2:vide - - -|Ressortir
+h 2.36 2.08 1.20 .5 255 190 96 70
+o o_chaise 0.60 2.75 0.95 0.60 0.70 3.60 0 -|Regarder la chaise
+o o_fissure -1.60 3.90 0.95 -2.10 0.60 4.90 1 -|Se glisser dans la fissure
+d chaise_m0 0.60 0.00 3.40 0.000 !remont
+d chaise2 0.20 0.00 1.90 3.142 remont
