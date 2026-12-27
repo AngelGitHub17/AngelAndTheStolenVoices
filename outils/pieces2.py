@@ -473,7 +473,7 @@ del p.obst[-1]                                                                  
 p.obj(o,"Pousser l'armoire","o_arm","""
 @|si femme
 *|L'œil voit un trou dans le mur, derrière l'armoire. Elle ne bouge pas d'un doigt.
-E|Il faudrait tes autres épaules.
+E|Il faudrait tes autres épaules. (X, ou l'écran du bas.)
 @|sinon
 *|Angel pousse. Le parquet grince. L'armoire glisse d'un bon mètre.
 @|son chaise
@@ -934,7 +934,13 @@ E|Cette clé n'est pas pour nous. Envoie-la à l'est, par le monte-plats.
 @|stop
 @|fsi
 @|si i_maniv
+@|si arm_poussee
 E|Ta très bonne manivelle. Le monte-plats, dans la garde-robe.
+@|stop
+@|fsi
+E|La manivelle, c'est pour le monte-plats. Il est derrière la grosse armoire.
+E|Dans la garde-robe, avec les manteaux.
+E|Pour la pousser, il te faudra tes grandes épaules. (X)
 @|stop
 @|fsi
 @|si i_poi_e
@@ -976,7 +982,8 @@ E|L'ordre des pendules, je l'ai noté dans mon journal. Derrière notre lit.
 @|stop
 @|fsi
 @|si !arm_poussee
-E|L'armoire de la garde-robe. Elle n'est pas droite. Elle n'a jamais été droite.
+E|La grosse armoire de la garde-robe. Elle cache quelque chose, derrière.
+E|Pousse-la. Avec tes grandes épaules. (X)
 @|stop
 @|fsi
 E|La manivelle, tu l'as mise sous clé. Dans ton cabinet de curiosités.""")
@@ -1012,7 +1019,8 @@ b_bal|Va voir le monte-plats, garde-robe.
 h_o|Passe à l'est, par l'horloge.
 i_bal_o|Répare l'horloge de la galerie.
 i_rem_o|Envoie la clé à l'est.
-i_maniv|Répare le monte-plats.
+i_maniv,!arm_poussee|Garde-robe : pousse l'armoire.
+i_maniv|Mets la manivelle au monte-plats.
 i_poi_e,mont_ok|Envoie la poignée bleue.
 i_poi_oo|Ouvre la porte blanche.
 o2_ouv,remont|Passe à l'est, par l'horloge.

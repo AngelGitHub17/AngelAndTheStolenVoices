@@ -2,6 +2,12 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.7.1
+
+- Chapitre 2 : le jeu dit clairement où se cache le monte-plats de l'aile ouest. L'objectif et Elior (SELECT) l'expliquent.
+- Les longues répliques ne débordent plus de leur boîte.
+- La partie en cours continue normalement.
+
 ## 0.7
 
 Les chapitres 1 et 2 **étoffés** : 19 pièces de plus, et un vrai danger. C'est un jeu complet, pas une petite mise à jour.
