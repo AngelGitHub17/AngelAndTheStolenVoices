@@ -87,7 +87,10 @@ static void ouvreP(int i){const char*v=versP(i);if(L.p[i].gr[0]!='-'){snprintf(r
 static void porteL(int i){LPorte*p=&L.p[i];if(p->gr[0]=='-'){if(vrai(p->c))ouvreP(i);else{porteS=i;regardeL(p->x,1.25f,p->z);dlg(p->ref,finL);}return;}
 	chPo=i;chN=2;snprintf(chG[0],48,ouest?"Regarder avec l'œil.":"Écouter la serrure.");snprintf(chG[1],48,"Ouvrir la porte.");strcpy(chGs[0],"#e");strcpy(chGs[1],"#o");regardeL(p->x,1.15f,p->z);menuG();}
 static void versDuo(void){if(ouest)O2(C_OUEST);else P2(C_OUEST);ouest^=1;if(Ro.ph)repos();else Ro.proch=fmaxf(Ro.proch,22);Ro.pen=0;if(ouest&&!mq("ouest_vu")){femme=true;passe(ENTREE);}else{snprintf(destL,28,"%s:*",cor[ouest]);passeL(destL);}}
-static void horlogeL(void){regardeL(L.k[2],L.k[3],L.k[4]);son(S_CLOCHE,.45f);if(strcmp(L.id+1,"_c1")){dlg(ouest?"horl_o":"horl_e",finEntre);return;}
+static void menuH(void);
+static void finHor(void){finL();if(scene==LIEU&&etat==JEU&&!mq("nuit_ok")){regardeL(L.k[2],L.k[3],L.k[4]);menuH();}}      // la seconde horloge change aussi de duo
+static void horlogeL(void){regardeL(L.k[2],L.k[3],L.k[4]);son(S_CLOCHE,.45f);if(strcmp(L.id+1,"_c1")&&(mq(ouest?"i_bal_o":"i_rem")||!mq(ouest?"hor_o":"hor_e"))){dlg(ouest?"horl_o":"horl_e",finHor);return;}menuH();}
+static void menuH(void){
 	chPo=-1;chN=3;snprintf(chG[0],48,ouest?"Passer à l'est (Niko et Blue).":"Passer à l'ouest (Angel et Elior).");strcpy(chGs[0],"#d");snprintf(chG[1],48,"Sauvegarder.");strcpy(chGs[1],"#s");snprintf(chG[2],48,"Laisser l'horloge.");strcpy(chGs[2],"-");menuG();}
 static void sauteD(const char*s){va(JEU);D.p=section(s);D.on=true;D.pause=0;D.att=false;J("suite %s",s);if(!dlgLigne())dlgFin();}
 static void choisitG(void){const char*s=chGs[sel];J("choix %s",s);son(S_BIP,.8f);va(JEU);if(*s=='#'){D.on=false;if(s[1]=='o'){ouvreP(chPo);vObj=false;}else if(s[1]=='e'){static char b[16];const char*v=versP(chPo);static char id[12];snprintf(id,12,"%.*s",(int)strcspn(v,":"),v);sonDest=id;snprintf(b,16,"son_%s",id);if(!ouest)ecouteB=1;dlg(b,finL);}

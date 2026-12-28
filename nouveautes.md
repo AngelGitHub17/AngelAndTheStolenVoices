@@ -2,6 +2,12 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.7.2
+
+- Chapitre 2 : corrige un blocage dans les derniers couloirs. Quand un duo était arrivé à la bibliothèque en laissant une porte ouverte, l'horloge ne permettait plus de revenir vers lui.
+- Les horloges des seconds couloirs changent aussi de duo.
+- Les parties déjà bloquées repartent : touche l'horloge.
+
 ## 0.7.1
 
 - Chapitre 2 : le jeu dit clairement où se cache le monte-plats de l'aile ouest. L'objectif et Elior (SELECT) l'expliquent.
