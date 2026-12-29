@@ -1081,3 +1081,6 @@ Niko|Rassure-moi.
 Elior|Avance, je te suis.
 Angel|C'est toujours moi.
 Elior|Fais attention à la marche.
+Blue|Elle ne sait que répéter.
+Niko|J'ai mis le pied dans un seau.
+Niko|On n'en parle à personne.

@@ -216,7 +216,9 @@ class Piece:
         assert w*2==int(w*2) and d*2==int(d*2); s.id,s.nom,s.w,s.d,s.h,s.lam,s.amb=id,nom,w,d,h,lam,amb; s.couloir=couloir; s.son=son
         s.S=lot(); s.lum=[]; s.l=[]; s.dec=[]; s.models={}; s.texte=[]; s.portes=[]; s.fronts=[]; s.obst=[]; X=w/2; HT=papier if isinstance(papier[0],str) else("papier",papier)
         sol_(s.S,-X,0,w,d,*sol); plaf(s.S,-X,0,w,d,h,"bois" if h<3.4 else "boiserie",(.27,.21,.18))
-        mur(s.S,-X,0,w,(0,1),h,bas,HT); mur(s.S,X,d,w,(0,-1),h,bas,HT); mur(s.S,-X,d,d,(1,0),h,bas,HT); mur(s.S,X,0,d,(-1,0),h,bas,HT)
+        if h<1.6:
+            for o,u,l in(((-X,0,0),(1,0,0),w),((X,0,d),(-1,0,0),w),((-X,0,d),(0,0,-1),d),((X,0,0),(0,0,1),d)): surf(s.S,o,u,(0,1,0),l,h,HT[0],HT[1],1,2)
+        else: mur(s.S,-X,0,w,(0,1),h,bas,HT); mur(s.S,X,d,w,(0,-1),h,bas,HT); mur(s.S,-X,d,d,(1,0),h,bas,HT); mur(s.S,X,0,d,(-1,0),h,bas,HT)
         if tapis:
             tx,tz0,tz1,tc=tapis; n=max(1,round((tz1-tz0)/.5)); p=(tz1-tz0)/n; q=M(); nx=max(1,round(tx*2/1.0)); l=tx*2/nx
             for i in range(n):
@@ -281,7 +283,7 @@ with open(R+"/romfs/lieux.txt","w") as f:
 for i,t in TEXTES:
     for l in t.split('\n'):
         l=l.strip()
-        if l[:1] in 'NBEAV*' and '|' in l[:2] and len(l)>94: print('LONG',i,len(l),l); ok=False
+        if l[:1] in 'NBEAVWY*' and '|' in l[:2] and len(l)>94: print('LONG',i,len(l),l); ok=False
 ids=[i for i,_ in TEXTES]; dbl=[i for i,n in collections.Counter(ids).items() if n>1]; assert not dbl,dbl
 with open(R+"/romfs/textes2.txt","w") as f:
     f.write("# Généré par outils/lieux.py : textes des pièces (à modifier dans outils/pieces.py)\n")
@@ -293,6 +295,6 @@ with open(R+"/romfs/textes2.txt","w") as f:
             f.write((QUI[q[0]]+"|"+q[1] if len(q)>1 and q[0] in QUI else l)+"\n")
 import re as _r
 T1=open(R+"/romfs/textes.txt").read()+open(R+"/romfs/textes2.txt").read(); SEC=set(_r.findall(r"^\[(\w+)\]",T1,_r.M))
-for v in _r.findall(r"^>(\w+)",T1,_r.M)+[x for l in _r.findall(r"^@\|(?:code \d \w+ \S+|piano \S+|crochete) (.+)$",T1,_r.M) for x in l.split()]+_r.findall(r"^@\|saute (\w+)",T1,_r.M):
+for v in _r.findall(r"^>(\w+)",T1,_r.M)+[x for l in _r.findall(r"^@\|(?:code \d \w+ \S+|piano \S+|crochete|suite \w+ \d \d+|souffle) (.+)$",T1,_r.M) for x in l.split()]+_r.findall(r"^@\|saute (\w+)",T1,_r.M):
     if v not in SEC and v!="-": print("SECTION ABSENTE",v); ok=False
 print(len(Piece.tout),"pièces,",sum(1 for p in Piece.tout.values() for l in p.l if l[0]=="o"),"objets,",sum(len(p.portes) for p in Piece.tout.values()),"portes,",len(TEXTES),"textes,",sum(len(t.split()) for _,t in TEXTES),"mots"); assert ok

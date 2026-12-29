@@ -2,6 +2,19 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.8
+
+**Chapitre 3 : La voix dans le couloir** (22 h). C'est un jeu complet, pas une petite mise à jour.
+
+- Les murs bougent, et Blue et Niko sont séparés. On joue Blue seul, puis Niko seul.
+- Douze pièces de plus : quatre chambres et pièces d'invités, le couloir aux portraits, le jardin d'hiver, une chambre murée, des conduits, un vestiaire, une machinerie.
+- **X** avec Blue : il touche les murs et voit la pièce comme avant.
+- **X** avec Niko : il se change en chat pour passer dans les conduits.
+- La maison imite des voix. Répondre à la mauvaise attire quelqu'un. On le voit, maintenant.
+- Le micro sert à souffler une bougie. La photo prise au chapitre 1 revient.
+- Six petits papiers de plus.
+- Une partie terminée continue au chapitre 3 : « A : continuer ».
+
 ## 0.7.2
 
 - Chapitre 2 : corrige un blocage dans les derniers couloirs. Quand un duo était arrivé à la bibliothèque en laissant une porte ouverte, l'horloge ne permettait plus de revenir vers lui.

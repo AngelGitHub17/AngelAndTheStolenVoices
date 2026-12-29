@@ -139,3 +139,5 @@ o=np.zeros(int(1.7*F)); [pose(np.sin(2*np.pi*190*T_(.06))*np.exp(-T_(.06)*70)+br
 o=np.zeros(int(2.4*F)); [pose(np.sin(2*np.pi*f(n_)*T_(1.))*np.exp(-T_(1.)*5)+.4*np.sin(2*np.pi*f(n_)*3.01*T_(1.))*np.exp(-T_(1.)*11),i*.34,o) for i,n_ in enumerate((88,91,93,91))]; sfx("s_boite",o,.38)
 t=T_(2.6); sfx("s_vent",bande(rng.randn(len(t)),520+240*np.sin(2*np.pi*.6*t),.12)*np.sin(np.pi*t/t[-1]),.5)
 o=np.zeros(int(2.2*F)); [pose(bruit_(.12,.3)*np.exp(-T_(.12)*30)+np.sin(2*np.pi*240*T_(.12))*np.exp(-T_(.12)*40),i*.17,o,.6) for i in range(11)]; pose(np.sin(2*np.pi*110*T_(.3))*np.exp(-T_(.3)*18),1.9,o,1.4); sfx("s_monte",o,.5)
+t=T_(.75); fm=430+260*np.sin(np.pi*np.clip(t/.62,0,1))**1.3; ph=2*np.pi*np.cumsum(fm)/F; o=sum(np.sin(ph*k)*a for k,a in((1,1),(2,.7),(3,.45),(4,.2),(5,.1)))*np.sin(np.pi*np.clip(t/.72,0,1))**.7*(1+.10*np.sin(2*np.pi*27*t)); sfx("s_miaule",o,.42)
+t=T_(2.6); o=bande(rng.randn(len(t)),210+30*np.sin(2*np.pi*.55*t),.5)*(.35+.65*np.maximum(0,np.sin(2*np.pi*25*t))**2)*(.55+.45*np.sin(2*np.pi*.55*t))*np.clip(np.minimum(t*4,(2.6-t)*3),0,1); sfx("s_ronron",o,.62)

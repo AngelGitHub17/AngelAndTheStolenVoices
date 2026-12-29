@@ -1058,3 +1058,4 @@ i_rem|Niko : une clé d'horloge
 i_maniv|Angel : une manivelle
 i_rem_o|Angel : une clé d'horloge
 i_bal_o|Angel : un balancier d'horloge""")
+exec(open(os.path.join(R,"outils/pieces3.py")).read())
