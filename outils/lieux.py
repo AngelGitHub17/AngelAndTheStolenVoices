@@ -214,7 +214,7 @@ class Piece:
     tout=collections.OrderedDict()
     def __init__(s,id,nom,w,d,h=2.8,papier=(.34,.38,.42),sol=("parquet",(.54,.35,.24)),amb=(.17,.165,.205),lam=(.95,.68,.40),tapis=None,bas=("boiserie",BO),couloir=False,son="s_bois"):
         assert w*2==int(w*2) and d*2==int(d*2); s.id,s.nom,s.w,s.d,s.h,s.lam,s.amb=id,nom,w,d,h,lam,amb; s.couloir=couloir; s.son=son
-        s.S=lot(); s.lum=[]; s.l=[]; s.dec=[]; s.models={}; s.texte=[]; s.portes=[]; s.fronts=[]; s.obst=[]; X=w/2; HT=papier if isinstance(papier[0],str) else("papier",papier)
+        s.S=lot(); s.lum=[]; s.l=[]; s.dec=[]; s.models={}; s.texte=[]; s.portes=[]; s.fronts=[]; s.obst=[]; s.obstc=[]; X=w/2; HT=papier if isinstance(papier[0],str) else("papier",papier)
         sol_(s.S,-X,0,w,d,*sol); plaf(s.S,-X,0,w,d,h,"bois" if h<3.4 else "boiserie",(.27,.21,.18))
         if h<1.6:
             for o,u,l in(((-X,0,0),(1,0,0),w),((X,0,d),(-1,0,0),w),((-X,0,d),(0,0,-1),d),((X,0,0),(0,0,1),d)): surf(s.S,o,u,(0,1,0),l,h,HT[0],HT[1],1,2)
@@ -259,7 +259,7 @@ QUI={"N":"Niko","B":"Blue","E":"Elior","A":"Angel","V":"Une voix"}
 exec(open(os.path.join(R,"outils/pieces.py")).read())
 # ---------------------------------------------------------------- contrôle : tout doit être accessible
 def atteint(p):
-    X=p.w/2; st=.1; lib=lambda x,z:abs(x)<X-.33 and .33<z<p.d-.33 and not any(a<x<c and b<z<d for a,b,c,d,_ in p.obst); f=None
+    X=p.w/2; st=.1; lib=lambda x,z:abs(x)<X-.33 and .33<z<p.d-.33 and not any(a<x<c and b<z<d for a,b,c,d,_ in p.obst+[o for o,_,k in p.obstc if k]); f=None
     dep=[(x,z) for x,z,i in p.fronts if i in p.portes]; vus=set(); pile=[]
     for x,z in dep[:1]:
         c=(round(x/st),round(z/st)); assert lib(c[0]*st,c[1]*st),(p.id,"porte bouchée",dep[0]); pile.append(c); vus.add(c)
@@ -277,6 +277,7 @@ with open(R+"/romfs/lieux.txt","w") as f:
     for p in Piece.tout.values():
         X=p.w/2; f.write("[%s]\nn %s\nb %.2f %.2f %.2f %.2f %.2f %d %s\n"%(p.id,p.nom,-X,0,X,p.d,p.h,p.couloir,p.son))
         for o in p.obst: f.write("x %.2f %.2f %.2f %.2f %.1f\n"%o)
+        for o,c,_ in p.obstc: f.write("x %.2f %.2f %.2f %.2f %.1f %s\n"%(o+(c,)))
         for x in p.l: f.write(x+"\n")
         for n,x,y,z,ry,c in p.dec: f.write("d %s %.2f %.2f %.2f %.3f %s\n"%(n,x,y,z,ry,c))
         MOD["piece"]=_m.piece(p.S,(-X,0,X,p.d),p.lum,p.amb); [MOD.__setitem__(k,v) for k,v in p.models.items()]; ecrit("l_%s.bin"%p.id,["piece"]+list(p.models)); [MOD.pop(k) for k in ["piece"]+list(p.models)]
@@ -295,6 +296,6 @@ with open(R+"/romfs/textes2.txt","w") as f:
             f.write((QUI[q[0]]+"|"+q[1] if len(q)>1 and q[0] in QUI else l)+"\n")
 import re as _r
 T1=open(R+"/romfs/textes.txt").read()+open(R+"/romfs/textes2.txt").read(); SEC=set(_r.findall(r"^\[(\w+)\]",T1,_r.M))
-for v in _r.findall(r"^>(\w+)",T1,_r.M)+[x for l in _r.findall(r"^@\|(?:code \d \w+ \S+|piano \S+|crochete|suite \w+ \d \d+|souffle) (.+)$",T1,_r.M) for x in l.split()]+_r.findall(r"^@\|saute (\w+)",T1,_r.M):
+for v in _r.findall(r"^>(\w+)",T1,_r.M)+[x for l in _r.findall(r"^@\|(?:code \d \w+ \S+|piano \S+|crochete|suite \w+ \d \d+|souffle|enregistre) (.+)$",T1,_r.M) for x in l.split()]+_r.findall(r"^@\|saute (\w+)",T1,_r.M):
     if v not in SEC and v!="-": print("SECTION ABSENTE",v); ok=False
 print(len(Piece.tout),"pièces,",sum(1 for p in Piece.tout.values() for l in p.l if l[0]=="o"),"objets,",sum(len(p.portes) for p in Piece.tout.values()),"portes,",len(TEXTES),"textes,",sum(len(t.split()) for _,t in TEXTES),"mots"); assert ok

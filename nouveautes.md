@@ -2,6 +2,18 @@
 
 La partie de chaque version sert de texte à sa release.
 
+## 0.9
+
+Le **chapitre 3 rallongé** : 15 pièces de plus. C'est un jeu complet, pas une petite mise à jour.
+
+- Niko traverse un labyrinthe de conduits : trois voix, une seule vraie. Puis il vide un conduit inondé.
+- Après les retrouvailles, une nouvelle partie se joue à deux dans l'aile murée : orangerie, fumoir, billard, argenterie, salle d'écoute, salon des hôtes, standard et palier.
+- **X** ouvre le choix des pouvoirs : Niko se change en chat, Blue voit la pièce comme avant.
+- Personne attend au bout du couloir. On passe en marchant, sans bruit.
+- Le micro enregistre un mot, et la maison s'en sert. Ta voix n'est ni sauvegardée, ni envoyée.
+- La fin du chapitre arrive plus loin, et six petits papiers s'ajoutent.
+- Une partie finie en 0.8 reprend à l'orangerie : « A : continuer ».
+
 ## 0.8
 
 **Chapitre 3 : La voix dans le couloir** (22 h). C'est un jeu complet, pas une petite mise à jour.

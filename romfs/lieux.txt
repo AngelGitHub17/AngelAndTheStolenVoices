@@ -491,7 +491,7 @@ n Le grand conduit
 b -0.75 0.00 0.75 10.00 1.20 1 s_vent
 p co1 0.00 0.00 0.000 0.00 1.00 n_co1:co2 - - -|Revenir en arrière
 p ma 0.75 3.50 -1.571 0.30 3.50 n_ma:g - - -|Une grille, à gauche
-p jar 0.00 10.00 3.142 0.00 9.00 b_jar:. - mach_ok n_jarf|La lumière verte
+p jar 0.00 10.00 3.142 0.00 9.00 n_l1:re - mach_ok n_jarf|Le bout du conduit
 d ferme 0.00 0.00 9.96 3.142 !mach_ok
 [n_ma]
 n La machinerie
@@ -525,3 +525,211 @@ d lev2 0.65 0.00 3.00 3.142 !lv2
 d lvb2 0.65 0.00 3.00 3.142 lv2
 d lev3 1.90 0.00 3.00 3.142 !lv3
 d lvb3 1.90 0.00 3.00 3.142 lv3
+[n_l1]
+n Le nœud des conduits
+b -2.00 0.00 2.00 4.00 1.20 0 s_vent
+p re 0.00 0.00 0.000 0.00 1.00 n_co2:jar - - -|Revenir en arrière
+p dg -2.00 2.00 1.571 -1.55 2.00 n_l2:re - - lab_faux|Passer à droite
+o n_e1g -0.62 1.90 0.55 -2.00 0.40 2.00 0 -|Écouter à droite
+p da 0.00 4.00 3.142 0.00 3.00 n_l1:re - jamais lab_faux|Passer en face
+o n_e1a 0.00 2.70 0.55 0.00 0.40 4.00 0 -|Écouter en face
+p dd 2.00 2.00 -1.571 1.55 2.00 n_l1:re - jamais lab_faux|Passer à gauche
+o n_e1d 0.62 1.90 0.55 2.00 0.40 2.00 0 -|Écouter à gauche
+[n_l2]
+n Le nœud des conduits
+b -2.00 0.00 2.00 4.00 1.20 0 s_vent
+p re 0.00 0.00 0.000 0.00 1.00 n_l1:dg - - -|Revenir en arrière
+p dg -2.00 2.00 1.571 -1.55 2.00 n_l1:re - jamais lab_faux|Passer à droite
+o n_e2g -0.62 1.90 0.55 -2.00 0.40 2.00 0 -|Écouter à droite
+p da 0.00 4.00 3.142 0.00 3.00 n_l3:re - - lab_faux|Passer en face
+o n_e2a 0.00 2.70 0.55 0.00 0.40 4.00 0 -|Écouter en face
+p dd 2.00 2.00 -1.571 1.55 2.00 n_l1:re - jamais lab_faux|Passer à gauche
+o n_e2d 0.62 1.90 0.55 2.00 0.40 2.00 0 -|Écouter à gauche
+[n_l3]
+n Le nœud des conduits
+b -2.00 0.00 2.00 4.00 1.20 0 s_vent
+p re 0.00 0.00 0.000 0.00 1.00 n_l2:da - - -|Revenir en arrière
+p dg -2.00 2.00 1.571 -1.55 2.00 n_l1:re - jamais lab_faux|Passer à droite
+o n_e3g -0.62 1.90 0.55 -2.00 0.40 2.00 0 -|Écouter à droite
+p da 0.00 4.00 3.142 0.00 3.00 n_l1:re - jamais lab_faux|Passer en face
+o n_e3a 0.00 2.70 0.55 0.00 0.40 4.00 0 -|Écouter en face
+p dd 2.00 2.00 -1.571 1.55 2.00 n_cel:l3 - - lab_faux|Passer à gauche
+o n_e3d 0.62 1.90 0.55 2.00 0.40 2.00 0 -|Écouter à gauche
+[n_cel]
+n Le cellier du jardin
+b -2.75 0.00 2.75 5.50 2.80 0 s_eau
+x -0.39 4.81 1.59 5.74 2.0
+x 2.21 2.76 2.99 4.44 2.3
+p l3 1.40 0.00 0.000 1.40 1.40 n_l3:dd - chat n_trop|Le conduit
+p co4 -1.40 5.50 3.142 -1.40 4.10 n_co4:cel - van_ok,chat n_eauf|Le conduit du fond
+h -2.61 2.08 1.20 .5 255 190 96 70
+h 2.61 2.08 4.20 .5 255 190 96 70
+o n_van0 -2.15 1.40 0.60 -2.75 1.30 1.40 0 -|Tourner la vanne rouge
+o n_van1 -2.15 2.60 0.60 -2.75 1.30 2.60 0 -|Tourner la vanne bleue
+o n_van2 -2.15 3.80 0.60 -2.75 1.30 3.80 0 -|Tourner la vanne jaune
+o n_plan 2.23 2.20 0.95 2.70 1.50 2.20 0 -|Lire le plan des vannes
+o n_bulb 0.60 4.63 0.95 0.60 1.20 5.28 0 -|Fouiller l'étagère
+c 2.03 3.60 2.60 3.60 -1.57 -|Se cacher derrière la bâche
+d van0_0 -2.75 0.00 1.40 1.571 va0_0
+d van0_1 -2.75 0.00 1.40 1.571 va0_1
+d van0_2 -2.75 0.00 1.40 1.571 va0_2
+d van0_3 -2.75 0.00 1.40 1.571 va0_3
+d van1_0 -2.75 0.00 2.60 1.571 va1_0
+d van1_1 -2.75 0.00 2.60 1.571 va1_1
+d van1_2 -2.75 0.00 2.60 1.571 va1_2
+d van1_3 -2.75 0.00 2.60 1.571 va1_3
+d van2_0 -2.75 0.00 3.80 1.571 va2_0
+d van2_1 -2.75 0.00 3.80 1.571 va2_1
+d van2_2 -2.75 0.00 3.80 1.571 va2_2
+d van2_3 -2.75 0.00 3.80 1.571 va2_3
+[n_co4]
+n Le conduit humide
+b -0.75 0.00 0.75 9.00 1.20 1 s_vent
+p cel 0.00 0.00 0.000 0.00 1.00 n_cel:co4 - - -|Revenir au cellier
+p jar 0.00 9.00 3.142 0.00 8.00 b_jar:. - - -|La lumière verte
+o n_fente2 0.30 5.40 0.60 0.75 0.40 5.40 0 -|Regarder par la fente
+[d_ser]
+n L'orangerie
+b -3.50 0.00 3.50 7.50 3.40 0 s_eau
+x -3.44 1.81 -1.96 3.39 2.2
+x 1.96 1.81 3.44 3.39 2.2
+x -3.44 4.41 -1.96 5.99 2.2
+x 1.61 -0.24 2.99 1.14 1.0
+x 0.55 6.40 1.75 7.50 0.8 !cha_vu
+p jar 0.00 0.00 0.000 0.00 1.40 b_jar:. - jamais d_jarf|La porte du jardin d'hiver
+p cou 0.00 7.50 3.142 0.00 6.10 d_cou:ser - ser_ouv d_serf|La porte du fond
+h -3.36 2.08 1.40 .5 255 190 96 70
+h 3.36 2.08 6.00 .5 255 190 96 70
+h 0.00 2.70 3.60 .9 255 200 120 70
+o d_caisse 1.20 6.10 0.70 1.15 0.50 7.00 0 !cha_vu|Pousser la caisse
+o d_chat 1.00 6.90 0.75 0.85 0.25 7.40 0 cha_vu,!ser_ouv|Passer par la chatière
+o d_tuy_oe 2.78 4.60 0.70 3.35 1.25 4.60 0 -|Regarder le tuyau
+o d_osier 2.30 1.32 0.95 2.30 0.75 0.45 0 -|Regarder le fauteuil d'osier
+d caisse 1.15 0.00 6.70 0.000 !cha_vu
+d trappe 0.85 0.00 7.47 3.142 cha_vu
+[d_cou]
+n Le couloir muré
+b -1.25 0.00 1.25 14.50 2.80 1 s_murmure
+p ser 0.00 0.00 0.000 0.00 1.40 d_ser:cou - - -|L'orangerie
+p fum -1.25 2.60 1.571 -0.45 2.60 d_fum:s - - -|Le fumoir
+p bil 1.25 3.60 -1.571 0.45 3.60 d_bil:s - - -|Le billard
+p arg 1.25 6.00 -1.571 0.45 6.00 d_arg:s - arg_ouv d_argf|L'argenterie
+p tel -1.25 5.20 1.571 -0.45 5.20 d_tel:s - - -|Le standard
+p pho -1.25 7.40 1.571 -0.45 7.40 d_pho:cou - pho_ouv d_phof|Une porte barrée
+p hot 1.25 9.00 -1.571 0.45 9.00 d_hot:s - - -|Le salon des hôtes
+p esc 0.00 14.50 3.142 0.00 13.10 d_esc:s - esc_ouv d_escf|La porte du palier
+h 1.11 2.08 2.40 .5 255 190 96 70
+h -1.11 2.08 6.40 .5 255 190 96 70
+h 1.11 2.08 10.40 .5 255 190 96 70
+h -1.11 2.08 12.60 .5 255 190 96 70
+[d_fum]
+n Le fumoir
+b -3.00 0.00 3.00 5.50 2.80 0 s_souffle
+x -2.49 4.90 -0.31 5.74 2.3
+x 2.46 3.46 3.24 5.14 2.3
+x -3.24 0.86 -2.21 2.94 1.3
+x 0.50 1.70 1.85 3.10 1.0 !fum_fau
+x -3.00 2.85 -1.95 4.15 1.0 fum_fau
+p s -1.80 0.00 0.000 -1.80 1.40 d_cou:fum - - -|Ressortir
+h 0.40 2.08 0.14 .5 255 190 96 70
+h 0.60 2.08 5.36 .5 255 190 96 70
+h -0.60 2.10 3.00 .9 255 200 120 70
+c 2.28 4.30 2.85 4.30 -1.57 -|Se cacher derrière le rideau
+o d_fau 0.25 2.40 0.95 1.10 0.60 2.40 0 -|Pousser le fauteuil
+o d_haut -1.40 4.45 0.95 -1.40 1.90 5.30 0 -|Regarder en haut du meuble
+o d_tuy_ro 2.40 0.72 0.70 2.40 1.25 0.15 0 -|Regarder le tuyau
+o d_chem -2.03 1.90 0.95 -2.73 0.98 1.90 0 -|Regarder la cheminée
+d faut0 1.60 0.00 2.40 -1.571 !fum_fau
+d faut1 -2.55 0.00 3.50 1.571 fum_fau
+[d_bil]
+n La salle de billard
+b -3.25 0.00 3.25 6.00 2.80 0 s_tic
+x -1.54 2.06 1.54 3.94 0.9
+x -3.49 2.81 -2.91 4.39 1.3
+x -2.64 5.46 -0.96 6.24 2.3
+x 2.11 0.81 3.49 2.19 1.0
+p s -2.20 0.00 0.000 -2.20 1.40 d_cou:bil - - -|Ressortir
+h 0.00 2.10 3.00 .9 255 200 120 70
+h 2.20 2.08 5.86 .5 255 190 96 70
+o d_b0 -1.90 3.00 0.60 -0.75 0.95 2.85 0 -|Pousser la bille rouge
+o d_b1 -0.70 1.70 0.60 -0.40 0.95 2.65 0 -|Pousser la bille bleue
+o d_b2 0.70 1.70 0.60 0.45 0.95 2.70 0 -|Pousser la bille jaune
+o d_b3 1.90 3.00 0.60 0.80 0.95 3.10 0 -|Pousser la bille verte
+o d_b4 0.00 4.30 0.60 0.05 0.95 3.30 0 -|Pousser la bille noire
+o d_ardoise -2.73 3.60 0.95 -3.20 0.98 3.60 0 -|Lire l'ardoise
+o d_tuy_lu 2.53 4.80 0.70 3.10 1.25 4.80 0 -|Regarder le tuyau
+c -1.80 5.28 -1.80 5.85 3.14 -|Se cacher derrière le rideau
+o d_cous 1.93 1.50 0.95 2.80 0.75 1.50 0 -|Soulever le coussin
+d bil0 -0.75 0.00 2.85 0.000 !bl0
+d bil1 -0.40 0.00 2.65 0.000 !bl1
+d bil2 0.45 0.00 2.70 0.000 !bl2
+d bil3 0.80 0.00 3.10 0.000 !bl3
+d bil4 0.05 0.00 3.30 0.000 !bl4
+[d_arg]
+n L'argenterie
+b -2.75 0.00 2.75 5.50 2.80 0 s_tic
+x -2.99 2.71 -1.96 4.09 0.6
+x 1.96 2.51 2.99 4.29 1.5
+x 0.61 -0.24 2.39 0.86 2.2
+p s -1.60 0.00 0.000 -1.60 1.40 d_cou:arg - - -|Ressortir
+h 0.30 2.08 0.14 .5 255 190 96 70
+h -2.00 2.08 5.36 .5 255 190 96 70
+p g 1.70 5.50 3.142 1.70 4.10 d_k1:arg - chat d_ventf|La bouche d'air
+o d_coffre -1.78 3.40 0.95 -2.48 0.45 3.40 0 -|Ouvrir le coffre
+o d_vitr 1.78 3.40 0.95 2.48 1.10 3.40 0 -|Regarder l'argenterie
+c 1.50 1.04 1.50 0.31 0.00 -|Se cacher dans l'armoire
+o d_tuy_cl -2.03 1.60 0.70 -2.60 1.25 1.60 0 -|Regarder le tuyau
+[d_k1]
+n Un conduit étroit
+b -0.75 0.00 0.75 7.00 1.20 1 s_vent
+p arg 0.00 0.00 0.000 0.00 1.00 d_arg:g - - -|L'argenterie
+p pho 0.00 7.00 3.142 0.00 6.00 d_pho:g - - -|Continuer dans le conduit
+[d_pho]
+n La salle d'écoute
+b -2.75 0.00 2.75 5.50 2.80 0 s_boite
+x -0.64 2.16 0.64 3.24 1.4
+x 2.06 1.41 2.99 3.39 2.0
+x -2.99 2.41 -1.61 4.79 1.0
+p g 1.60 5.50 3.142 1.60 4.10 d_k1:pho - chat n_trop|La bouche d'air
+p cou 0.00 0.00 0.000 0.00 1.40 d_cou:pho - pho_ouv d_barre|La porte du couloir
+h -2.61 2.08 1.40 .5 255 190 96 70
+h 2.61 2.08 4.40 .5 255 190 96 70
+o d_phono 0.00 2.00 0.95 0.00 1.05 2.70 0 -|Toucher le phonographe
+o d_roul 1.88 2.40 0.95 2.52 1.20 2.40 0 -|Lire les étiquettes des rouleaux
+[d_hot]
+n Le salon des hôtes
+b -3.50 0.00 3.50 6.50 2.80 0 s_tic
+x -3.04 2.31 -1.66 3.69 1.0
+x -1.89 4.76 -0.51 6.14 1.0
+x 0.51 4.76 1.89 6.14 1.0
+x 1.66 2.31 3.04 3.69 1.0
+x -0.59 1.96 0.59 3.04 1.3
+x 2.91 0.71 3.74 2.69 1.8
+x -3.74 4.36 -2.96 6.04 0.8
+p s -2.20 0.00 0.000 -2.20 1.40 d_cou:hot - - -|Ressortir
+h -3.36 2.08 1.60 .5 255 190 96 70
+h 3.36 2.08 5.20 .5 255 190 96 70
+h 0.00 2.10 3.20 .9 255 200 120 70
+o d_faut -0.10 4.35 0.95 0.00 0.70 5.40 0 -|Regarder les fauteuils
+o d_livre 0.00 1.55 0.95 0.00 1.10 2.50 0 -|Ouvrir le livre d'or
+c 2.73 1.70 3.33 1.70 -1.57 -|Se cacher derrière le paravent
+o d_vase -2.78 5.20 0.95 -3.35 0.60 5.20 0 -|Regarder le vase
+[d_tel]
+n Le standard
+b -2.75 0.00 2.75 5.00 2.80 0 s_murmure
+x -1.14 4.46 1.14 5.24 2.0
+x 1.89 1.71 2.99 3.49 2.2
+x -2.99 1.21 -1.71 3.39 0.8
+p s -1.60 0.00 0.000 -1.60 1.40 d_cou:tel - - -|Ressortir
+h 0.60 2.08 0.14 .5 255 190 96 70
+h -2.61 2.08 3.60 .5 255 190 96 70
+o d_stand 0.00 4.00 0.95 0.00 1.10 4.85 0 -|Regarder le standard
+c 1.71 2.60 2.44 2.60 -1.57 -|Se cacher dans l'armoire
+o d_reg -1.53 2.30 0.95 -2.35 0.60 2.30 0 -|Lire le registre des appels
+[d_esc]
+n Le palier
+b -3.00 0.00 3.00 7.00 3.40 0 s_souffle
+x -3.24 3.81 -2.44 4.99 2.3
+p s 0.00 0.00 0.000 0.00 1.40 d_cou:esc - - -|Le couloir muré
+h -2.86 2.08 1.20 .5 255 190 96 70
+h 2.86 2.08 1.20 .5 255 190 96 70

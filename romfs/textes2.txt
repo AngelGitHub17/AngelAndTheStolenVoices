@@ -1416,6 +1416,14 @@ st_vu3|La clé montrait le fond du jardin.
 tick_a|Ticket de vestiaire : 3 _ 7.
 tick_b|Le bout qui manque : 1.
 ordre4|Leviers : 1 cliquetis d'abord, 4 à la fin.
+plan3|Vannes : l'opposé de haut, droite, droite.
+ard_vu|Billes : rouge d'abord, noire à la fin.
+ard_vu|La jaune suit la bleue. Verte jamais après rouge.
+sig_vu|Fauteuils : Rose, Chat, Main, Lune.
+tu_oe|Tuyau de l'orangerie : un œil.
+tu_ro|Tuyau du fumoir : une rose.
+tu_lu|Tuyau du billard : une lune.
+tu_cl|Tuyau de l'argenterie : une clé.
 [poches]
 petite,!cad_a|Niko : une clé minuscule
 i_cintre|Niko : un cintre
@@ -1432,6 +1440,10 @@ i_bal_o|Angel : un balancier d'horloge
 i_robi|Blue : une clé de robinet, « jardin »
 i_cuil|Niko : une cuillère tordue
 i_roue|Niko : une roue dentée
+i_arg|Une clé en argent
+i_cor|Un cornet de laiton
+i_fil|Trois fiches de laiton
+i_rou|Un rouleau, avec ta voix
 [b_cloison]
 @|si !rode3
 *|Du plâtre, du papier peint. Elle est là comme si elle y avait toujours été.
@@ -2440,7 +2452,7 @@ Blue|(tout bas) Elle a répondu. On a dit un mot, et elle a répondu.
 Niko|(tout bas) Quel mot ?
 @|cam blue
 ~|1.2
-Blue|(tout bas) Son nom.
+Blue|(tout bas) Je ne sais pas. On en a dit plusieurs.
 @|vue -1.4 1.9 0.9 1.0 1.15 7
 ~|1.4
 @|son souffle
@@ -2453,9 +2465,13 @@ Blue|(tout bas) Son nom.
 ~|1.1
 @|eclair
 ~|1.0
+@|cam niko
+Niko|Ce mur-là, derrière toi. Il n'y avait pas de porte, tout à l'heure.
+@|cam blue
+Blue|Cours.
 @|noir 1
 @|son coupure
-~|2
+~|1.2
 [pris_b]
 @|cam blue
 @|si pris_b
@@ -2530,6 +2546,22 @@ Blue|La clé des portraits est dans un coffret, avec le linge. À la buanderie.
 @|sinon
 @|cam niko
 @|fsi
+@|si van_ok
+Niko|Le conduit du fond est vide. Mouillé, mais vide. En chat.
+@|stop
+@|fsi
+@|si ent_n_cel
+@|si plan3
+Niko|Chaque vanne à l'opposé du plan : rouge en bas, bleue et jaune à gauche.
+@|sinon
+Niko|Le conduit du fond est plein d'eau. Il y a trois vannes, et un plan sur le mur d'en face.
+@|fsi
+@|stop
+@|fsi
+@|si lab_vu
+Niko|Trois passages. Deux voix répètent. La vraie, c'est celle qui dit du neuf.
+@|stop
+@|fsi
 @|si mach_ok
 Niko|La plaque est tombée. Le bout du grand conduit. En chat, et vite.
 @|stop
@@ -2580,6 +2612,10 @@ coff_vu|Ouvre le coffret : 3 chiffres.
 b_pf|Trouve le coffret, à la buanderie.
 -|Va au bout du couloir.
 [buts_n]
+van_ok|En chat (X), le conduit du fond.
+ent_n_cel,eau_vu|Règle les trois vannes.
+ent_n_cel|Trouve un autre conduit, au fond.
+lab_vu|Suis la voix qui dit du neuf.
 mach_ok|En chat (X), au bout du conduit.
 roue_ok|Écoute, puis tire les 4 leviers.
 i_roue|Pose la roue à la machinerie.
@@ -2590,3 +2626,1041 @@ ent_n_co1,!ve_vu|Passe la grille, à droite.
 c3_chat|En chat (X), entre dans le conduit.
 i_cuil|Dévisse la bouche d'air.
 -|Trouve comment sortir.
+[n_e1g]
+@|son voix
+Voix de Blue|Je me suis assis dans une fougère. Elle est trempée.
+*|Le chat tend une oreille. Puis l'autre.
+[n_e1a]
+@|son voix
+Voix de Blue|Je suis là ! Tu es où ?
+*|Le chat tend une oreille. Puis l'autre.
+[n_e1d]
+@|son voix
+Voix de Blue|Tout le temps. Tu t'y feras.
+*|Le chat tend une oreille. Puis l'autre.
+[ent_n_l1]
+*|Le conduit s'ouvre sur un carrefour. Trois passages, et trois fois la voix de Blue.
+~|.8
+*|Il ne peut pas être à trois endroits. Deux de ces voix ont déjà servi.
+@|marque lab_vu
+[n_e2g]
+@|son voix
+Voix de Blue|C'est bon signe.
+*|Le chat tend une oreille. Puis l'autre.
+[n_e2a]
+@|son voix
+Voix de Blue|Il y a trois grenouilles dans ce jardin. L'une d'elles me juge.
+*|Le chat tend une oreille. Puis l'autre.
+[n_e2d]
+@|son voix
+Voix de Blue|Ça cache des lits.
+*|Le chat tend une oreille. Puis l'autre.
+[n_e3g]
+@|son voix
+Voix de Blue|On ne va pas se perdre. C'est un couloir.
+*|Le chat tend une oreille. Puis l'autre.
+[n_e3a]
+@|son voix
+Voix de Blue|Quel genre de seau ?
+*|Le chat tend une oreille. Puis l'autre.
+[n_e3d]
+@|son voix
+Voix de Blue|Quand on sort, c'est moi qui fais le café. Le tien est affreux.
+*|Le chat tend une oreille. Puis l'autre.
+[lab_faux]
+*|Le chat avance d'une patte dans le noir.
+@|son voix
+Voix de Blue|Tu t'y feras. Tu t'y feras. Tu t'y feras.
+@|peur niko 3
+*|Quelque chose de froid remplit tout le passage. Le chat repart en courant, sans regarder où.
+@|retour n_l1:re
+[n_van0]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si van_ok
+*|La vanne rouge ne tourne plus. L'eau est partie.
+@|stop
+@|fsi
+@|cycle va0 4
+@|son monte
+@|si va0_0
+*|Vanne rouge : la flèche est en haut.
+@|fsi
+@|si va0_1
+*|Vanne rouge : la flèche est à droite.
+@|fsi
+@|si va0_2
+*|Vanne rouge : la flèche est en bas.
+@|fsi
+@|si va0_3
+*|Vanne rouge : la flèche est à gauche.
+@|fsi
+@|saute n_van_fin
+[n_van1]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si van_ok
+*|La vanne bleue ne tourne plus. L'eau est partie.
+@|stop
+@|fsi
+@|cycle va1 4
+@|son monte
+@|si va1_0
+*|Vanne bleue : la flèche est en haut.
+@|fsi
+@|si va1_1
+*|Vanne bleue : la flèche est à droite.
+@|fsi
+@|si va1_2
+*|Vanne bleue : la flèche est en bas.
+@|fsi
+@|si va1_3
+*|Vanne bleue : la flèche est à gauche.
+@|fsi
+@|saute n_van_fin
+[n_van2]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si van_ok
+*|La vanne jaune ne tourne plus. L'eau est partie.
+@|stop
+@|fsi
+@|cycle va2 4
+@|son monte
+@|si va2_0
+*|Vanne jaune : la flèche est en haut.
+@|fsi
+@|si va2_1
+*|Vanne jaune : la flèche est à droite.
+@|fsi
+@|si va2_2
+*|Vanne jaune : la flèche est en bas.
+@|fsi
+@|si va2_3
+*|Vanne jaune : la flèche est à gauche.
+@|fsi
+@|saute n_van_fin
+[n_van_fin]
+@|si va0_2,va1_3,va2_3
+~|.5
+@|son eau
+*|Un grand gargouillis passe sous le sol. Le conduit du fond se vide d'un coup.
+@|marque van_ok
+Niko|Voilà. Personne n'aura besoin de nager. Surtout pas moi.
+~|1
+@|son pas
+@|peur niko 4
+Niko|… J'ai dit un mot de trop ?
+@|vient 10
+@|fsi
+[ent_n_cel]
+@|marque va0_0
+@|marque va1_1
+@|marque va2_1
+*|Un cellier, sous le jardin. Des pots, des bulbes, trois grosses vannes contre le mur.
+[n_eauf]
+@|si !van_ok
+*|Le conduit est plein d'eau noire, à ras bord. C'est l'eau de la fontaine.
+@|si chat
+*|Le chat regarde l'eau. L'eau regarde le chat. Non.
+@|sinon
+Niko|Je sais nager. Le chat aussi, sûrement. Il ne me l'a jamais pardonné.
+@|fsi
+@|marque eau_vu
+@|stop
+@|fsi
+Niko|Trop étroit. Pour moi comme ça. (X)
+[n_plan]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Un plan des tuyaux. « Fontaine pleine : rouge en haut, bleue à droite, jaune à droite. »
+*|« Pour tout vider : chacune à l'opposé. »
+Niko|À l'opposé. Donc pas en haut, pas à droite, pas à droite.
+@|marque plan3
+@|son crayon
+[n_bulb]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si pa_s
+*|Des bulbes, rangés par couleur. Aucun n'a jamais été planté.
+@|sinon
+*|Entre deux bocaux de bulbes, un petit papier : « je n'ai pas connu pire ».
+Niko|C'est moi. Tout à l'heure. J'étais tout seul dans la pièce.
+@|marque pa_s
+@|son crayon
+@|fsi
+[ent_n_co4]
+*|Le conduit est encore mouillé. Le chat marche en levant très haut chaque patte.
+[n_fente2]
+*|Le jardin d'hiver. Blue est assis au bord du bassin. Il attend. Il fredonne tout bas.
+@|son comptine
+~|2
+*|Derrière la verrière, dehors, sous la pluie, quelqu'un est debout et l'écoute.
+@|peur niko 3
+~|1.2
+*|Le chat ne lève plus les pattes. Il court.
+[d_jarf]
+*|La porte du jardin s'est refermée toute seule. De l'autre côté, on entend respirer.
+Niko|On n'y retourne pas. C'est décidé. C'est même la meilleure décision de la soirée.
+[d_serf]
+@|si cha_vu
+*|Une porte au loquet, fermée de l'autre côté. En bas, une petite trappe.
+Niko|Une chatière. J'ai compris. Je n'ai rien dit, mais j'ai compris. (X)
+@|marque cha_dit
+@|stop
+@|fsi
+*|La porte est fermée au loquet, de l'autre côté. Pas de serrure. Rien à crocheter.
+Niko|Une porte sans serrure. Je me sens personnellement visé.
+Blue|La caisse, là, cache quelque chose en bas.
+[d_caisse]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|son chaise
+*|À deux, ils poussent la caisse. Derrière, au ras du sol, il y a une petite trappe.
+@|marque cha_vu
+Blue|Une chatière.
+Niko|Vous avez eu un chat ?
+Blue|Jamais. Papa disait qu'il n'y avait pas la place.
+@|cam niko
+Niko|Il y a au moins quarante chambres.
+[d_chat]
+@|si !chat
+Niko|À quatre pattes, oui. Mais pas avec ces quatre-là. (X)
+@|stop
+@|fsi
+*|Le chat pousse la trappe du front. Elle est exactement à sa taille.
+~|.8
+@|son accroche
+*|De l'autre côté, un petit bond. Le loquet se lève.
+@|son ouvre
+@|marque ser_ouv
+Blue|Merci.
+*|Le chat revient, l'air de n'avoir rien fait.
+[d_tuy_oe]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Un tuyau de cuivre sort du mur, avec un petit pavillon. Un signe est gravé : un œil.
+@|marque tu_oe
+@|si !tu_dit
+Niko|On parle dedans ?
+Blue|On parlait dedans. Pour appeler d'une pièce à l'autre.
+@|marque tu_dit
+@|fsi
+[d_osier]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si avant
+*|Avant, il y avait un plaid et un livre ouvert. Un seul fauteuil, un seul livre.
+Blue|Papa lisait ici. Bien avant moi.
+@|stop
+@|fsi
+@|si pa_t
+*|Un fauteuil d'osier, creusé par quelqu'un qui restait longtemps.
+@|sinon
+*|Coincé dans l'osier, un papier : « c'est un couloir ».
+Blue|Encore moi. Je ne savais pas que je parlais autant.
+Niko|Tu dis onze mots par jour. Elle les a tous gardés.
+@|marque pa_t
+@|son crayon
+@|fsi
+[ent_d_ser]
+@|la niko -0.4 2.6
+@|la blue 0.5 2.4
+@|regarde niko blue
+@|regarde blue niko
+@|vue 1.9 1.6 5.2 -0.1 1.2 2.2
+~|1.4
+@|son claque
+*|Ils ont couru sans choisir. La porte claque derrière eux.
+@|cam niko
+Niko|Ne me lâche plus. Je le dis calmement. Ne me lâche plus jamais.
+@|cam blue
+Blue|Je ne t'ai pas lâché. C'est le mur.
+@|cam niko
+Niko|Alors tiens-moi mieux que le mur.
+~|1
+@|vue 1.9 1.6 5.2 -0.1 1.2 2.2
+*|Blue lui prend la main. La sienne tremble aussi. Il ne le dit pas.
+~|.8
+@|cam blue
+Blue|Cette aile n'était pas là. Tu as ouvert tout ça avec quatre leviers ?
+@|cam niko
+Niko|Dans l'ordre, s'il te plaît. C'était la partie difficile.
+*|(X : choisir un pouvoir. Niko devient un chat, Blue voit la pièce comme avant.)
+[ent_d_cou]
+@|la niko 0.62 2.3
+@|la blue -0.62 2.2
+@|creux 0 13.2 0
+@|vue 0 1.7 0.8 0 1.35 13
+~|1.8
+*|Un long couloir. Des housses sur les lampes. Au bout, la porte du palier.
+~|.8
+*|Et devant la porte, quelqu'un, le nez contre le bois. Qui attend qu'on lui ouvre.
+@|peur niko 4
+@|cam niko
+Niko|(tout bas) Elle est de dos. Dis-moi qu'elle est de dos.
+@|cam blue
+Blue|(tout bas) Elle n'a pas de dos. Mais elle n'écoute pas par ici.
+~|.8
+Blue|(tout bas) Pas de course. Pas de bruit. On ne s'approche pas.
+@|cam niko
+Niko|(tout bas) Et on fait comment, pour passer ?
+@|cam blue
+Blue|(tout bas) On trouve quelque chose qui l'intéresse plus que cette porte.
+@|marque guette
+[d_argf]
+@|si i_arg
+@|son cles
+*|La clé du fumoir tourne deux fois. À l'intérieur, tout brille.
+@|efface i_arg
+@|marque arg_ouv
+@|stop
+@|fsi
+*|Une porte grise, et une serrure en argent. Elle est fermée.
+Niko|(tout bas) Je pourrais. Mais elle grince, celle-là. Je le vois à sa tête.
+Blue|(tout bas) Il y a forcément une clé. Papa range les clés en hauteur.
+@|marque arg_vu
+[d_phof]
+*|La porte est barrée de l'intérieur. Derrière, un petit craquement régulier.
+Niko|(tout bas) Un disque. Ou un rouleau. Quelque chose qui tourne pour rien.
+@|marque pho_vu
+[d_escf]
+@|si leurre
+*|La serrure du palier. Quatre goupilles, et toute la maison qui écoute.
+Niko|(tout bas) Pas de pression. Surtout, pas de pression.
+@|crochete d_esc_ok
+@|stop
+@|fsi
+*|Elle est juste là.
+[d_esc_ok]
+@|son ouvre
+@|marque esc_ouv
+Niko|(tout bas) Ouverte. On y va. On y va, on y va, on y va.
+[d_fau]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si fum_fau
+*|La trace du fauteuil est restée dans le tapis.
+@|stop
+@|fsi
+@|si !cle_haut
+*|Un gros fauteuil de cuir. Il sent le tabac froid, dans une maison où personne ne fume.
+@|stop
+@|fsi
+@|son chaise
+*|Blue pousse, Niko tire. Puis ils échangent. Le fauteuil arrive contre la bibliothèque.
+@|marque fum_fau
+Niko|Pour toi, ce n'est pas assez haut. Pour quelqu'un qui saute, si. (X)
+[d_haut]
+@|si i_arg
+*|Il n'y a plus que de la poussière, et quatre petites traces rondes.
+@|stop
+@|fsi
+@|si arg_ouv
+*|Il n'y a plus que de la poussière, et quatre petites traces rondes.
+@|stop
+@|fsi
+@|si !fum_fau
+*|Tout en haut de la bibliothèque, quelque chose brille. Une clé, posée à plat.
+@|si chat
+*|Le chat mesure le saut. Il fait semblant d'avoir changé d'avis.
+@|sinon
+Blue|C'est là que papa rangeait ce qu'on ne devait pas toucher.
+Niko|Il faudrait une marche. Quelque chose de lourd, qui ne grince pas.
+@|fsi
+@|marque cle_haut
+@|stop
+@|fsi
+@|si !chat
+Blue|Je suis grand. Pas à ce point.
+Niko|Donne-moi une seconde. Et ne dis pas « minou ». (X)
+@|stop
+@|fsi
+@|son bois
+*|Fauteuil, dossier, étagère, sommet. Le chat s'assoit à côté de la clé et la regarde.
+~|1.2
+*|Puis, d'une patte, très lentement, il la pousse dans le vide.
+@|son cles
+Blue|Tu aurais pu la descendre.
+*|Le chat aurait pu.
+@|marque i_arg
+[d_tuy_ro]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Un tuyau de cuivre sort du mur, avec un petit pavillon. Un signe est gravé : une rose.
+@|marque tu_ro
+@|si !tu_dit
+Niko|On parle dedans ?
+Blue|On parlait dedans. Pour appeler d'une pièce à l'autre.
+@|marque tu_dit
+@|fsi
+[d_chem]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si avant
+*|Avant, le feu était allumé. Deux verres étaient posés devant. Un plein, un vide.
+Blue|Il servait deux verres. Il n'en buvait qu'un.
+@|stop
+@|fsi
+@|si pa_u
+*|Des cendres froides. Quelqu'un y a tracé un petit rond, du bout du doigt.
+@|sinon
+*|Dans les cendres, un papier à peine roussi : « ne cours pas ».
+Niko|C'est moi qui te l'ai dit. À travers la cloison.
+Blue|J'ai couru quand même.
+@|marque pa_u
+@|son crayon
+@|fsi
+[d_b0]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si bil_ok
+*|Le tapis est vide. La partie est finie.
+@|stop
+@|fsi
+@|si bl0
+*|La bille rouge est déjà tombée.
+@|stop
+@|fsi
+@|son verre
+*|La bille rouge roule jusqu'au trou, sans un bruit de trop.
+@|marque bl0
+@|suite bil 1 12345 d_bil_ok d_bil_ko
+[d_b1]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si bil_ok
+*|Le tapis est vide. La partie est finie.
+@|stop
+@|fsi
+@|si bl1
+*|La bille bleue est déjà tombée.
+@|stop
+@|fsi
+@|son verre
+*|La bille bleue roule jusqu'au trou, sans un bruit de trop.
+@|marque bl1
+@|suite bil 2 12345 d_bil_ok d_bil_ko
+[d_b2]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si bil_ok
+*|Le tapis est vide. La partie est finie.
+@|stop
+@|fsi
+@|si bl2
+*|La bille jaune est déjà tombée.
+@|stop
+@|fsi
+@|son verre
+*|La bille jaune roule jusqu'au trou, sans un bruit de trop.
+@|marque bl2
+@|suite bil 3 12345 d_bil_ok d_bil_ko
+[d_b3]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si bil_ok
+*|Le tapis est vide. La partie est finie.
+@|stop
+@|fsi
+@|si bl3
+*|La bille verte est déjà tombée.
+@|stop
+@|fsi
+@|son verre
+*|La bille verte roule jusqu'au trou, sans un bruit de trop.
+@|marque bl3
+@|suite bil 4 12345 d_bil_ok d_bil_ko
+[d_b4]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si bil_ok
+*|Le tapis est vide. La partie est finie.
+@|stop
+@|fsi
+@|si bl4
+*|La bille noire est déjà tombée.
+@|stop
+@|fsi
+@|son verre
+*|La bille noire roule jusqu'au trou, sans un bruit de trop.
+@|marque bl4
+@|suite bil 5 12345 d_bil_ok d_bil_ko
+[d_bil_ko]
+~|.4
+@|son bois
+*|Un déclic sous la table. Toutes les billes remontent, l'une après l'autre.
+@|efface bl0
+@|efface bl1
+@|efface bl2
+@|efface bl3
+@|efface bl4
+@|si !bil_aid
+Niko|Il y a un ordre. Et la table triche.
+Blue|Il devait être écrit quelque part. Sur l'ardoise, peut-être. Avant.
+@|marque bil_aid
+@|fsi
+[d_bil_ok]
+~|.5
+@|son ouvre
+*|Un tiroir s'ouvre sous le tapis. Dedans, un gros cornet de laiton, comme un pavillon.
+Niko|Ça va au bout d'un tuyau. J'en ai vu dans les vieux hôtels.
+Blue|Pour appeler d'une chambre à l'autre.
+@|marque bil_ok
+@|marque i_cor
+@|son cles
+~|.8
+@|son pas
+@|peur niko 4
+Niko|(tout bas) Et là, c'est elle qu'on appelle.
+@|vient 10
+[d_ardoise]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si avant
+*|Avant, l'ardoise portait une règle, de la main d'Angel :
+*|« La rouge ouvre la partie. La noire la ferme. »
+*|« La jaune tombe juste après la bleue. La verte ne suit jamais la rouge. »
+Blue|Il jouait tout seul. Il lui fallait bien des règles.
+@|marque ard_vu
+@|son crayon
+@|stop
+@|fsi
+*|Une ardoise, effacée à la manche. On devine encore quatre phrases.
+@|si !ard_vu
+Blue|Avant, on pouvait la lire. (X)
+@|fsi
+[d_tuy_lu]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Un tuyau de cuivre sort du mur, avec un petit pavillon. Un signe est gravé : une lune.
+@|marque tu_lu
+@|si !tu_dit
+Niko|On parle dedans ?
+Blue|On parlait dedans. Pour appeler d'une pièce à l'autre.
+@|marque tu_dit
+@|fsi
+[d_cous]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si pa_v
+*|Un bout de craie bleue. Il a servi.
+@|sinon
+*|Sous le coussin, un papier : « d'accord, c'est toi ».
+Niko|Ça, je l'ai dit au vrai. Derrière la cloison.
+Blue|Elle écoutait aussi.
+@|marque pa_v
+@|son crayon
+@|fsi
+[d_ventf]
+Niko|Une bouche d'air. Je commence à les reconnaître au bruit. (X)
+[d_coffre]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si coff4
+*|Le coffre est vide. Il est presque joli, ouvert.
+@|stop
+@|fsi
+*|Un petit coffre gris, trois cadrans. Pas d'indice, pas de mot, rien.
+@|cam niko
+Niko|Chut. Lui, il parle. Il faut juste compter.
+~|.6
+*|Niko colle l'oreille au métal. Compte bien.
+~|.9
+@|son tic
+~|.42
+@|son tic
+~|.42
+@|son tic
+~|.42
+~|1.1
+@|son tic
+~|.42
+@|son tic
+~|.42
+@|son tic
+~|.42
+@|son tic
+~|.42
+@|son tic
+~|.42
+~|1.1
+@|son tic
+~|.42
+@|son tic
+~|.42
+~|.9
+@|cam niko
+Niko|Trois paquets. J'ai compté. Toi aussi ?
+@|code 3 352 d_cof_ok d_cof_ko
+[d_cof_ko]
+@|son accroche
+Niko|Non. Il a fait un petit bruit déçu. On réécoute.
+@|marque cof_aid
+[d_cof_ok]
+@|son ouvre
+*|Dans le coffre, trois fiches de laiton, enroulées dans du velours.
+Blue|Ça se branche. Au standard, il y a un tableau.
+@|marque coff4
+@|marque i_fil
+@|son cles
+[d_vitr]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si avant
+*|Avant, il ne manquait rien. Vingt-quatre couverts. Un seul jeu était usé.
+Blue|Vingt-quatre, pour lui tout seul.
+@|stop
+@|fsi
+*|Des couverts pour vingt-quatre personnes. Deux fourchettes sont plus usées que les autres.
+Niko|Deux ?
+Blue|Une pour lui.
+~|1
+Niko|Et l'autre ?
+[d_tuy_cl]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Un tuyau de cuivre sort du mur, avec un petit pavillon. Un signe est gravé : une clé.
+@|marque tu_cl
+@|si !tu_dit
+Niko|On parle dedans ?
+Blue|On parlait dedans. Pour appeler d'une pièce à l'autre.
+@|marque tu_dit
+@|fsi
+[ent_d_k1]
+*|Blue est resté derrière. Le chat s'arrête, se retourne, repart quand même.
+[ent_d_pho]
+*|Une pièce tapissée de tissu. Les murs avalent le bruit des pas.
+[d_barre]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Une barre de bois en travers de la porte. Niko la soulève comme si elle dormait.
+@|son bois
+@|marque pho_ouv
+Niko|Voilà. Blue ! Je veux dire : (tout bas) Blue.
+[d_phono]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si i_rou
+*|Le phonographe tourne à vide. Il attend quelqu'un d'autre.
+@|stop
+@|fsi
+@|si leur_1
+*|Le phonographe tourne à vide. Il attend quelqu'un d'autre.
+@|stop
+@|fsi
+@|si !pho_ouv
+*|Un phonographe à rouleaux. Il tourne tout seul, sur un rouleau vierge.
+Niko|(tout bas) Il enregistre. Il enregistre le silence depuis combien de temps ?
+Niko|(tout bas) Je préférerais que Blue soit là pour la suite. La porte est barrée.
+@|marque pho_t
+@|stop
+@|fsi
+@|si !sait_nom
+*|Un phonographe à rouleaux. Il peut enregistrer une voix, et la répéter longtemps.
+Blue|Si on parle dedans, ça parlera à notre place. Loin de nous.
+Niko|D'accord. Et on lui dit quoi, pour qu'elle vienne ?
+Blue|Je ne sais pas encore. Quelque chose à quoi elle répond.
+@|marque pho_t
+@|stop
+@|fsi
+*|Le rouleau est vierge. Le pavillon est tourné vers toi.
+Blue|(tout bas) Un mot. Son mot.
+Niko|(tout bas) Pas avec ma voix. Elle l'a déjà, ma voix.
+Blue|(tout bas) Ni avec la mienne.
+~|1
+*|Ils se tournent tous les deux vers toi.
+~|1.2
+@|enregistre d_rec_ok
+[d_rec_ok]
+~|.6
+*|L'aiguille se lève. Le rouleau revient au début, tout seul.
+~|.8
+@|rejoue
+~|2.4
+@|peur niko 3
+Niko|(tout bas) Ce n'est pas exactement ta voix. Elle est un peu plus basse.
+Blue|(tout bas) Elle l'écoute déjà.
+@|marque i_rou
+@|son cles
+[d_roul]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+*|Des rouleaux, étiquetés par Angel. « Bonsoir, 1 ». « Bonsoir, 2 ». « Bonsoir, 3 ».
+*|Le dernier porte le numéro 214.
+@|si !pho_ouv
+Niko|(tout bas) Deux cent quatorze fois bonsoir. À qui ?
+@|sinon
+Blue|Je ne savais pas qu'il enregistrait.
+~|.8
+Niko|Deux cent quatorze fois bonsoir. À qui ?
+@|fsi
+@|marque roul_vu
+[d_faut]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si avant
+*|Avant, chaque dossier portait un signe brodé. De gauche à droite, en regardant le mur :
+*|Rose, Chat, Main, Lune.
+Blue|Ils n'ont jamais servi. Le tissu était encore neuf.
+@|marque sig_vu
+@|son crayon
+@|stop
+@|fsi
+*|Quatre fauteuils pour quatre invités. Les broderies ont été décousues, une par une.
+@|si !sig_vu
+Blue|Avant, il y avait quelque chose, là. (X)
+@|fsi
+[d_livre]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si sait_nom
+*|« J'ai dîné avec Personne. » La majuscule est toujours là.
+@|stop
+@|fsi
+*|Le livre d'or de la maison. Un fermoir le tient, à quatre petits signes.
+@|si !sig_vu
+Niko|Quatre signes. Il y a quatre fauteuils.
+@|fsi
+@|marque liv_vu
+@|code 4 symb 6321 d_liv_ok d_liv_ko
+[d_liv_ko]
+@|son accroche
+Niko|Non. Il s'est refermé un peu plus fort, même.
+[d_liv_ok]
+@|son ouvre
+*|Le livre s'ouvre. C'est l'écriture d'Angel, plus jeune, plus appliquée.
+*|« Qui est venu ce soir ? Personne. » « Qui est venu ce soir ? Personne. »
+~|.8
+Blue|Il notait que personne ne venait. Tous les soirs.
+@|cam niko
+Niko|Continue.
+*|« J'ai dîné avec Personne. Nous avons parlé tard. »
+~|1.4
+@|cam niko
+Niko|Blue. Il a mis une majuscule.
+@|cam blue
+~|1.6
+*|Les pages se suivent, des centaines. Puis, un soir, une seule ligne :
+*|« Qui est venu ce soir ? Elior. »
+~|1
+*|Après, le livre est vide.
+@|cam blue
+Blue|(tout bas) Ce n'est pas un mot. C'est un nom.
+Blue|(tout bas) Personne.
+~|1.4
+@|son voix
+Une voix|Personne ?
+@|peur niko 4
+@|peur blue 2
+@|marque sait_nom
+@|note 29
+Niko|(tout bas) Elle a répondu. Elle arrive. Elle est très contente et elle arrive.
+@|vient 11
+[d_vase]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si pa_w
+*|Des fleurs séchées. Elles étaient déjà coupées quand on les a posées.
+@|sinon
+*|Dans le vase, un papier roulé : « tiens-moi mieux ».
+@|cam niko
+Niko|J'ai dit ça tout à l'heure. Tout à l'heure, Blue. On était seuls.
+@|cam blue
+Blue|On n'est jamais seuls, ici.
+@|marque pa_w
+@|son crayon
+@|fsi
+[d_stand]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si leur_1
+*|Le rouleau est encore en place. Il suffit de remonter la manivelle.
+>d_choix|Remonter la manivelle
+>-|Attendre
+@|fsi
+*|Un tableau de bois, quatre tuyaux, quatre signes : une clé, une rose, un œil, une lune.
+@|marque std_vu
+@|si !i_cor
+Niko|Il manque le cornet. On ne peut pas parler dans un trou. Enfin, si. Mais ça ne va pas loin.
+@|fsi
+@|si !i_fil
+Blue|Il manque aussi les fiches, pour choisir la pièce.
+@|fsi
+@|si !i_rou
+Blue|Et il faut quelque chose qui parle longtemps, loin de nous. Pendant qu'on ouvre la porte.
+@|stop
+@|fsi
+@|si !i_cor
+@|stop
+@|fsi
+@|si !i_fil
+@|stop
+@|fsi
+*|Le cornet se visse. Les fiches s'enfoncent. Le rouleau se met à tourner.
+Blue|(tout bas) Chaque tuyau va dans une pièce. Il faut la plus loin du palier.
+>d_choix|Choisir un tuyau
+>-|Attendre
+[d_choix]
+Blue|(tout bas) Lequel ?
+>d_tu_non|Le tuyau à la clé
+>d_tu_non|Le tuyau à la rose
+>d_tu_oui|Le tuyau à l'œil
+>d_tu_non|Le tuyau à la lune
+[d_tu_non]
+@|marque leur_1
+@|son accroche
+~|.6
+@|rejoue
+~|2.2
+*|Des pas passent devant la porte. Ils s'arrêtent. Ils reviennent déjà.
+Blue|(tout bas) Trop près. Il faut la pièce la plus éloignée du palier.
+@|marque tu_aid
+@|vient 8
+[d_tu_oui]
+@|marque leur_1
+@|son accroche
+~|.6
+@|rejoue
+~|2.4
+*|Très loin, dans l'orangerie, une voix appelle. Presque la tienne.
+~|.8
+@|son pas
+~|.9
+@|son pas
+~|.9
+@|son pas
+*|Des pas traversent le couloir, de plus en plus vite. Comme quelqu'un qu'on attend.
+@|cam niko
+Niko|(tout bas) Elle court. Elle est heureuse. C'est affreux.
+@|cam blue
+Blue|(tout bas) Le rouleau dure une minute. La porte du palier. Maintenant.
+@|leurre
+[d_reg]
+@|si chat
+*|Des pattes. Pas de pouces. Il faut redevenir Niko. (X)
+@|stop
+@|fsi
+@|si pa_x
+*|« Appels reçus ce mois-ci : 0. » Tous les mois.
+@|sinon
+*|« Appels passés ce mois-ci : 31. Appels reçus : 0. » Un papier marque la page.
+*|« je suis là ».
+Blue|Je l'ai dit combien de fois, ce soir ?
+Niko|Pas assez. Continue.
+@|marque pa_x
+@|son crayon
+@|fsi
+[fin3]
+@|la niko -0.4 2.2
+@|la blue 0.5 2.4
+@|regarde niko blue
+@|regarde blue niko
+@|vue -2.0 1.6 4.6 0 1.2 2.0
+@|son claque
+~|1.4
+*|Le palier. L'escalier est revenu à sa place, comme s'il n'avait jamais bougé.
+@|cam niko
+Niko|On est passés. On est passés ! J'ai crocheté en courant. Tu as vu ? En courant !
+@|cam blue
+Blue|J'ai vu.
+@|vue -2.0 1.6 4.6 0 1.2 2.0
+~|.8
+*|Loin derrière la porte, le rouleau tourne encore.
+@|rejoue
+~|2.4
+@|cam blue
+Blue|Elle ne nous suivait pas. Depuis le début. Elle répondait.
+@|cam niko
+Niko|À son nom.
+~|1
+@|cam blue
+Blue|On le dit tout le temps. Partout. « Il n'y a personne. » « Ce n'est personne. »
+@|cam niko
+Niko|D'accord. D'accord. Alors on arrête. On fait très attention. Et l'histoire du chat…
+~|.6
+Niko|… on n'en parle à personne.
+@|vue -2.0 1.6 4.6 0 1.2 2.0
+~|2
+*|Derrière la porte, le rouleau s'arrête.
+~|1.4
+@|cam blue
+Blue|Niko.
+@|cam niko
+Niko|Je sais. J'ai entendu aussi.
+@|vue 1.5 1.8 0.9 -0.3 1.3 6
+~|1.2
+@|son souffle
+@|creux -0.4 6.2 3.14
+~|.8
+@|eclair
+@|son tonnerre
+~|1
+@|son voix
+Une voix|Personne ?
+@|penche 1
+~|1.2
+@|eclair
+~|1
+@|noir 1
+@|son coupure
+~|2
+[pris_d]
+@|si pris_d
+@|cam niko
+Niko|(tout bas) Encore l'orangerie. Je commence à détester les oranges.
+@|sinon
+@|cam blue
+Blue|(tout bas) Elle nous a remis au début.
+@|cam niko
+Niko|(tout bas) Ensemble. C'est déjà ça. Elle aurait pu trier.
+@|marque pris_d
+@|fsi
+[aide_d]
+@|si chat
+*|Le chat regarde Blue. Blue réfléchit pour deux.
+@|fsi
+@|cam blue
+@|si leurre
+Blue|(tout bas) Le palier. Tout de suite. Le rouleau ne durera pas.
+@|stop
+@|fsi
+@|si !cha_vu
+Blue|La porte est fermée de l'autre côté. Et cette caisse n'a rien à faire là.
+@|stop
+@|fsi
+@|si !ser_ouv
+Blue|Une chatière. Il nous faudrait un chat. (X, puis A devant la trappe.)
+@|stop
+@|fsi
+@|si !std_vu
+Blue|(tout bas) Le standard. La deuxième porte, à droite. On pourrait l'appeler ailleurs.
+@|stop
+@|fsi
+@|si !bil_ok
+@|si ard_vu
+Blue|(tout bas) Le billard. Rouge d'abord, noire à la fin. La jaune suit la bleue.
+Blue|(tout bas) Et la verte ne vient jamais juste après la rouge.
+@|sinon
+Blue|(tout bas) Le billard. L'ardoise a été effacée, mais je peux la lire. (X)
+@|fsi
+@|stop
+@|fsi
+@|si !arg_ouv
+@|si i_arg
+Blue|(tout bas) On a la clé en argent. L'argenterie est dans le couloir, à gauche.
+@|stop
+@|fsi
+@|si cle_haut
+Blue|(tout bas) La clé est en haut de la bibliothèque du fumoir. On pousse le fauteuil…
+Blue|(tout bas) … et c'est toi qui sautes. En chat.
+@|sinon
+Blue|(tout bas) Papa cachait ses clés en hauteur. On devrait regarder dans le fumoir.
+@|fsi
+@|stop
+@|fsi
+@|si !coff4
+Blue|(tout bas) Le coffre de l'argenterie. Il fait trois, cinq, puis deux cliquetis.
+@|stop
+@|fsi
+@|si !pho_ouv
+Blue|(tout bas) Il y a une bouche d'air dans l'argenterie. Elle mène derrière la porte barrée.
+@|stop
+@|fsi
+@|si !sait_nom
+@|si sig_vu
+Blue|(tout bas) Le livre d'or du salon des hôtes. Rose, Chat, Main, Lune.
+@|sinon
+Blue|(tout bas) Le salon des hôtes, près d'elle. En marchant. Le livre a un fermoir à signes.
+Blue|(tout bas) Et je peux voir les fauteuils comme ils étaient. (X)
+@|fsi
+@|stop
+@|fsi
+@|si !i_rou,!leur_1
+Blue|(tout bas) Le phonographe. Il faut enregistrer son nom.
+@|stop
+@|fsi
+Blue|(tout bas) Le standard. On l'envoie le plus loin possible : dans l'orangerie.
+@|si tu_oe
+Blue|(tout bas) Le tuyau de l'orangerie porte un œil.
+@|sinon
+Blue|(tout bas) Chaque tuyau a un signe. Il faut aller voir celui de l'orangerie.
+@|fsi
+[buts_d]
+leurre,esc_ouv|Passe la porte du palier.
+leurre|Cours au palier, au bout !
+!cha_vu|Pousse la caisse.
+!ser_ouv|En chat (X), passe la chatière.
+!std_vu|Va voir le standard, à droite.
+!bil_ok,!ard_vu|Billard : lis l'ardoise d'avant (X).
+!bil_ok|Billard : pousse les 5 billes.
+!arg_ouv,i_arg|Ouvre l'argenterie, à gauche.
+!arg_ouv,cle_haut,!fum_fau|Fumoir : pousse le fauteuil.
+!arg_ouv,cle_haut|Fumoir : en chat (X), saute.
+!arg_ouv|Cherche une clé dans le fumoir.
+!coff4|Argenterie : écoute le coffre.
+!pho_ouv,ent_d_pho|Enlève la barre de la porte.
+!pho_ouv|Argenterie : la bouche d'air, en chat.
+!sait_nom,!sig_vu|Salon des hôtes, sans courir.
+!sait_nom|Ouvre le livre d'or : 4 signes.
+!i_rou,!leur_1|Enregistre son nom (phonographe).
+!tu_oe|Trouve le signe de l'orangerie.
+-|Standard : le tuyau à l'œil.

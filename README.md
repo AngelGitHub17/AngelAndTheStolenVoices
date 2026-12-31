@@ -27,7 +27,7 @@ Il faut une 3DS ou 2DS avec un custom firmware (Luma3DS).
 | START | Pause |
 | SELECT | Demander de l'aide |
 
-Au lancement, le jeu mesure le bruit de la pièce avec le micro. Dans la cave, il écoute encore : un bruit fait vaciller la lampe. Au chapitre 3, on souffle une bougie. Le son n'est jamais enregistré ni envoyé.
+Au lancement, le jeu mesure le bruit de la pièce avec le micro. Dans la cave, il écoute encore : un bruit fait vaciller la lampe. Au chapitre 3, on souffle une bougie, puis on enregistre un mot : il reste en mémoire vive, s'efface quand on quitte le jeu et n'est jamais écrit sur la carte SD ni envoyé.
 La caméra intérieure sert à la photo de famille, gardée sur la carte SD (`photo.bin`, à côté de la sauvegarde) et jamais envoyée.
 La partie se sauvegarde à l'horloge de l'entrée (`sdmc:/3ds/AngelStolenVoices/partie.sav`).
 
@@ -58,7 +58,7 @@ Garder `romfs/` et les `base-X.Y.json` dans le dépôt.
 
 - `romfs/textes.txt` : dialogues et mise en scène
 - `outils/` : générateurs (modèles, sons, interface)
-- `outils/pieces.py`, `outils/pieces2.py`, `outils/pieces3.py` : les pièces (décor, portes, objets, énigmes et textes)
+- `outils/pieces.py`, `outils/pieces2.py`, `outils/pieces3.py`, `outils/pieces4.py` : les pièces (décor, portes, objets, énigmes et textes)
 - `source/` : le jeu et son éclairage
 
 Test automatique : `make SUF=_test DEF=-DAUTOTEST=3`, un robot joue la démo du début à la fin (journal dans `sdmc:/personne_test.txt`).

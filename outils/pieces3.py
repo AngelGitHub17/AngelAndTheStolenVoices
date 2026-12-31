@@ -641,7 +641,7 @@ N|B. comme Blue. Il avait quel âge, quand il laissait son manteau ici ?
 @|marque tick_b
 @|son crayon""")
 p=conduit("n_co2","Le grand conduit",10); [p.lum.append(((0,.8,z),(.50,.60,.86),3.0)) for z in(1,4,7)]; p.lum.append(((0,.7,9.3),(.36,.62,.44),3.0))
-petite(p,"co1","F",0,"n_co1:co2","Revenir en arrière"); petite(p,"ma","D",3.5,"n_ma:g","Une grille, à gauche"); petite(p,"jar","A",0,"b_jar:.","La lumière verte",cond="mach_ok",refus="n_jarf")
+petite(p,"co1","F",0,"n_co1:co2","Revenir en arrière"); petite(p,"ma","D",3.5,"n_ma:g","Une grille, à gauche"); petite(p,"jar","A",0,"n_l1:re","Le bout du conduit",cond="mach_ok",refus="n_jarf")
 p.decor("ferme",MEU["bouche"][0]().contour(.006),0,0,9.96,math.pi,"!mach_ok")
 p.dit("n_jarf","""
 *|Au bout, une lumière verte et une odeur de mousse. Une plaque de fer barre le conduit.
@@ -873,7 +873,7 @@ B|(tout bas) Elle a répondu. On a dit un mot, et elle a répondu.
 N|(tout bas) Quel mot ?
 @|cam blue
 ~|1.2
-B|(tout bas) Son nom.
+B|(tout bas) Je ne sais pas. On en a dit plusieurs.
 @|vue -1.4 1.9 0.9 1.0 1.15 7
 ~|1.4
 @|son souffle
@@ -886,9 +886,13 @@ B|(tout bas) Son nom.
 ~|1.1
 @|eclair
 ~|1.0
+@|cam niko
+N|Ce mur-là, derrière toi. Il n'y avait pas de porte, tout à l'heure.
+@|cam blue
+B|Cours.
 @|noir 1
 @|son coupure
-~|2""")
+~|1.2""")
 dit("pris_b","""
 @|cam blue
 @|si pris_b
@@ -963,6 +967,22 @@ dit("aide_n","""
 @|sinon
 @|cam niko
 @|fsi
+@|si van_ok
+N|Le conduit du fond est vide. Mouillé, mais vide. En chat.
+@|stop
+@|fsi
+@|si ent_n_cel
+@|si plan3
+N|Chaque vanne à l'opposé du plan : rouge en bas, bleue et jaune à gauche.
+@|sinon
+N|Le conduit du fond est plein d'eau. Il y a trois vannes, et un plan sur le mur d'en face.
+@|fsi
+@|stop
+@|fsi
+@|si lab_vu
+N|Trois passages. Deux voix répètent. La vraie, c'est celle qui dit du neuf.
+@|stop
+@|fsi
 @|si mach_ok
 N|La plaque est tombée. Le bout du grand conduit. En chat, et vite.
 @|stop
@@ -1013,6 +1033,10 @@ coff_vu|Ouvre le coffret : 3 chiffres.
 b_pf|Trouve le coffret, à la buanderie.
 -|Va au bout du couloir.""")
 dit("buts_n","""
+van_ok|En chat (X), le conduit du fond.
+ent_n_cel,eau_vu|Règle les trois vannes.
+ent_n_cel|Trouve un autre conduit, au fond.
+lab_vu|Suis la voix qui dit du neuf.
 mach_ok|En chat (X), au bout du conduit.
 roue_ok|Écoute, puis tire les 4 leviers.
 i_roue|Pose la roue à la machinerie.
@@ -1046,6 +1070,7 @@ i_robi|Blue : une clé de robinet, « jardin »
 i_cuil|Niko : une cuillère tordue
 i_roue|Niko : une roue dentée""")
 
+exec(open(os.path.join(R,"outils/pieces4.py")).read())
 # ---------------------------------------------------------------- Niko en chat, et Personne : un creux
 def _chat():
     N,CT=(.135,.115,.165),(.34,.27,.40)
